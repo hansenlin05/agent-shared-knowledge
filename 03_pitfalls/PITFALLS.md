@@ -11,6 +11,7 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - A command that prints "already numeric; no replace" is doing nothing. Delete it rather than leaving it in the log.
 - A verification flag that is logically identical to an existing missingness check is dead code. Prove the identity, then remove it.
 - Do not judge file versions by name or timestamp. Compare content; two copies with the same name can differ.
+- Appending rows to a shared table one entry at a time can leave duplicate rows and a missing row in the same file. After incremental edits, verify the total row count and key uniqueness, not just the rows just added.
 
 ## Logs and submission files
 

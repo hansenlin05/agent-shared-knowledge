@@ -30,6 +30,12 @@ Compare the two copies. Text files byte for byte; Office files by content, becau
 
 Resolve conflicts by reading content, not by trusting a name or timestamp. When a merge goes wrong, restore from a known commit chosen by inspecting its content. Do not assume the main branch side is correct. After any merge, rerun the checks.
 
+## Force push and true erasure
+
+A force push replaces the reachable history but does not erase it. GitHub keeps unreachable objects retrievable by SHA through the API and the web interface, so old commits stay readable to anyone who knows or has logged a SHA. Use a force push to correct the visible history only.
+
+When the goal is to make previous commits truly inaccessible, the only reliable method is to delete the repository and recreate it under the same name. Before deleting, confirm there are no forks, stars, or watchers to preserve, export the repository metadata (description, visibility, feature flags, topics), and confirm every collaborator holds a complete local copy. Recreate with the exported metadata, push the clean history, then verify that old SHAs no longer resolve through the API while the visible commit list contains only the new history.
+
 ## Credential handling
 
 Tokens live in a local credential file outside the repository. Read the file at push time; never paste the value into a document, script, log, or commit message. If a token appears in a tracked file, treat it as exposed and replace it.
