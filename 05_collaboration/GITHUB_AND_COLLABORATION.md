@@ -32,6 +32,16 @@ Resolve conflicts by reading content, not by trusting a name or timestamp. When 
 
 ## Force push and true erasure
 
+Before considering any rewrite, name the target repository explicitly. A single message can mention a reference repository and a target project in the same breath. Reading lessons from one is not a request to rewrite the other. Confirm the object and the action before either.
+
+Decide which of three goals applies, and do not mix them.
+
+- Correct the visible history, keeping older commits out of the normal view: a force push is enough.
+- Make previous commits truly inaccessible: only deleting and recreating the repository works.
+- History is clean and both ends already agree: no rewrite is needed, push normally.
+
+Do not treat a force push as a default hygiene step. An incremental history is process evidence. If every commit can be explained and the numbers can be traced, rewriting it destroys the evidence that answers a challenge.
+
 A force push replaces the reachable history but does not erase it. GitHub keeps unreachable objects retrievable by SHA through the API and the web interface, so old commits stay readable to anyone who knows or has logged a SHA. Use a force push to correct the visible history only.
 
 When the goal is to make previous commits truly inaccessible, the only reliable method is to delete the repository and recreate it under the same name. Before deleting, confirm there are no forks, stars, or watchers to preserve, export the repository metadata (description, visibility, feature flags, topics), and confirm every collaborator holds a complete local copy. Recreate with the exported metadata, push the clean history, then verify that old SHAs no longer resolve through the API while the visible commit list contains only the new history.

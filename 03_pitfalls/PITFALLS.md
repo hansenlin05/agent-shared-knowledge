@@ -34,6 +34,15 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - Give each contributor a distinct role. When one member has weak skills in an area, do not assign that area to them even as a "small" task. If they need to explain something, give them a read-only explanation card, not a coding task.
 - Check whether another member edited a shared file before overwriting it.
 - A private repository is accessible to any session authenticated to the same account. Discovery comes from a pointer in global memory, not from making the repository public.
+- When one message names both a reference repository and a target project, confirm which object the action applies to. Reading notes from a repository is not permission to change that repository. Name the target before any destructive step.
+- A remote-tracking ref edited by hand makes the working tree report a false lead. Judge sync state from a fresh fetch or the remote API, not from a locally edited tracking ref.
+
+## Tooling and environment
+
+- A token-shaped regex run over git history hits the SHAs inside tree and commit objects. Filter by object type first and scan file contents only, or real hits disappear in the noise.
+- In a mixed shell setup, a path one program writes may not be readable by another. A temporary file written under a POSIX `/tmp` can be invisible to native Windows tools. Use the working directory or a path both programs resolve.
+- An interpreter can crash in inline mode but run the same code from a script file. Switch the execution mode before deciding the code is broken.
+- Office files are zip archives. When a dedicated library is missing, read the XML parts directly to inspect text, position, font size, and background. Do not assume the file cannot be audited.
 
 ## Credentials
 
