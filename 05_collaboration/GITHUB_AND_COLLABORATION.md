@@ -1,0 +1,51 @@
+# GitHub Sync and Shared Collaboration
+
+General rules for keeping code and writing in a shared repository with people and AI assistants. Credential values are never stored here; only pointers and method.
+
+## What belongs in a shared repository
+
+Keep raw inputs, the scripts that read them, and the outputs those scripts create. A teammate should be able to clone the repository and rebuild every result from the raw files. That is the test for what belongs.
+
+Use fixed, plain folder names. Scripts in one folder, logs in another, tables and figures separate, raw data apart from cleaned data. Predictable paths matter more than clever names because every script points at them.
+
+Keep text files that carry the result even when a script can rebuild them. Reviewers read output before code.
+
+Keep credentials, caches, temporary scripts, editor settings, and scratch output out of the repository. Keep the project root clean. Do not keep several versions of the same file in working folders; move old versions to an archive.
+
+## Before pushing
+
+Fetch first and read what the remote gained. Know whether the local copy is ahead, behind, or both.
+
+Rebuild the whole chain from raw inputs when code changes. A change near the start can alter files much later.
+
+Read the logs after a run. Look for error codes, warnings, and commands that did nothing. A run that finishes is not the same as a run that did what you meant.
+
+Check the important numbers against the previous run. If the change was meant to be cosmetic, the numbers must not move.
+
+Scan the text for words that do not belong in a submission: tool names, private references, notes about how a file was produced.
+
+Compare the two copies. Text files byte for byte; Office files by content, because saving twice changes bytes without changing words.
+
+## Conflicts and recovery
+
+Resolve conflicts by reading content, not by trusting a name or timestamp. When a merge goes wrong, restore from a known commit chosen by inspecting its content. Do not assume the main branch side is correct. After any merge, rerun the checks.
+
+## Credential handling
+
+Tokens live in a local credential file outside the repository. Read the file at push time; never paste the value into a document, script, log, or commit message. If a token appears in a tracked file, treat it as exposed and replace it.
+
+On this machine, Git 2.55 does not accept `http.extraHeader` for GitHub pushes; it reports `could not read Username`. The working form is an embedded-credential URL with an empty credential helper:
+
+    TOK=$(cat "<credential file path>")
+    GIT_TERMINAL_PROMPT=0 git -c credential.helper= push \
+      "https://hansenlin05:$TOK@github.com/<owner>/<repo>.git" main
+
+Never write the token into git config. Tokens seen so far are scoped to individual repositories; a token for one repository cannot create or push to another.
+
+## Visibility and cross-session access
+
+A private repository is readable by every session authenticated to the same GitHub account. Visibility does not control which chat session can reach it. The practical problem for a new session is discovery, so the repository name and purpose must be recorded in user-level global memory. Making the repository public does not improve access for an authenticated session and exposes internal notes, so private is preferred for this knowledge base.
+
+## Roles
+
+Give each contributor a clear area. One person can own code while another owns written text. When an assistant produces most of a first draft, a person still reads it and takes responsibility. Commit messages describe the change in plain words and do not name the tools that produced the work.
