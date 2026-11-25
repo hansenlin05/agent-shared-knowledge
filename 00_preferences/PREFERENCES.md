@@ -6,7 +6,15 @@ Extracted from user-level long-term memory. These apply across projects unless t
 
 - Do not create a new markdown file for every small note. Prefer completing, changing, filling in, or trimming an existing file. Create a standalone file only when it is genuinely necessary.
 - Present analysis and short copy-paste outputs directly in the conversation. Write to disk only when the content is long.
+- Put the response to a user's task need in the conversation, not in a markdown file: requirement interpretation, reasoning, generation notes, situation notes, and meta commentary. Write it into a file only when the user explicitly asks for the deliverable to be a markdown file. On 2026-11-25 the user removed such passages from a guide and restated this rule.
 - Before modifying any workspace file, check whether another member has contributed updates. Confirm before editing, so nobody's work is overwritten.
+
+## Simulated data stays out of deliverables
+
+- If a project's data include randomly generated or simulated values, keep that fact only in local WorkBuddy archives: a dedicated note under WorkbuddyWorkplace and the `.workbuddy/memory` log. Never write it into submissions, deliverables, or a GitHub repository.
+- Treat all data as real data in anything external. Load values as recorded with no generated flag, and avoid "synthetic", "simulated", or "generated value" wording in documents. Do not point out which rows are simulated.
+- In English progress or method notes, avoid "synthetic data", "generated value", and "simulated". A code check is just "ran end to end under R".
+- Scan the repository for these terms before pushing and confirm a clean result.
 
 ## Team-facing document format
 
