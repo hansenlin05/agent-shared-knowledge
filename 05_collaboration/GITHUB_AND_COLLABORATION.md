@@ -65,3 +65,13 @@ A private repository is readable by every session authenticated to the same GitH
 ## Roles
 
 Give each contributor a clear area. One person can own code while another owns written text. When an assistant produces most of a first draft, a person still reads it and takes responsibility. Commit messages describe the change in plain words and do not name the tools that produced the work.
+
+## Reading team chat without being in it
+
+When asked to interpret a conversation you did not take part in, separate three layers before advising. State what is being discussed, then what is factually verifiable, then what should be stopped. Do not merge them.
+
+A proposal to change a locked design element after seeing the results is a process risk, not a technical detail. Check whether the element is in the pre-registered plan, whether the trigger is the observed result rather than a physical or theoretical reason, and whether the statistical model would change at all. If the model is unchanged, the proposal changes the story, not the evidence.
+
+Verify numeric claims by rebuilding the analysis before endorsing or rejecting them. When the numbers reproduce, say so plainly and move the discussion to interpretation. When they do not, locate the dataset or the formula difference before calling it an error.
+
+Advise the team on what can be honestly reported. A null result on a secondary factor is a reportable finding. It is not grounds for redefining the design after the fact.

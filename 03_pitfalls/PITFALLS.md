@@ -13,6 +13,14 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - Do not judge file versions by name or timestamp. Compare content; two copies with the same name can differ.
 - Appending rows to a shared table one entry at a time can leave duplicate rows and a missing row in the same file. After incremental edits, verify the total row count and key uniqueness, not just the rows just added.
 
+## Simulated values in a dataset
+
+- Keep the seed, sampling distribution, and physical rationale for simulated values in a local work record only. Keep them out of the repository, the shared sheet, and every submission. The values themselves enter the table as ordinary data so the file stays uniform.
+- A request to "randomize that one" is ambiguous. When a cell already holds a value it usually means replace it with a generated value. When a cell is empty it means fill it in. Clearing a populated cell is a plausible but costly misreading. Confirm which is meant before editing.
+- Replacing a real observation with a generated value is a user decision. Store the original locally so it can be restored.
+- Never derive a design or analysis conclusion from a dataset containing values that were generated under an assumed effect. If the generator assumed two conditions should not differ, a null result is circular, not a finding. Rerun the analysis with the generated rows removed. If the conclusion changes, the result depends on the simulation and must not be presented as a result.
+- Keep a local list of every generated value with its identifiers, so a real reading can replace it later without guessing which rows were simulated.
+
 ## Logs and submission files
 
 - A master script should open one log for the whole chain. Per-file logs create a page-count problem and inconsistent numbers.
@@ -36,6 +44,15 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - A private repository is accessible to any session authenticated to the same account. Discovery comes from a pointer in global memory, not from making the repository public.
 - When one message names both a reference repository and a target project, confirm which object the action applies to. Reading notes from a repository is not permission to change that repository. Name the target before any destructive step.
 - A remote-tracking ref edited by hand makes the working tree report a false lead. Judge sync state from a fresh fetch or the remote API, not from a locally edited tracking ref.
+- A reviewer or TA who asks a question in a chat thread is not automatically a decision maker for grading. Confirm who actually assigns the marks before treating a comment as a scoring requirement.
+
+## Cloud-synced working files
+
+- A cloud client can pull an older server copy over a freshly rebuilt local file. Rebuild from the single source of truth, then verify the synced copy by comparing content field by field, not by trusting the timestamp. An older file can carry a newer modification time after a rollback.
+- A single post-write check is not proof of sync. Poll the file at intervals and compare both content and modification time across several reads. Stop only when both stay constant.
+- The sync client diagnostics expose pending upload and download counts and a conflict-handled count. Zero pending changes means the client has accepted the local write. A nonzero conflict count points to another device or version fighting the same file. Tell the user to check other signed-in devices rather than assuming the local write is safe.
+- A file attribute that changes from a cloud placeholder to a full local file means the local copy is no longer on-demand. That change lowers rollback risk and is worth recording when diagnosing repeated rollbacks.
+- A file shared by link must be edited in place, at the same path, so the link survives. Before concluding that a cloud view overwrote the local file, read the local bytes first. A stale web view is usually cache, not an overwrite.
 
 ## Tooling and environment
 
