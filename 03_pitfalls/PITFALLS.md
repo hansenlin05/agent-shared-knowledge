@@ -86,6 +86,8 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - When a rollback CSV is written after the moves rather than during them, the source paths no longer exist and every "before" snapshot is empty. Emit the log in the same pass as each operation, or reconstruct the before values from the verified after values.
 - A Windows directory move can fail with access denied even when ACLs are correct and no user process holds a file handle. Retry by moving child entries one batch at a time to isolate the occupied subtree instead of abandoning the whole move.
 - If a whole-directory rename fails, moving the children can still succeed. Record the partial result explicitly in the rollback log so a later cleanup does not assume the move never happened.
+- On Windows, even an empty placeholder directory can hold a handle and reject a rename with sharing violation. To restore data to that path, move the contents in child by child without touching the locked directory itself; leave the empty source stub if it cannot be removed.
+- After a child-by-child rollback, a destination file count higher than the recorded source count does not imply corruption. Check modification times and backup folders for concurrent writers before flagging the operation as failed.
 
 ## Credentials
 
