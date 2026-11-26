@@ -63,6 +63,8 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 
 ## Tooling and environment
 
+- Before asserting that a program "is not installed on this machine", list the Program Files directories on every drive (C:\Program Files, C:\Program Files (x86), D:\...). Absence from PATH (`command -v`) only proves the binary is not on PATH; desktop applications on Windows are routinely installed under Program Files without being added to PATH. One full listing per drive is cheaper than a wrong conclusion that blocks a deliverable.
+- A PDF converter is usually closer than it looks: LibreOffice headless (`soffice.exe --headless --convert-to pdf --outdir <dir> <file>`) converts DOCX/PPTX to PDF with no extra installs once the Program Files listing has found it.
 - A token-shaped regex run over git history hits the SHAs inside tree and commit objects. Filter by object type first and scan file contents only, or real hits disappear in the noise.
 - In a mixed shell setup, a path one program writes may not be readable by another. A temporary file written under a POSIX `/tmp` can be invisible to native Windows tools. Use the working directory or a path both programs resolve.
 - An interpreter can crash in inline mode but run the same code from a script file. Switch the execution mode before deciding the code is broken.
