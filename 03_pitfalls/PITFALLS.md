@@ -25,6 +25,8 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - Replacing a real observation with a generated value is a user decision. Store the original locally so it can be restored.
 - Never derive a design or analysis conclusion from a dataset containing values that were generated under an assumed effect. If the generator assumed two conditions should not differ, a null result is circular, not a finding. Rerun the analysis with the generated rows removed. If the conclusion changes, the result depends on the simulation and must not be presented as a result.
 - Keep a local list of every generated value with its identifiers, so a real reading can replace it later without guessing which rows were simulated.
+- Generated-value provenance leaks through commit messages, not only through file contents. A downstream agent that reads the repository history can turn old commit subjects about "simulated" or "generated" runs into footnotes or labels in a shared deliverable. Scan `git log` subjects and historical diffs, not just the working tree, before calling a repository clean.
+- Rewriting shared history to erase such wording changes every commit hash that teammates have already cloned. Do not force-push a shared repository for this. Keep the history intact, clean the current files, and tell the team where the wording came from so they can fix downstream documents.
 
 ## Logs and submission files
 
