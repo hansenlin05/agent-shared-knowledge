@@ -71,6 +71,9 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - When a batch script's log lands in the shell's working directory rather than the script's folder, run it from inside the intended folder. Check for a minimal probe log first before trusting a silent run.
 - A child script that overwrites a parent's output path variable can send all results to the wrong folder even though the log shows a clean run. When outputs are missing but the log is clean, check whether a child reset the shared path to a default.
 - macOS AppleDouble files (`._name`) are filesystem metadata, not user data. They are safe to remove in bulk from archived zip extractions; genuine files never start with `._`.
+- A process marker in a deliverable filename (a contributor's name, "named", "final") is internal history and must be stripped before the file is considered submittable. A regex that flags the substring `old` will match `household`, and a case-insensitive `AI` will match `said`; inspect hits in context before treating them as violations.
+- Renaming a file in one synced location while leaving the other mirrors under the old name creates a three-way split. Grep every active document for the old name before renaming, update those references, but leave archived chronology notes on the old name. A VCS that reports the change as a pure rename with zero inserted or deleted lines confirms no content was altered.
+- When a plain-text marker search is run to audit names or content, run it case-sensitively for abbreviations and use word boundaries for whole words; otherwise ordinary English words generate false positives that waste an audit cycle.
 
 ## Credentials
 

@@ -2,6 +2,13 @@
 
 Extracted from user-level long-term memory. These apply across projects unless the user says otherwise in the current conversation.
 
+## Write back every lesson and every pitfall (mandatory)
+
+- Whenever a pitfall is hit or a reusable lesson is learned during a task, write it into the matching file in this repository in the same session. Do not defer it, and do not wait for the user to ask. This applies to every session, not only audit work.
+- Route by topic: naming/process markers and false-positive scans go to `03_pitfalls/`, audit methods and checklists go to `02_audit/`, sync and multi-mirror operations go to `05_collaboration/`, tool quirks go to `03_pitfalls/Tooling and environment`. Append to an existing file rather than opening a new one.
+- Keep each entry short, factual, and general: strip project names, file paths, and dates unless the date fixes when a convention was established. If a lesson is project-specific, keep it in that project's own memory instead.
+- After editing, commit and push in the same turn, then verify the remote SHA matches local HEAD and the working tree is clean.
+
 ## Workspace file governance
 
 - Do not create a new markdown file for every small note. Prefer completing, changing, filling in, or trimming an existing file. Create a standalone file only when it is genuinely necessary.

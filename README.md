@@ -37,8 +37,8 @@ Repository visibility was chosen as private on 2026-11-24. If a future session n
 1. Read `00_preferences/PREFERENCES.md` before drafting any deliverable.
 2. Read the relevant topic file only when that topic comes up. Do not load everything.
 3. `04_stata/` is optional. Skip entirely for projects using R, Python, or other tools.
-4. When a new reusable lesson is learned, append it to the right file here rather than creating a new document in each project workspace.
-5. Keep entries short, factual, and general. Strip project-specific names, numbers, and dates unless the date records when the convention was set.
+4. Mandatory: write back every pitfall and every reusable lesson as soon as it is encountered, in the same session and without waiting to be asked. Append to the right file here rather than creating a new document in each project workspace.
+5. Keep entries short, factual, and general. Strip project-specific names, numbers, and dates unless the date records when the convention was set. Commit and push the write-back in the same turn, then confirm the remote SHA equals local HEAD.
 
 ## Safety boundary
 
