@@ -12,6 +12,9 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - A verification flag that is logically identical to an existing missingness check is dead code. Prove the identity, then remove it.
 - Do not judge file versions by name or timestamp. Compare content; two copies with the same name can differ.
 - Appending rows to a shared table one entry at a time can leave duplicate rows and a missing row in the same file. After incremental edits, verify the total row count and key uniqueness, not just the rows just added.
+- A zero hit in the master log is not proof that a number has no source. Before concluding "untraceable", enumerate every plausible subsample definition and check the auxiliary outputs and check-scripts that the master chain does not produce. Numbers computed in a separate checking step legitimately live in their own output files, not the main log.
+- When a deliverable is rebuilt from someone else's version, decide explicitly which parts are inherited and which are overwritten. Inheriting design and content while overwriting identity fields (author names) is a coherent choice; silently mixing old optimisation layers into it is not. State the boundary before editing.
+- When separating scripts into two chains (e.g. paper vs. presentation), the newer sibling chain can lag behind: the shared master may not call it, and outputs can be missing on one mirror. After any separation, compare both ends file-by-file and verify the caller actually invokes the new chain.
 
 ## Simulated values in a dataset
 
@@ -36,6 +39,8 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - Do not write process metadata into a submission: no "this replaces the template wording", no tool names, no team decisions. A submission is a research report, not a reply to a rubric.
 - "Missing reply" is not agreement. Ask again before treating a silence as consent.
 - A conclusion that was retired stays retired. Remove it from active documents as well as code, or someone will revive it by mistake.
+- Scanning a submission for process metadata needs word-boundary matching and case sensitivity. A case-insensitive search for a two-letter term will hit ordinary words ("said", "children") and produce false positives; match the standalone token and scan the text inside tables too, not just text frames.
+- When a message says a design/content change is the result of team discussion, treat that as a decision, not a preference to re-litigate. Do not retrofit optimisations from a superseded version unless the user explicitly asks; "based on version X" means X is the base.
 
 ## Collaboration
 
@@ -53,6 +58,8 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - The sync client diagnostics expose pending upload and download counts and a conflict-handled count. Zero pending changes means the client has accepted the local write. A nonzero conflict count points to another device or version fighting the same file. Tell the user to check other signed-in devices rather than assuming the local write is safe.
 - A file attribute that changes from a cloud placeholder to a full local file means the local copy is no longer on-demand. That change lowers rollback risk and is worth recording when diagnosing repeated rollbacks.
 - A file shared by link must be edited in place, at the same path, so the link survives. Before concluding that a cloud view overwrote the local file, read the local bytes first. A stale web view is usually cache, not an overwrite.
+- A cloud client can transparently rewrite Office files after a copy: the md5 is correct immediately, then changes a few seconds later while the content stays identical. When two mirrors disagree only on Office-file md5, re-read the content fields (text, shape count, table values) instead of assuming corruption. Verify at two time points to distinguish a background rewrite from a real overwrite.
+- Keep the authoritative long log in one designated folder and delete scratch run logs from the working root. Duplicated logs with generic names are ambiguous about which one is current and are safe to remove once the canonical log is confirmed.
 
 ## Tooling and environment
 
@@ -60,6 +67,10 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - In a mixed shell setup, a path one program writes may not be readable by another. A temporary file written under a POSIX `/tmp` can be invisible to native Windows tools. Use the working directory or a path both programs resolve.
 - An interpreter can crash in inline mode but run the same code from a script file. Switch the execution mode before deciding the code is broken.
 - Office files are zip archives. When a dedicated library is missing, read the XML parts directly to inspect text, position, font size, and background. Do not assume the file cannot be audited.
+- A batch/statistics runtime can return exit code 0 even when its script failed or never started. Judge success by scanning the log for error codes and for the expected output files, never by the exit code alone.
+- When a batch script's log lands in the shell's working directory rather than the script's folder, run it from inside the intended folder. Check for a minimal probe log first before trusting a silent run.
+- A child script that overwrites a parent's output path variable can send all results to the wrong folder even though the log shows a clean run. When outputs are missing but the log is clean, check whether a child reset the shared path to a default.
+- macOS AppleDouble files (`._name`) are filesystem metadata, not user data. They are safe to remove in bulk from archived zip extractions; genuine files never start with `._`.
 
 ## Credentials
 

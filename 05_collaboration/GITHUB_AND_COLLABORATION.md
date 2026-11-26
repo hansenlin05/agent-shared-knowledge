@@ -12,9 +12,11 @@ Keep text files that carry the result even when a script can rebuild them. Revie
 
 Keep credentials, caches, temporary scripts, editor settings, and scratch output out of the repository. Keep the project root clean. Do not keep several versions of the same file in working folders; move old versions to an archive.
 
+When splitting scripts into subfolders, check every mirror, not just the one you edited. A sync target can be missing a whole numbered script and its outputs while the other end has them. Propagate the file, its outputs, and the caller's invocation together; then compare all script files across ends byte for byte. Keep historical snapshot sections in handover documents dated to a past state unchanged; update the current entry-point README instead of rewriting history.
+
 ## Before pushing
 
-Fetch first and read what the remote gained. Know whether the local copy is ahead, behind, or both.
+Fetch first and read what the remote gained. Know whether the local copy is ahead, behind, or both. Before starting new work, check for local commits that were never pushed; a session summary may claim they were pushed when they were only committed. Reconcile all outstanding commits with the current change in one push, then confirm the remote SHA matches the local head with a fresh remote query. Do not trust the local remote-tracking ref for this check; update it after pushing so the working tree does not report a false lead.
 
 Rebuild the whole chain from raw inputs when code changes. A change near the start can alter files much later.
 
