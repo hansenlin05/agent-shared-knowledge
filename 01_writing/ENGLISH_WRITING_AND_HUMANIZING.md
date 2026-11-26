@@ -209,6 +209,10 @@ A missing reply is not a decision. If a teammate does not answer a question abou
 
 A wrong conclusion that was retired must stay retired. When the team drops a result, remove it from the active documents as well as the code. Keeping the old number in one place invites someone to bring it back by mistake.
 
+## Speaking scripts for native-English presentations
+
+When asked to build a speaking script skeleton (not a full script), use the structure native speakers are taught: five parts (opening, context, main body, summary, close and Q&A). Each part gets a signpost phrase so the listener knows where you are. Ask each speaker to memorise only the first and last sentence of their part and to speak the middle from three to five cue words, not a written-out paragraph. Budget about one minute per slide. In a Word template, narrow margins (0.5 inch) fit a six-slide speaking table on one page; colour the one block that is already filled in so it is obvious which parts are still placeholders.
+
 ## Closing
 
 The habit that prevents most problems is simple. Every change gets a full rebuild, a careful read of the output, and a check that the two copies still agree. Do that before you push and most of the mistakes above never reach the repository.
