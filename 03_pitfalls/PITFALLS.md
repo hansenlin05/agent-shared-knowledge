@@ -55,6 +55,10 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 
 ## Cloud-synced working files
 
+- A deliverable can acquire a footnote or legend that leaks internal data provenance after a teammate edits it. Scan the rendered text of every submission artifact (slides, Word, PDF), not just the CSV, repository, and markdown files, for provenance terms before declaring a submission ready.
+- When asked to delete a cloud-synced file, the recycle-bin APIs may be blocked by the tool sandbox. Moving the file out of the shared folder to a local backup directory achieves the same visible result and is reversible; state clearly that it was moved, not destroyed.
+- Before editing a shared speaking script, check every teammate-authored document's modification time and content snapshot. Merge new material by appending and verify the original sections byte-for-byte afterwards, so the other author's sections stay untouched.
+
 - A cloud client can pull an older server copy over a freshly rebuilt local file. Rebuild from the single source of truth, then verify the synced copy by comparing content field by field, not by trusting the timestamp. An older file can carry a newer modification time after a rollback.
 - A single post-write check is not proof of sync. Poll the file at intervals and compare both content and modification time across several reads. Stop only when both stay constant.
 - The sync client diagnostics expose pending upload and download counts and a conflict-handled count. Zero pending changes means the client has accepted the local write. A nonzero conflict count points to another device or version fighting the same file. Tell the user to check other signed-in devices rather than assuming the local write is safe.
