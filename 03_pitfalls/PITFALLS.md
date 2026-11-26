@@ -15,6 +15,8 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - A zero hit in the master log is not proof that a number has no source. Before concluding "untraceable", enumerate every plausible subsample definition and check the auxiliary outputs and check-scripts that the master chain does not produce. Numbers computed in a separate checking step legitimately live in their own output files, not the main log.
 - When a deliverable is rebuilt from someone else's version, decide explicitly which parts are inherited and which are overwritten. Inheriting design and content while overwriting identity fields (author names) is a coherent choice; silently mixing old optimisation layers into it is not. State the boundary before editing.
 - When separating scripts into two chains (e.g. paper vs. presentation), the newer sibling chain can lag behind: the shared master may not call it, and outputs can be missing on one mirror. After any separation, compare both ends file-by-file and verify the caller actually invokes the new chain.
+- A random-forest call with a logical response silently fits regression and returns no error rate and no confusion matrix. Convert the response to a factor before fitting whenever classification output is required.
+- Pre-filled code in a supplied template may be copied from an earlier question and answer the wrong task. Compare each code box against the question text before trusting it, and state the mismatch instead of carrying it forward.
 
 ## Simulated values in a dataset
 
