@@ -15,6 +15,7 @@ Extracted from user-level long-term memory. These apply across projects unless t
 - Present analysis and short copy-paste outputs directly in the conversation. Write to disk only when the content is long.
 - Put the response to a user's task need in the conversation, not in a markdown file: requirement interpretation, reasoning, generation notes, situation notes, and meta commentary. Write it into a file only when the user explicitly asks for the deliverable to be a markdown file. On 2026-11-25 the user removed such passages from a guide and restated this rule.
 - Before modifying any workspace file, check whether another member has contributed updates. Confirm before editing, so nobody's work is overwritten.
+- Do not leave backup copies or checklist files in a shared workspace unless the user asks for them. The user removes these as unnecessary. Keep any safety copy in a local hidden backup folder instead, and do not recreate the shared files after deletion.
 
 ## Simulated data stays out of deliverables
 
