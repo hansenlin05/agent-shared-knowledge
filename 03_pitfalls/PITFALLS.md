@@ -79,6 +79,12 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - When auditing a directory tree with a recursive walk, counting files only inside the walk loop misses files that sit directly in the root; enumerate root entries separately before reporting totals.
 - Duplicate-basename scans are dominated by version-control and IDE internals (.git, .idea, build caches). Exclude those directories before ranking filename collisions, or real duplicates never surface.
 
+## File organisation moves
+
+- When a rollback CSV is written after the moves rather than during them, the source paths no longer exist and every "before" snapshot is empty. Emit the log in the same pass as each operation, or reconstruct the before values from the verified after values.
+- A Windows directory move can fail with access denied even when ACLs are correct and no user process holds a file handle. Retry by moving child entries one batch at a time to isolate the occupied subtree instead of abandoning the whole move.
+- If a whole-directory rename fails, moving the children can still succeed. Record the partial result explicitly in the rollback log so a later cleanup does not assume the move never happened.
+
 ## Credentials
 
 - Never write a token into a document, script, log, or git config. Store it in a local credential file and read it at push time.
