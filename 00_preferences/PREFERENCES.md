@@ -24,6 +24,12 @@ Extracted from user-level long-term memory. These apply across projects unless t
 - In English progress or method notes, avoid "synthetic data", "generated value", and "simulated". A code check is just "ran end to end under R".
 - Scan the repository for these terms before pushing and confirm a clean result.
 
+## AI provenance stays out of deliverables
+
+- Keep any statement that a file, section, code, or text was AI-generated only in local WorkBuddy records. Do not write it into submissions, deliverables, or a GitHub repository.
+- Do not name the tool, model, or generation step in deliverables, code comments, commit messages, README files, or slides. Commit messages describe the change in plain words.
+- Scan both the working tree and git log for provenance markers before pushing. A clean working tree is not enough if the history names the generation process.
+
 ## Team-facing document format
 
 Team-shared documents must never be Markdown. Markdown is only for WorkBuddy work records, `.workbuddy/memory`, and AI synchronization. Anything a human teammate will edit, read, or share should be Word (.docx) or another native human-friendly format. Do not rebuild markdown skeletons for team sharing. This rule overrides any older habit of drafting an md skeleton first.
@@ -32,7 +38,7 @@ Team-shared documents must never be Markdown. Markdown is only for WorkBuddy wor
 
 Applies to any English body text that will be submitted, audited, or generated. It does not apply to explanatory notes or reasoning written in Chinese.
 
-- Output English in ASCII. @ $ % and Arabic numerals are fine.
+- Output English in ASCII. @ $ % and Arabic numerals are fine. Write percentages with the % sign; never spell out "percent".
 - Write connected short paragraphs. No bullet lists or numbered lists in the body.
 - Register: everyday written English, halfway between academic and conversational.
 - Short sentences, common words, one complete idea per sentence. Use technical terms where needed.

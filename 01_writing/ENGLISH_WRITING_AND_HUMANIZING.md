@@ -32,7 +32,8 @@ specific noun where a generic one would do.
 Keep the register steady but not polished to a shine. Contractions are fine.
 A sentence fragment is fine for emphasis. Do not end every sentence with a
 period where a comma or no mark reads better, but never break grammar to look
-casual. Do not add errors, typos, or deliberate awkwardness.
+casual. Do not add errors, typos, or deliberate awkwardness. Write percentages
+with the % sign. Do not spell out the word percent.
 
 After drafting, reread aloud. If two adjacent sentences have the same length
 and shape, rewrite one. If a sentence could be pasted into any other topic
@@ -77,6 +78,8 @@ only the revised text.
 **6. 保留限定与不确定，不抹平。** 工作区里反复强调的"相关非因果""写明去趋势变号""不显著写成零"属于这条。检测器把"全程确定、语气一致"当信号；真实学术写作本就有 hedging。
 
 **7. 过程证据优先于表面文风。** 所有来源里唯一没有分歧的防线是：能逐条解释内容出处、保留草稿和版本记录、数字可回溯。工作区的 log 溯源、代码导览、git 多作者历史就是这套。文风只能降低误判，过程证据才能在被质疑时自证。
+
+补充（2026-11-26 用户明确）：英文正文中的百分比一律用 `%` 符号，不写单词 "percent"，包括 "5 percent" 这类写法。
 
 ## 四、工作区踩过的具体坑（按主题通用化）
 

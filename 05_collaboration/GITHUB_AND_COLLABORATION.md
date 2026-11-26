@@ -52,13 +52,15 @@ When the goal is to make previous commits truly inaccessible, the only reliable 
 
 Tokens live in a local credential file outside the repository. Read the file at push time; never paste the value into a document, script, log, or commit message. If a token appears in a tracked file, treat it as exposed and replace it.
 
+Keep one canonical token file in the user-level credentials directory with a neutral name that is not tied to a project. When a permanent token replaces earlier repository-scoped ones, keep the old filenames as identical copies only while older sessions may still reference them, and verify the copies are byte-identical before relying on them. Record the canonical pointer in user-level memory, not in the repository, so every session discovers the same path.
+
 On this machine, Git 2.55 does not accept `http.extraHeader` for GitHub pushes; it reports `could not read Username`. The working form is an embedded-credential URL with an empty credential helper:
 
     TOK=$(cat "<credential file path>")
     GIT_TERMINAL_PROMPT=0 git -c credential.helper= push \
       "https://hansenlin05:$TOK@github.com/<owner>/<repo>.git" main
 
-Never write the token into git config. Tokens seen so far are scoped to individual repositories; a token for one repository cannot create or push to another.
+Never write the token into git config. Repository-scoped tokens may exist, but a permanent account-level token can cover several repositories. Confirm the actual scope from the user instead of assuming one token per repository.
 
 ## Visibility and cross-session access
 
