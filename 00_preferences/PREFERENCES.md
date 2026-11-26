@@ -44,6 +44,11 @@ Applies to any English body text that will be submitted, audited, or generated. 
 - No metaphors, no stock phrases.
 - After the English body, add a separate paragraph in Chinese explaining the generation logic. That paragraph is not part of the body.
 
+## Punctuation in slides and informal short text
+
+- Set by the user on 2026-11-26. In slides and other informal short text, do not add a terminal period to titles, labels, bullet points or standalone short lines, even when the line is grammatically complete. Connected prose and verbatim quotations keep normal punctuation. Never remove dots inside decimals, versions, abbreviations, filenames or URLs.
+- In chat replies and short working notes, do not end every line with a full stop. Keep the mark only where it actually helps reading.
+
 ## Local software paths
 
 Applications installed by the user live in `D:\Program Files` by default. Do not look in `C:\Program Files` or `C:\Program Files (x86)`, and do not conclude software is missing because it is absent from PATH. Confirmed: R 4.5.2 at `D:\Program Files\R\R-4.5.2`, RStudio at `D:\Program Files\RStudio\rstudio.exe`. In Git Bash use `/d/Program Files/...` with quotes.

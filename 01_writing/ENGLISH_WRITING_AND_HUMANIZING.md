@@ -213,6 +213,16 @@ A wrong conclusion that was retired must stay retired. When the team drops a res
 
 See `06_design/CREATION_RESEARCH.md`. It holds the researched composition and readability rules for speaking scripts, closing slides, and reference files, kept in one place so they are maintained once.
 
+## Humanisation research update
+
+Detectors look at statistical regularity rather than a word blacklist: low perplexity (word choices too predictable), low burstiness (uniform sentence length), repeated phrasing and generic detail. Several independent sources agree on these signals. Scores are probabilities, not proof.
+
+The most reliable editing order is draft, read aloud, vary the rhythm on purpose, cut formulaic connectors, replace vague claims with facts from the material, and check that the text takes a clear position. Matching the author's own writing sample beats abstract style adjectives. A second self-audit pass with a fixed checklist catches leftovers: circle stock transitions and keep at most one, circle vague adjectives and replace or delete, check each paragraph for a short sentence, and add a judgement where none exists.
+
+Human behaviour patterns worth copying are form, not facts: contractions, first-person stance where appropriate, mild hedging, concrete dates and names, uneven paragraph length. Never invent a personal experience, a number or a date to look human. Sources recommending deliberate typos are rejected here for the same reason as before: accuracy and integrity come first.
+
+Detectors produce false positives on human writing and false negatives on edited AI text, and they bias against writers using English as an additional language. In coursework, follow disclosure rules instead of treating a detector score as the target.
+
 ## Closing
 
 The habit that prevents most problems is simple. Every change gets a full rebuild, a careful read of the output, and a check that the two copies still agree. Do that before you push and most of the mistakes above never reach the repository.
