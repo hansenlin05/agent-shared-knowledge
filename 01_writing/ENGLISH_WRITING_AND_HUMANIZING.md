@@ -211,7 +211,7 @@ A wrong conclusion that was retired must stay retired. When the team drops a res
 
 ## Speaking scripts for native-English presentations
 
-When asked to build a speaking script skeleton (not a full script), use the structure native speakers are taught: five parts (opening, context, main body, summary, close and Q&A). Each part gets a signpost phrase so the listener knows where you are. Ask each speaker to memorise only the first and last sentence of their part and to speak the middle from three to five cue words, not a written-out paragraph. Budget about one minute per slide. In a Word template, narrow margins (0.5 inch) fit a six-slide speaking table on one page; colour the one block that is already filled in so it is obvious which parts are still placeholders.
+See `06_design/CREATION_RESEARCH.md`. It holds the researched composition and readability rules for speaking scripts, closing slides, and reference files, kept in one place so they are maintained once.
 
 ## Closing
 

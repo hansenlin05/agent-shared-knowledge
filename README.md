@@ -30,7 +30,7 @@ Repository visibility was chosen as private on 2026-11-24. If a future session n
 | `03_pitfalls/` | Mistakes made and corrections learned, kept general |
 | `04_stata/` | Stata-specific command whitelist; ignore if the project does not use Stata |
 | `05_collaboration/` | GitHub sync, shared-repo rules, credential handling |
-| `06_design/` | Poster design research, visual conventions, and audit against a reference archive |
+| `06_design/` | Design research: poster design, visual conventions, and `CREATION_RESEARCH.md` (researched composition and readability rules for speaking scripts, closing slides, and single-source reference files) |
 
 ## How a new session should use this repository
 
