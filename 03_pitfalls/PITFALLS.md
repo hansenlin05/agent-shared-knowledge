@@ -104,3 +104,10 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - Never write a token into a document, script, log, or git config. Store it in a local credential file and read it at push time.
 - A token scoped to one repository cannot create or push to another repository. Do not reuse it by assumption.
 - If an integration returns 403 for repository creation, that is a permission boundary, not an expired login. Do not keep retrying or reconnecting unrelated services.
+
+## Reporting statistics in notes and slides
+
+- When one comparison has two estimators, never write a single number labelled "the planned contrast". Report each estimator with its own interval and say which model produced it; a reader who recomputes the table will otherwise find two different numbers for the same sentence.
+- A subgroup mean of the within-block contrast and the difference of two subgroup means are different quantities with different standard errors. Label them with distinct symbols and give both intervals, or the slide number and the spoken answer will disagree under questioning.
+- A counts checklist does not equal the item count of the rubric it is named after. Rubrics routinely include presentation and process items that carry no questions, so title a question bank by the categories actually used, not "per rubric item N".
+- Before deleting a workspace file that duplicates a repository file, compare the two byte for byte and move the loser into an archive folder rather than deleting it. Record the archive path in the workspace index so the next session does not recreate the copy.
