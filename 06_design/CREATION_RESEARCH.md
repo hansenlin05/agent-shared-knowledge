@@ -40,3 +40,10 @@ For document types that are unfamiliar, check the standard composition, readabil
 - Strong Q&A answer shape: restate the question briefly, give the conclusion first, point to one piece of evidence on a named slide, then state the limitation or next step. Keep it to roughly 30 to 45 seconds. "As shown on slide X" is a safe bridge back to prepared material.
 - Team logistics: one person should drive the deck during Q&A so nobody scrolls in front of the audience; other members answer in turn rather than piling on after a correct answer. Rehearse being asked by non-specialists, not only by the person who prepared that slide.
 - The most useful predicted questions come from gaps between an earlier approved proposal and what was actually implemented, not from generic question lists. Reconcile those gaps before defence so a questioner cannot force an improvised explanation.
+
+## Editing a shared slide deck safely
+
+- Before overwriting a shared file, check for co-authoring lock files and confirm the hash and mtime still match the last known version; recheck immediately before the final write. Keep a local backup of that exact version first.
+- When applying bulk text changes, diff the result against the backup by shape ID and geometry. This catches unintended edits that a single-file inspection misses, such as alignment spaces or cover styling collapsed by a blanket double-space cleanup.
+- Some text is split across many runs within one paragraph or table cell. Per-run string replacement silently misses patterns that cross run boundaries. For tables and short labels, verify the reconstructed cell text after editing, not just the run you expected to hit.
+- Render the edited deck to PDF and view every page before syncing; a wider table or narrowed textbox can reflow lines and create overlap that shape-boundary checks alone will not catch.
