@@ -90,6 +90,8 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - When a plain-text marker search is run to audit names or content, run it case-sensitively for abbreviations and use word boundaries for whole words; otherwise ordinary English words generate false positives that waste an audit cycle.
 - When auditing a directory tree with a recursive walk, counting files only inside the walk loop misses files that sit directly in the root; enumerate root entries separately before reporting totals.
 - Duplicate-basename scans are dominated by version-control and IDE internals (.git, .idea, build caches). Exclude those directories before ranking filename collisions, or real duplicates never surface.
+- A browser policy key under HKCU\Software\Policies may be access-denied on a managed or security-hardened Windows machine. Do not force elevation or hand-edit the live browser profile (the running browser overwrites it and a malformed edit can corrupt settings); fall back to user-facing settings paths and report the limitation.
+- When a Electron-style desktop app shows many processes, aggregate by executable name before blaming it: each window/renderer is a separate process by design, and a subprocess family (webview hosts, CLI helpers) may belong to unrelated parent apps. Check parent process IDs and process types before attributing memory to one app.
 
 ## File organisation moves
 
