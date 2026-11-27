@@ -32,3 +32,11 @@ For document types that are unfamiliar, check the standard composition, readabil
 
 - When one number appears in several deliverables, lock each figure to its source and year label in one table before using it anywhere. Without this, the same fact drifts apart across documents.
 - A submission checklist with explicit dates and one checkbox per requirement catches omissions close to a deadline.
+
+## Slides as the team's only Q&A cue resource
+
+- Generic presentation advice says slides are cues, not manuscripts, and that full explanation belongs in speaker notes. When a group agrees that the submitted deck is the only material members may look at during Q&A, that constraint overrides the usual advice: keep the on-slide text that carries numbers, model statements and limitations instead of trimming it for style. Do not silently apply readability rules that delete content the team needs to retrieve.
+- If extra appendix slides are not allowed, convert them into anchors on the existing pages: every likely question should map to a visible slide number, table cell or code line. A single shared question bank with those anchors is more useful than per-person notes because any member can be asked any question.
+- Strong Q&A answer shape: restate the question briefly, give the conclusion first, point to one piece of evidence on a named slide, then state the limitation or next step. Keep it to roughly 30 to 45 seconds. "As shown on slide X" is a safe bridge back to prepared material.
+- Team logistics: one person should drive the deck during Q&A so nobody scrolls in front of the audience; other members answer in turn rather than piling on after a correct answer. Rehearse being asked by non-specialists, not only by the person who prepared that slide.
+- The most useful predicted questions come from gaps between an earlier approved proposal and what was actually implemented, not from generic question lists. Reconcile those gaps before defence so a questioner cannot force an improvised explanation.
