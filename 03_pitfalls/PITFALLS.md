@@ -72,6 +72,7 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 
 ## Tooling and environment
 
+- A generated Office file inherits the generator's theme: if the theme specifies an accent colour and a compact body style, the output will not meet a separate course format even when the text is correct. Read the actual font size, spacing, margins, and colours, and override them when the submission has explicit formatting rules.
 - Before asserting that a program "is not installed on this machine", list the Program Files directories on every drive (C:\Program Files, C:\Program Files (x86), D:\...). Absence from PATH (`command -v`) only proves the binary is not on PATH; desktop applications on Windows are routinely installed under Program Files without being added to PATH. One full listing per drive is cheaper than a wrong conclusion that blocks a deliverable.
 - A PDF converter is usually closer than it looks: LibreOffice headless (`soffice.exe --headless --convert-to pdf --outdir <dir> <file>`) converts DOCX/PPTX to PDF with no extra installs once the Program Files listing has found it.
 - A token-shaped regex run over git history hits the SHAs inside tree and commit objects. Filter by object type first and scan file contents only, or real hits disappear in the noise.
