@@ -66,6 +66,10 @@ Never write the token into git config. Repository-scoped tokens may exist, but a
 
 A private repository is readable by every session authenticated to the same GitHub account. Visibility does not control which chat session can reach it. The practical problem for a new session is discovery, so the repository name and purpose must be recorded in user-level global memory. Making the repository public does not improve access for an authenticated session and exposes internal notes, so private is preferred for this knowledge base.
 
+When a public repository is populated from a personal record such as a transcript or grade report, publish only the fields the knowledge base needs, for example course codes and titles. Keep names, identification numbers, dates of birth, grades, class statistics, and the source document itself out of the public tree. State that boundary in the README so later contributors preserve it.
+
+Before the first commit, scan the working tree for identifiers and provenance wording. A broad grep pattern can match ordinary words, for example a short acronym inside common terms, so inspect every hit rather than treating the output as confirmed matches.
+
 ## Roles
 
 Give each contributor a clear area. One person can own code while another owns written text. When an assistant produces most of a first draft, a person still reads it and takes responsibility. Commit messages describe the change in plain words and do not name the tools that produced the work.
