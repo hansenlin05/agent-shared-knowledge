@@ -71,6 +71,14 @@ Applications installed by the user live in `D:\Program Files` by default. Do not
 
 Never push to GitHub without an explicit instruction from the user. The default destination is the project's own local or OneDrive workspace. Ask before any external write.
 
+## File and folder naming
+
+- Set by the user on 2026-11-27. Folder names use English only with a `NN_` numeric prefix for top-level buckets. Do not introduce Chinese folder names in the active tree; frozen areas explicitly excluded by the user stay untouched.
+- File names themselves are not renamed during a folder-organising pass unless the user asks. Keep content titles in their original language when a translation would lose meaning, such as course materials or Chinese-language source titles.
+- General naming convention from research: ISO 8601 dates (`YYYY-MM-DD` or `YYYYMMDD`) placed first for chronological sorting, ASCII letters and digits with `_` or `-` separators, no spaces or special characters, 3-5 meaningful elements, version suffix `_v01` last, and leading zeros for sequence numbers. Keep names under about 50 characters.
+- Organise by actionability, not topic: work with a defined goal and deadline goes in Projects, ongoing responsibilities in Areas, reference material in Resources, and completed or inactive items in Archives. An active plan with dated deliverables does not belong in Archives.
+- Travel photo practice: group by year then event or place, name files `YYYY-MM-DD_Event_###`, rely on EXIF DateTimeOriginal for grouping, and keep a 3-2-1 backup.
+
 ## Deliverable docs carry no revision history
 
 - Set by the user on 2026-11-27. Documents produced for reading or carrying (itineraries, reports, slides) must not contain decision or audit annotations such as "deleted X", "revised from old plan", "this-round update" or date-stamped correction notes. Revision history and rationale live only in separate local working documents. Deliverables state the current plan as fact, cleanly.
