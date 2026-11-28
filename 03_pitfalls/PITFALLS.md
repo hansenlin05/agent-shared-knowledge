@@ -48,6 +48,7 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - A conclusion that was retired stays retired. Remove it from active documents as well as code, or someone will revive it by mistake.
 - Scanning a submission for process metadata needs word-boundary matching and case sensitivity. A case-insensitive search for a two-letter term will hit ordinary words ("said", "children") and produce false positives; match the standalone token and scan the text inside tables too, not just text frames.
 - When a message says a design/content change is the result of team discussion, treat that as a decision, not a preference to re-litigate. Do not retrofit optimisations from a superseded version unless the user explicitly asks; "based on version X" means X is the base.
+- An event or attraction page can still carry the previous year's celebration copy. Read the year in the headline and the event title before treating its schedule as current; a live page is not proof that the dates apply to the trip year.
 
 ## Collaboration
 
