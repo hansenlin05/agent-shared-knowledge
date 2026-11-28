@@ -61,3 +61,10 @@ For document types that are unfamiliar, check the standard composition, readabil
 - Count pages against the time budget: one slide per minute is a useful first pass, then reconcile with the actual limit. Check for both overtime and a segment so short that it loses points.
 - Render the final deck to PDF and inspect every page at reading size. Look for clipping, overlap, text over the photo subject, and tables that reflow after a text edit.
 - Keep one person driving the deck during Q&A so nobody scrolls in front of the audience. Map each likely question to a visible slide number or table cell before the defence; a shared anchor list is more useful than per-person notes.
+
+## 赞助信递交前调研要点（2026-11-27 补）
+
+- 课程 rubric 已经写全评分口径时，联网调研的重点不是"格式怎么写"，而是 rubric 里要求的具体事实：收件人姓名与现任头衔、官方申请渠道链接、公司使命原句、可引用的同类先例。这些决定内容是否得分，格式调研只作交叉验证。
+- 用三件一手来源即可完成一次高性价比核查：公司/基金会官网的 "Who we are" 页（渠道链接＋使命原句）、近期正式任命新闻稿（收件人是否在任）、非营利合作方项目页（项目覆盖数字）。逐字命中后再用。
+- 同一机构不同年份/不同项目口径可能出现两个都正确的数字。不要为了统一而删掉其中一个；在档案里标清各自来源与口径，被追问时能说明差异即可。
+- 具体请求要落在对方现有机制上（例如已有的积分通道），比泛泛请求更能同时满足 specific ask 与 mutual benefits 两项评分。
