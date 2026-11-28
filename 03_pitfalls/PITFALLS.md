@@ -107,6 +107,8 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - If a whole-directory rename fails, moving the children can still succeed. Record the partial result explicitly in the rollback log so a later cleanup does not assume the move never happened.
 - On Windows, even an empty placeholder directory can hold a handle and reject a rename with sharing violation. To restore data to that path, move the contents in child by child without touching the locked directory itself; leave the empty source stub if it cannot be removed.
 - After a child-by-child rollback, a destination file count higher than the recorded source count does not imply corruption. Check modification times and backup folders for concurrent writers before flagging the operation as failed.
+- When renaming a whole tree of nested directories, a rollback log that computes each target by replaying the original path through the mapping gets the wrong path whenever a parent was also renamed. Rebuild every target by mapping each path component independently through a global basename dictionary, then verify against the filesystem.
+- A rename batch that aborts midway can still leave most operations applied. Before retrying, re-scan the filesystem to see which source paths are gone and which targets exist; mark the completed items from verified state instead of re-running them.
 
 ## Credentials
 
