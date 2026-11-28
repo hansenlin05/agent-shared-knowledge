@@ -53,6 +53,11 @@ The full prompt text, the seven hard constraints, source notes and the self-chec
 - No metaphors, no stock phrases.
 - After the English body, add a separate paragraph in Chinese explaining the generation logic. That paragraph is not part of the body.
 
+## R pipe operator
+
+- Set by the user on 2026-11-27. Generated or rewritten R code uses the base pipe `|>` only; never introduce the magrittr `%>%`.
+- Assignment prompt text is verbatim source and is never edited, including any `%>%` it contains. Convert only code you generate. Full rule: `07_tools/R_AND_PYTHON.md`.
+
 ## Punctuation in slides and informal short text
 
 - Set by the user on 2026-11-26. In slides and other informal short text, do not add a terminal period to titles, labels, bullet points or standalone short lines, even when the line is grammatically complete. Connected prose and verbatim quotations keep normal punctuation. Never remove dots inside decimals, versions, abbreviations, filenames or URLs.

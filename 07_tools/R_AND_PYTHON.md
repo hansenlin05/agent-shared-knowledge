@@ -33,6 +33,11 @@ Reusable workflow rules for analysis scripts that must be reproduced, audited, o
 - Scan for process metadata with word-boundary matching and case sensitivity, and include table text. Case-insensitive two-letter matches hit ordinary words and waste an audit cycle.
 - When a deliverable is rebuilt from another version, state which parts are inherited and which are overwritten before editing.
 
+## Pipe operator in R
+
+- When generating or rewriting R code, use the base pipe `|>` only. Do not introduce the magrittr `%>%`, even when source code nearby uses it.
+- Supplied assignment prompt text is verbatim source. Do not edit it, including any `%>%` it already contains. Apply the rule only to code you generate yourself.
+
 ## Tool notes
 
 - R: a bare `====` divider is parsed as chained comparison and halts the script. Prefix every divider with the comment marker before joining source files.
