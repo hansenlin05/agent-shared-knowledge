@@ -17,6 +17,12 @@ Extracted from user-level long-term memory. These apply across projects unless t
 - Before modifying any workspace file, check whether another member has contributed updates. Confirm before editing, so nobody's work is overwritten.
 - Do not leave backup copies or checklist files in a shared workspace unless the user asks for them. The user removes these as unnecessary. Keep any safety copy in a local hidden backup folder instead, and do not recreate the shared files after deletion.
 
+## Knowledge base classification
+
+- A repository meant to hold reusable knowledge is classified by the use an entry serves and the content it contains, not by its source such as a course code or document type. A method belongs to the problem it solves.
+- Names for general-purpose knowledge bases stay source-neutral. Do not put an institution, course, or other source prefix in the repository name.
+- When the intended structure is not explicit, confirm source-based versus use-based grouping before building a large skeleton. A source-based first draft can require full reclassification.
+
 ## Simulated data stays out of deliverables
 
 - If a project's data include randomly generated or simulated values, keep that fact only in local WorkBuddy archives: a dedicated note under WorkbuddyWorkplace and the `.workbuddy/memory` log. Never write it into submissions, deliverables, or a GitHub repository.
