@@ -33,6 +33,7 @@ Repository visibility was chosen as private on 2026-11-24. If a future session n
 | `06_design/` | Poster design, slide construction and audit, speaking scripts, single-source reference files | Designing or checking a visual deliverable |
 | `07_tools/` | R and Python working conventions for reproducible analysis | Writing or auditing an R/Python analysis chain |
 | `08_human_signals/` | Human reviewer signals in text, code and work artifacts; safe habits for mimicking human practice | Reviewing an artifact as a human reader would, or deciding what habit to change |
+| `09_travel/` | Travel planning and travel-document production experience, with industry-consensus research | Planning a trip, or producing itinerary / quick-reference / customs-overview documents |
 
 One topic has one home. Before adding a note, check the route above and append to the existing file. Do not create a parallel section in another file; link to it instead.
 

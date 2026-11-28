@@ -1,0 +1,82 @@
+# Travel Planning and Travel-Document Production
+
+Set from a cross-border winter city trip (2026-11 planning cycle), after a round of
+research on travel-planning industry consensus. Distilled to be reusable for any
+city trip, cross-border rail/bus travel, and the documents produced around them.
+
+## 1. Industry consensus (researched 2026-11-28)
+
+Sources: itinerary-planning guides (hetuzhi, people-also-ask), pre-departure
+document checklists (yomooo, checklistforge, visaclick). Convergent rules:
+
+- Anchor-first scheduling: lock the most capacity-constrained bookings first
+  (fixed-time trains, timed-entry tickets), then schedule everything else around
+  those anchors. Fixing sights first and hunting tickets later forces rework.
+- One main activity per day, plus light fillers. A full day of distant stops
+  burns time in transit, queues and wayfinding.
+- Same-area activities on the same day; plan routes with no backtracking.
+- Buffers: reserve entry/queue time per segment, keep unallocated slack each day,
+  and treat transit times as ranges, not single values. Check each segment:
+  previous end + transit + entry preparation must fit inside the reservation
+  window. Slack at the end of the day cannot rescue a morning timed slot.
+- Re-verify opening hours and closures 1–2 days before each visit; holiday
+  schedules override regular weekly schedules (a regular closed weekday may be
+  open on a holiday, and vice versa). Do not rely on second-hand guides.
+- Prefer transport with high frequency or changeable rules; keep arrival and
+  departure days loose; plan luggage storage before the travel day.
+- One-page quick-reference itinerary: dates, lodging, transport, bookings,
+  order numbers, addresses and phone numbers in one place; printed and digital
+  copies stored separately; shared with all travellers.
+- Border/customs preparedness: be ready to state purpose of visit, accommodation,
+  return transport and funds; carry printed confirmations of bookings.
+
+## 2. Itinerary planning practice
+
+- Non-changeable, already-paid transport (e.g. issued train tickets) is the
+  skeleton. Cancel-and-rebook is not a plan; schedule around what is paid for.
+- Walk-in-only restaurants: arrive shortly before opening; the queue is shortest
+  at opening. List same-area backups with addresses in the plan.
+- When a timed-entry activity follows an uncontrollable queue (walk-in dining),
+  insert a skippable stop between them; it absorbs overrun without moving the
+  timed slot. Prefer slightly earlier timed slots over later ones.
+- Weather-dependent activities (open-air decks, viewing platforms): do not
+  prepay. Mark them "decide on the day by weather/visibility", check same-day
+  ticket availability online in the morning, and define where the freed time
+  goes if skipped. Note which part of the attraction is outdoor vs indoor —
+  an indoor level keeps value in bad weather; only the open-air part depends
+  on the sky.
+- Holiday opening hours must be read from the venue's official holiday table,
+  which overrides the regular weekly table.
+- On the departure day of a multi-night stay, do not route back to the hotel:
+  check out with luggage, confirm storage at the day's destination in advance,
+  and go directly from there to the departure station.
+- Late-evening arrivals need the final leg home planned in advance (transit
+  cutoffs, taxi availability at the border/after customs).
+- Cross-border shopping: keep receipts together for inspection; know the duty
+ -free allowance and the length-of-stay threshold that sets it; both directions
+  of cannabis transport stay illegal regardless of local legality.
+- Keep a working document (not a deliverable) recording final decisions, their
+  reasons and excluded options, so a future session can reconstruct why.
+
+## 3. Travel-document production
+
+- Two-layer document set: a detailed version (page count free) for planning, and
+  a pocket quick-reference version with a hard print ceiling (count sheets × 2
+  for double-sided). The ceiling is a hard constraint; verify after every edit.
+- A one-page English overview prepared for border/customs inspection: purpose of
+  visit, traveller and visa/passport table with blanks to fill, itinerary
+  summary, accommodation with phone, cross-border transport with booking number,
+  return plan. Facts only, no revision history, no marketing tone.
+- Customs-facing documents may carry project-specific exclusions (topics the
+  traveller does not want to present at the border). Record such exclusions in
+  the working document and enforce them on every future sync.
+- Generate documents from a single markdown source with a script; never edit
+  generated docx in place for content changes (see `03_pitfalls/PITFALLS.md`).
+  Verify page counts by converting to PDF and counting pages, and spot-check
+  rendered pages visually.
+- Deliverable travel documents state the current plan as fact: no "removed X",
+  "changed from previous plan" annotations (see `00_preferences/PREFERENCES.md`).
+- Put navigation-ready addresses (street addresses, station names, phone numbers)
+  in a dedicated table; travellers copy-paste them into maps or dial them.
+- Meal plan as a table: slot → first choice with address and hours → backup.
+  Mark which bookings are unnecessary (walk-in), optional, or mandatory.
