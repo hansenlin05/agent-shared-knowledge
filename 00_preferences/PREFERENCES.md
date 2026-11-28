@@ -65,3 +65,8 @@ Applications installed by the user live in `D:\Program Files` by default. Do not
 ## Sync defaults
 
 Never push to GitHub without an explicit instruction from the user. The default destination is the project's own local or OneDrive workspace. Ask before any external write.
+
+## Deliverable docs carry no revision history
+
+- Set by the user on 2026-11-27. Documents produced for reading or carrying (itineraries, reports, slides) must not contain decision or audit annotations such as "deleted X", "revised from old plan", "this-round update" or date-stamped correction notes. Revision history and rationale live only in separate local working documents. Deliverables state the current plan as fact, cleanly.
+- Corollary: when a plan item is dropped, remove its traces from deliverables entirely; do not leave "kept out" notes behind. Keep the rationale in the working doc so it can still be recalled later.
