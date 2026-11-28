@@ -89,3 +89,9 @@ Never push to GitHub without an explicit instruction from the user. The default 
 
 - Set by the user on 2026-11-27. Documents produced for reading or carrying (itineraries, reports, slides) must not contain decision or audit annotations such as "deleted X", "revised from old plan", "this-round update" or date-stamped correction notes. Revision history and rationale live only in separate local working documents. Deliverables state the current plan as fact, cleanly.
 - Corollary: when a plan item is dropped, remove its traces from deliverables entirely; do not leave "kept out" notes behind. Keep the rationale in the working doc so it can still be recalled later.
+
+## Travel attachments and identity documents
+
+- Set by the user on 2026-11-28. When the user sends travel-related attachments, move them out of the source path into the trip workspace, place them in the matching trip folder, and rename them to English ISO-date names with a `_vNN` suffix where versions exist.
+- Keep passports and similar identity documents in a separate `Passports/` folder at the trip root. Preserve the PDF and add a local Markdown extract of the biographical fields and MRZ for reuse in forms.
+- Update every in-project reference after renaming. Identity data stays local: never write passport numbers into the shared knowledge base, a repository, or a deliverable.
