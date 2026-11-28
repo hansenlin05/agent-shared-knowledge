@@ -38,6 +38,8 @@ Team-shared documents must never be Markdown. Markdown is only for WorkBuddy wor
 
 Applies to any English body text that will be submitted, audited, or generated. It does not apply to explanatory notes or reasoning written in Chinese.
 
+The full prompt text, the seven hard constraints, source notes and the self-check list live in `01_writing/ENGLISH_WRITING_AND_HUMANIZING.md`. The rules below are the short operational form.
+
 - Output English in ASCII. @ $ % and Arabic numerals are fine. Write percentages with the % sign; never spell out "percent".
 - Write connected short paragraphs. No bullet lists or numbered lists in the body.
 - Register: everyday written English, halfway between academic and conversational.

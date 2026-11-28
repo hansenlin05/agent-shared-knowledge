@@ -47,3 +47,17 @@ For document types that are unfamiliar, check the standard composition, readabil
 - When applying bulk text changes, diff the result against the backup by shape ID and geometry. This catches unintended edits that a single-file inspection misses, such as alignment spaces or cover styling collapsed by a blanket double-space cleanup.
 - Some text is split across many runs within one paragraph or table cell. Per-run string replacement silently misses patterns that cross run boundaries. For tables and short labels, verify the reconstructed cell text after editing, not just the run you expected to hit.
 - Render the edited deck to PDF and view every page before syncing; a wider table or narrowed textbox can reflow lines and create overlap that shape-boundary checks alone will not catch.
+
+## Building and auditing a slide deck
+
+- Fix the canvas ratio and target device before building. A template saved in one ratio and exported in another will crop or letterbox, and no amount of per-slide tweaking fixes the mismatch globally.
+- Use fonts available on the presenting machine. A substitution at open time changes line breaks and table widths, so the deck that was audited is not the deck that is shown.
+- Keep tables within a readable cell budget: state the font floor and the maximum row and column count in the deck's own brief. When a table must split across slides, repeat the header row and keep the same column order.
+- Every number on a slide carries its source label and reporting period in the same view. A number quoted from a different year alongside current figures will be read as a comparison even when it is not one.
+- Audit charts against the underlying data, not the rendered image alone: axis origin, tick spacing, legend mapping, and the values behind each series. A visually convincing chart can still plot the wrong column.
+- Unicode subscripts inside large text runs can be dropped by PDF text extraction. Verify equation slides by rendering the region to an image and reading the image back, not by searching extracted text.
+- Check hidden slides, speaker notes, and external links before delivery. Notes are a separate leak surface from the visible slide, and a hidden page still ships with the file.
+- Reset author, last-modified-by, and comments in the file properties of any deck produced by a script.
+- Count pages against the time budget: one slide per minute is a useful first pass, then reconcile with the actual limit. Check for both overtime and a segment so short that it loses points.
+- Render the final deck to PDF and inspect every page at reading size. Look for clipping, overlap, text over the photo subject, and tables that reflow after a text edit.
+- Keep one person driving the deck during Q&A so nobody scrolls in front of the audience. Map each likely question to a visible slide number or table cell before the defence; a shared anchor list is more useful than per-person notes.

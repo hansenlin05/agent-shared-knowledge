@@ -20,17 +20,20 @@ The content includes AI-related wording, internal process notes, and records of 
 
 Repository visibility was chosen as private on 2026-11-24. If a future session needs to change this, confirm with the user first.
 
-## Directory map
+## Directory map and topic routing
 
-| Path | Contents |
-|---|---|
-| `00_preferences/` | Global user preferences and working conventions |
-| `01_writing/` | English writing rules, human-voice prompts, de-AI guidance |
-| `02_audit/` | Code and comment audit methodology, process-evidence principle |
-| `03_pitfalls/` | Mistakes made and corrections learned, kept general |
-| `04_stata/` | Stata-specific command whitelist; ignore if the project does not use Stata |
-| `05_collaboration/` | GitHub sync, shared-repo rules, credential handling |
-| `06_design/` | Design research: poster design, visual conventions, and `CREATION_RESEARCH.md` (researched composition and readability rules for speaking scripts, closing slides, and single-source reference files) |
+| Path | Contents | Route here when |
+|---|---|---|
+| `00_preferences/` | Global user preferences and working conventions | Preparing any deliverable, or deciding what stays out of a submission |
+| `01_writing/` | English and Chinese prose prompts, de-AI rules, self-check list | Drafting or revising body text |
+| `02_audit/` | Audit methodology, process-evidence principle, source and web evidence checks | Reviewing code, text, numbers, or online claims |
+| `03_pitfalls/` | Mistakes made and corrections learned, kept general | A concrete failure needs to be recorded or avoided |
+| `04_stata/` | Stata command whitelist tied to a completed course; skip unless the project uses Stata | Checking whether a Stata command has a course source |
+| `05_collaboration/` | GitHub sync, shared-repo rules, credential handling | Pushing, resolving conflicts, or handling tokens |
+| `06_design/` | Poster design, slide construction and audit, speaking scripts, single-source reference files | Designing or checking a visual deliverable |
+| `07_tools/` | R and Python working conventions for reproducible analysis | Writing or auditing an R/Python analysis chain |
+
+One topic has one home. Before adding a note, check the route above and append to the existing file. Do not create a parallel section in another file; link to it instead.
 
 ## How a new session should use this repository
 
@@ -38,7 +41,12 @@ Repository visibility was chosen as private on 2026-11-24. If a future session n
 2. Read the relevant topic file only when that topic comes up. Do not load everything.
 3. `04_stata/` is optional. Skip entirely for projects using R, Python, or other tools.
 4. Mandatory: write back every pitfall and every reusable lesson as soon as it is encountered, in the same session and without waiting to be asked. Append to the right file here rather than creating a new document in each project workspace.
-5. Keep entries short, factual, and general. Strip project-specific names, numbers, and dates unless the date records when the convention was set. Commit and push the write-back in the same turn, then confirm the remote SHA equals local HEAD.
+5. Keep entries short, factual, and general. Strip project-specific names, numbers, and dates unless the date records when the convention was set.
+6. Commit and push the write-back in the same turn. Use the credential pointer in `05_collaboration/GITHUB_AND_COLLABORATION.md`; never write a token value into a file or a command that gets logged. Confirm the remote SHA equals local HEAD with a fresh remote query, and scan the working tree and git log for provenance wording before calling the push clean.
+
+## Language convention
+
+Content language follows the topic and is not normalised by translation. Writing and collaboration rules are in English; audit, tooling, and design notes may be Chinese or English. A new entry follows the language of the file it is appended to. Do not translate an existing entry only to make the repository look uniform.
 
 ## Safety boundary
 

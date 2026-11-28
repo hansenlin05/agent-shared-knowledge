@@ -35,6 +35,9 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - Exported Word tables often need a manual row for fixed effects. Check the finished file, not the export command.
 - Green or coloured borders in a generated table usually come from later manual saves, not from the export code. Inspect the saved file.
 - A Byte Order Mark at the start of a text file can break submission parsing. Write plain ASCII when the target expects it.
+- When appending to an append-only log, an edit anchor taken from a repeated phrase or the start of the previous entry can overwrite an existing entry instead of adding a new one. Read the exact tail of the file first, confirm the anchor is unique, then replace it with the original text plus the new entry.
+- If a wrong replacement happens, restore immediately by putting the new entry back in front of the overwritten text and keeping chronological order. Do not continue appending while the damage is unrepaired.
+- Give every log entry a stable timestamp or unique event name as a prefix, so it is easy to locate and less likely to match repeated text by accident.
 
 ## Writing and review
 
@@ -72,6 +75,7 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 
 ## Tooling and environment
 
+- Line endings differ across operating systems. The same script can produce logs of different lengths on Windows and on a Mac. This is normal. Judge a log by its content and page count, not by matching a line count from another machine.
 - A generated Office file inherits the generator's theme: if the theme specifies an accent colour and a compact body style, the output will not meet a separate course format even when the text is correct. Read the actual font size, spacing, margins, and colours, and override them when the submission has explicit formatting rules.
 - Before asserting that a program "is not installed on this machine", list the Program Files directories on every drive (C:\Program Files, C:\Program Files (x86), D:\...). Absence from PATH (`command -v`) only proves the binary is not on PATH; desktop applications on Windows are routinely installed under Program Files without being added to PATH. One full listing per drive is cheaper than a wrong conclusion that blocks a deliverable.
 - A PDF converter is usually closer than it looks: LibreOffice headless (`soffice.exe --headless --convert-to pdf --outdir <dir> <file>`) converts DOCX/PPTX to PDF with no extra installs once the Program Files listing has found it.
