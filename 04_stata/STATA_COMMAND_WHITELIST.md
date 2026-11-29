@@ -553,3 +553,5 @@
 - `graph hbar` 不接受 `xtitle()`（报 `xtitle() not allowed, xaxis1 does not exist`，r(198)）。要消掉 `(mean) varname` 这类自动轴标题，把统计量从 `(mean)` 换成 `(asis)`，轴标题随统计量名一起消失。
 - 给 hbar 类图形放大文字：必须先显式 `xsize()`/`ysize()` 设定画布，再用适中的 `scale()` 配合 `labsize(large/medium)`；跳过画布直接 `scale(3+)` 会把国名/类别标签挤成重叠、标题溢出画布。折线/散点图（twoway）对 `scale()` 宽容得多，`scale(2.2)` 即可整体放大。
 - x 轴刻度标签放大后放不下：优先 `angle(45)` 旋转 + 降低刻度密度（如 `xlabel(2001(2)2021)`）+ 缩短最长标签文字，而不是缩小字号。
+- `scale(2)` 类大字号放大在固定画布（`xsize/ysize` 不变）下会把**竖排 y 轴标题**撑出绘图区上缘，导出 PNG 顶部直接裁掉字符，且 LibreOffice/pptx 均按原样嵌入不会提示。修复优先级：缩短轴标题文字 > 加大 `ysize`；改完必须用程序化检查验证（导出 PNG 顶部/底部若干行内出现暗像素即裁剪），不要只看缩略图。
+- Windows 上 Stata 可执行文件不一定在 `C:/Program Files`（也可能在 `D:/Program Files\StataNow19\`），PATH 里也未必有；调用前先 `ls` 两个盘的 Program Files 确认完整路径，不要凭记忆路径直接调用。
