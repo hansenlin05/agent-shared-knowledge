@@ -55,3 +55,5 @@ Reusable workflow rules for analysis scripts that must be reproduced, audited, o
 - `paragraph.runs` 每次访问都返回新建的 `_Run` 代理列表，`r is para.runs[0]` 恒为 False。按身份比较判断"是否第一个 run"会让文字替换静默失效——脚本正常退出、不保存报错，只有重新 dump 单元格文本才能发现没改成功。
 - 正确写法：`for i, r in enumerate(para.runs): if i == 0: r.text = ...`。凡对 python-pptx（及同类 ORM/代理封装）做"改第一个元素"操作，一律用索引，不用身份比较。
 - 批量替换表格单元格文字后，必须重新打开文件 dump 全部目标单元格文本做回读验证，不能只信脚本退出码。
+- 同一段落要"用新句替换旧句"时，若代码是追加新 run 而不是改第一个 run，旧句不会消失，最终整段读起来是旧句+新句拼在一起。改写一律走"第一个 run 写新文本、其余 run 从 XML 删除"，改完 dump 段落全文确认只出现一次；不能只在末尾加 run 了事。
+- 表格单元格同样可能含多个 run（排版过的文档常见）。覆盖单元格文字要清掉多余 run，否则旧内容残留。回读时逐格 dump `cell.text`，不要用文件哈希或脚本退出码判断是否改对。
