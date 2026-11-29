@@ -95,3 +95,9 @@ Never push to GitHub without an explicit instruction from the user. The default 
 - Set by the user on 2026-11-28. When the user sends travel-related attachments, move them out of the source path into the trip workspace, place them in the matching trip folder, and rename them to English ISO-date names with a `_vNN` suffix where versions exist.
 - Keep passports and similar identity documents in a separate `Passports/` folder at the trip root. Preserve the PDF and add a local Markdown extract of the biographical fields and MRZ for reuse in forms.
 - Update every in-project reference after renaming. Identity data stays local: never write passport numbers into the shared knowledge base, a repository, or a deliverable.
+
+## Numeric and spelling convention for generated text
+
+- Set by the user on 2026-11-28. Use Arabic numerals for every number in generated or rewritten body text: 30, not thirty; 6, not six; 30,000, not thirty thousand. Percentages use the % sign. This supersedes the older wording that merely allowed Arabic numerals.
+- English deliverables use Canadian spelling throughout: paediatric, specialised, favourite, organisation, programme. Keep proper names and verbatim quotations in their source form; convert the surrounding narrative only.
+- Leave dates, URLs, filenames and version strings in their original format.
