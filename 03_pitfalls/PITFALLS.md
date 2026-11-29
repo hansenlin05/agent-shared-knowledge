@@ -117,6 +117,7 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - A token scoped to one repository cannot create or push to another repository. Do not reuse it by assumption.
 - If an integration returns 403 for repository creation, that is a permission boundary, not an expired login. Do not keep retrying or reconnecting unrelated services.
 - A private repository can return 404 through an integration while the repository exists and a local token can read it. Treat that 404 as the connector's access boundary, not proof that the repository is gone; use the credential pointer and the API directly.
+- Government fee amounts change annually under statutory inflation adjustments, and the official agency FAQ page can lag behind the current rate. Orphaned third-party pages keep obsolete amounts and one may say "free" while another quotes an older fee. Verify the current amount and its effective date against the Federal Register notice for the current fiscal year, not against search snippets or the agency FAQ.
 
 ## Reporting statistics in notes and slides
 

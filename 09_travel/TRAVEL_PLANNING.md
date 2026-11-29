@@ -29,6 +29,18 @@ document checklists (yomooo, checklistforge, visaclick). Convergent rules:
   copies stored separately; shared with all travellers.
 - Border/customs preparedness: be ready to state purpose of visit, accommodation,
   return transport and funds; carry printed confirmations of bookings.
+- Separate the travel authorisations from the entry record. A 10-year B1/B2 visa
+  issued to a PRC passport holder needs a valid EVUS enrolment for every mode of
+  arrival including land and rail; EVUS is not ESTA and does not replace the visa.
+  A separate Form I-94 arrival record is still required at a land border for
+  non-US/non-Canadian citizens. Check both, because clearing one does not clear
+  the other.
+- Advance I-94 enrolment is a 7-day window before arrival, not an arbitrary
+  "at least 7 days in advance" deadline. A prepaid provisional I-94 does not
+  guarantee admission; CBP finalises the record at the port of entry. After
+  entry, retrieve the actual I-94 online and check the admitted-until date and
+  class of admission. Land departure may not be recorded automatically for a
+  non-Canadian citizen, so keep tickets and entry stamps as exit evidence.
 
 ## 2. Itinerary planning practice
 
