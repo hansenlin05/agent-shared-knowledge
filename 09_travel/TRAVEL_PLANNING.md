@@ -57,6 +57,11 @@ document checklists (yomooo, checklistforge, visaclick). Convergent rules:
   of cannabis transport stay illegal regardless of local legality.
 - Keep a working document (not a deliverable) recording final decisions, their
   reasons and excluded options, so a future session can reconstruct why.
+- When a multi-round research archive holds decisions later superseded by a paid
+  or issued booking, put the current decision record at the top with a clear
+  archive declaration, delete the obsolete decision blocks, and keep source
+  quotes and audit evidence. A retired conclusion left in the body can be
+  revived by a later reader.
 
 ## 3. Travel-document production
 
@@ -76,6 +81,11 @@ document checklists (yomooo, checklistforge, visaclick). Convergent rules:
   rendered pages visually.
 - Deliverable travel documents state the current plan as fact: no "removed X",
   "changed from previous plan" annotations (see `00_preferences/PREFERENCES.md`).
+- Status fields such as fees paid, tickets issued and bookings confirmed must
+  agree across every deliverable and the working document. Scan all versions for
+  the status term before finishing: a quick-reference card or a customs overview
+  that says a fee was prepaid while the working document still lists it as a
+  todo is a live contradiction.
 - Put navigation-ready addresses (street addresses, station names, phone numbers)
   in a dedicated table; travellers copy-paste them into maps or dial them.
 - Meal plan as a table: slot → first choice with address and hours → backup.

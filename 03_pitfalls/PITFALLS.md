@@ -116,6 +116,7 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - Never write a token into a document, script, log, or git config. Store it in a local credential file and read it at push time.
 - A token scoped to one repository cannot create or push to another repository. Do not reuse it by assumption.
 - If an integration returns 403 for repository creation, that is a permission boundary, not an expired login. Do not keep retrying or reconnecting unrelated services.
+- A private repository can return 404 through an integration while the repository exists and a local token can read it. Treat that 404 as the connector's access boundary, not proof that the repository is gone; use the credential pointer and the API directly.
 
 ## Reporting statistics in notes and slides
 
