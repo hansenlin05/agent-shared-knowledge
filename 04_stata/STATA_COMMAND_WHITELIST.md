@@ -545,3 +545,11 @@
 - 已标注的原文不一致：Test Seven 的 tset 与 Quiz 15 的 tsset；testparam 与 testparm；Q13graph.png 与 Q14graph.png；test5table.docx 与 Test6table.docx；个别 OCR 乱码（如 dIngdp/Ingdp 即 dlngdp/lngdp）。
 - 若需要更精确的逐字核对，建议补充上传各测验的完整版文件或参考答案。
 
+
+## Stata 批模式与图形导出（Windows）
+
+- `StataXX-64.exe -b do file.do` 在 Windows 跑完含图形导出的整链后，进程经常停在"图形"窗口不自动退出；shell 的 `&&` 串联会被它无限阻塞。判定链完成只看 log 结尾的 `end of do-file` 与产出文件时间戳，确认后可安全 `Stop-Process`，不影响已写盘输出。批量跑多条链时用"启动 → 轮询 log 标记 → 杀进程 → 下一条"的模式，不要依赖退出码。
+- 判定 Stata 批运行是否出错不能信退出码（恒 0），必须 grep log 中的 `r(198)` 等 `r(#)` 行和 `end of do-file` 计数。
+- `graph hbar` 不接受 `xtitle()`（报 `xtitle() not allowed, xaxis1 does not exist`，r(198)）。要消掉 `(mean) varname` 这类自动轴标题，把统计量从 `(mean)` 换成 `(asis)`，轴标题随统计量名一起消失。
+- 给 hbar 类图形放大文字：必须先显式 `xsize()`/`ysize()` 设定画布，再用适中的 `scale()` 配合 `labsize(large/medium)`；跳过画布直接 `scale(3+)` 会把国名/类别标签挤成重叠、标题溢出画布。折线/散点图（twoway）对 `scale()` 宽容得多，`scale(2.2)` 即可整体放大。
+- x 轴刻度标签放大后放不下：优先 `angle(45)` 旋转 + 降低刻度密度（如 `xlabel(2001(2)2021)`）+ 缩短最长标签文字，而不是缩小字号。
