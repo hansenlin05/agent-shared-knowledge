@@ -50,6 +50,10 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - When a message says a design/content change is the result of team discussion, treat that as a decision, not a preference to re-litigate. Do not retrofit optimisations from a superseded version unless the user explicitly asks; "based on version X" means X is the base.
 - An event or attraction page can still carry the previous year's celebration copy. Read the year in the headline and the event title before treating its schedule as current; a live page is not proof that the dates apply to the trip year.
 
+- "At least N days before" and "up to N days before" are opposite instructions and both appear in travel advice. Always copy the authority's exact preposition into the source note; a reversed deadline makes a traveller apply on a day when the system is not yet open.
+- A mobile-app rename (CBP One to CBP Link) leaves old tutorials functional-looking but wrong. Keep the current official name in deliverables and mention the former name only when explaining obsolete instructions.
+
+
 ## Collaboration
 
 - Give each contributor a distinct role. When one member has weak skills in an area, do not assign that area to them even as a "small" task. If they need to explain something, give them a read-only explanation card, not a coding task.
@@ -110,6 +114,9 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - After a child-by-child rollback, a destination file count higher than the recorded source count does not imply corruption. Check modification times and backup folders for concurrent writers before flagging the operation as failed.
 - When renaming a whole tree of nested directories, a rollback log that computes each target by replaying the original path through the mapping gets the wrong path whenever a parent was also renamed. Rebuild every target by mapping each path component independently through a global basename dictionary, then verify against the filesystem.
 - A rename batch that aborts midway can still leave most operations applied. Before retrying, re-scan the filesystem to see which source paths are gone and which targets exist; mark the completed items from verified state instead of re-running them.
+
+- "Regenerate, do not edit in place" still requires reading the source line by line. Generate new files under new names, diff every source line against the new one (expect only planned edits), compare generated docx units to their markdown source, and only then move originals into a hidden backup; a visual check alone cannot prove no omission.
+
 
 ## Credentials
 

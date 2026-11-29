@@ -102,3 +102,8 @@ document checklists (yomooo, checklistforge, visaclick). Convergent rules:
   in a dedicated table; travellers copy-paste them into maps or dial them.
 - Meal plan as a table: slot → first choice with address and hours → backup.
   Mark which bookings are unnecessary (walk-in), optional, or mandatory.
+
+- When someone claims a travel document is "no longer needed", treat it as a hypothesis: enumerate the official changes in the last 12 months that could be misread (fee changes, preclearance, app renames, paper-form removal, stamp policy, nationality exemptions) and check each against first-party sources before accepting or rejecting it.
+- Border paperwork has two separate layers: the admission record itself (e.g. I-94) and the proof of it (paper stub, passport stamp, electronic lookup). Retiring the proof does not retire the record; make that distinction explicit in traveller-facing documents.
+- State advance-application windows with the authority's original preposition: "within/up to N days before" is not "at least N days before". Quote the exact wording in the source list so a later session can catch a reversed direction.
+- For a regenerated document set, proof in three passes: source lines missing from the new file (only planned edits allowed), generated docx versus its markdown unit by unit, and page count plus a policy-specific scan (forbidden topics, status fields). Record the expected diff count so an accidental omission cannot hide among intentional changes.
