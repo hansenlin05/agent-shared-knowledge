@@ -101,3 +101,29 @@ Never push to GitHub without an explicit instruction from the user. The default 
 - Set by the user on 2026-11-28. Use Arabic numerals for every number in generated or rewritten body text: 30, not thirty; 6, not six; 30,000, not thirty thousand. Percentages use the % sign. This supersedes the older wording that merely allowed Arabic numerals.
 - English deliverables use Canadian spelling throughout: paediatric, specialised, favourite, organisation, programme. Keep proper names and verbatim quotations in their source form; convert the surrounding narrative only.
 - Leave dates, URLs, filenames and version strings in their original format.
+
+## 每会话仓库链接仪式（全局适用）
+
+每个新会话开始项前，按以下顺序执行，不跳过：
+
+1. **前置读取**：先读取共享仓库的 `README.md` 与 `00_preferences/PREFERENCES.md`，确认目录映射与全局偏好。
+2. **按需主题读取**：用到某主题（写作、审计、Stata、协作、设计、R/Python、人类审阅信号等）时，再读取对应目录下的既有文件；不要在主题明确的情况下跳过直接读全库。
+3. **远端一致性检查**：在对任何共享仓库文件做修改前，先执行 `git fetch origin main`，比对本地 HEAD 与远端 SHA，确认无他人未合并的改动。
+4. **写回教训**：学到新的可复用教训或踩到坑时，立即追加到对应既有文件；条目简短、通用、去掉项目专名与路径；项目专属内容留在项目工作区记忆。
+5. **后置推送与核对**：写完后当轮 commit + push，使用内嵌凭据 URL + `-c credential.helper=`；推送后再次 `git fetch` 核对远端 SHA 等于本地 HEAD，工作树干净。
+6. **扫描清理**：推送前扫描工作树与 git log，确认无凭据明文、无“AI 生成/模拟值/合成数据”等生成口径残留。
+
+若本轮未涉及共享仓库修改，步骤 1–2 仍作为前置阅读执行；步骤 3–6 可跳过。
+
+## 仓库路径与命令速查（全局适用）
+
+| 项目 | 路径/值 |
+|---|---|
+| 私有仓库 | `https://github.com/hansenlin05/agent-shared-knowledge.git` |
+| 默认分支 | `main` |
+| 本地工作副本 | `E:\Hansen\Documents\ImportantDocuments\UBC\Course Files\ECON 490\.workbuddy\_agent_kb_repo` |
+| 内容源目录 | 工作区根目录 `_通用可复用经验/` |
+| GitHub PAT 规范路径 | `C:\Users\Hansen\.workbuddy\credentials\github_hansenlin05_pat.txt` |
+| 推送命令模板 | `TOK=$(cat "C:/Users/Hansen/.workbuddy/credentials/github_hansenlin05_pat.txt") && GIT_TERMINAL_PROMPT=0 git -C "<repo>" -c credential.helper= push "https://hansenlin05:$TOK@github.com/hansenlin05/agent-shared-knowledge.git" main` |
+| 远端核对命令 | `git fetch origin main && echo "LOCAL: $(git rev-parse HEAD)" && echo "REMOTE: $(git rev-parse origin/main)"` |
+| 凭据扫描命令 | `grep -rniE 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}' --exclude-dir=.git .` |
