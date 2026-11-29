@@ -40,3 +40,9 @@ When a department publishes past honours posters, that archive is the most direc
 ## Process boundary
 
 Reference lists, archive URLs, and design-discussion notes are research material. They do not belong in the submitted poster, paper, table notes, or captions. Submit research content only. Keep the research record in the local workspace.
+
+## 图内文字的一米可读性测量与评分对照
+
+- 海报评分通常按"评分表逐字原文"逐项对照，先取评分原件原文（每个评分维度与档位分值），再逐项给现状取证；模板残留措辞（如照抄别的课程课题的"long run growth accounting regression"）按等价物理解，不为其辩护也不照抄。
+- 图内嵌文字的等效字号测量法：按已知 dpi 导出整页位图，裁剪图内标签区域放大目检，用"1 英寸≈多少像素"换算 cap 高到 pt。阈值参考：正文/表格 ≥24pt，图内轴标签/图例 ≥20pt 有效字号。
+- 实测教训：Stata 默认字号导出的图放置在海报上，轴标签有效字号常只有 5-7pt，一米外不可读——图"存在"不等于"强化展示"。修法优先在出图脚本统一放大标签（labsize/scale）后重跑图链，而不是在版式里拉伸位图；舍弃图是最后手段，只舍弃与相邻文字信息完全重复的图。

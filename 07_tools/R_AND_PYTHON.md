@@ -49,3 +49,9 @@ Reusable workflow rules for analysis scripts that must be reproduced, audited, o
 - Python: a new run needs an explicit font name and size, otherwise it inherits the document default and silently changes the layout.
 - Python: to replace an embedded image, get the relationship id from the shape and set the related part's blob. Assigning to the image blob property does not work.
 - Cross-shell: a file written under a POSIX `/tmp` may be invisible to a native Windows tool. Use the working directory or another path both programs resolve.
+
+## python-pptx 代理对象身份比较陷阱
+
+- `paragraph.runs` 每次访问都返回新建的 `_Run` 代理列表，`r is para.runs[0]` 恒为 False。按身份比较判断"是否第一个 run"会让文字替换静默失效——脚本正常退出、不保存报错，只有重新 dump 单元格文本才能发现没改成功。
+- 正确写法：`for i, r in enumerate(para.runs): if i == 0: r.text = ...`。凡对 python-pptx（及同类 ORM/代理封装）做"改第一个元素"操作，一律用索引，不用身份比较。
+- 批量替换表格单元格文字后，必须重新打开文件 dump 全部目标单元格文本做回读验证，不能只信脚本退出码。
