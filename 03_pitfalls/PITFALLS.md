@@ -2,6 +2,8 @@
 
 Mistakes already paid for, written generally so a new project can avoid them. Keep entries short and factual. Strip project-specific names and numbers.
 
+本文与 `02_audit/AUDIT_METHODOLOGY.md` 的审计执行清单有部分重叠：审计执行以 AUDIT 清单为标准，本文保留尚未入清单的具体失误与教训。两处如有出入，以 AUDIT 清单为准。
+
 ## Data and code
 
 - A rename that relies on word boundaries can miss variables with a prefix. After renaming, grep the old name with the prefix included to confirm zero residue.
@@ -30,7 +32,6 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 
 ## Logs and submission files
 
-- A master script should open one log for the whole chain. Per-file logs create a page-count problem and inconsistent numbers.
 - Ask what the actual page limit is before compressing a log. An assumed limit can waste a full round of work.
 - Exported Word tables often need a manual row for fixed effects. Check the finished file, not the export command.
 - Green or coloured borders in a generated table usually come from later manual saves, not from the export code. Inspect the saved file.

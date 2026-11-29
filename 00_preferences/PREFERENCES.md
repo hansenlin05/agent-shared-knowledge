@@ -5,7 +5,7 @@ Extracted from user-level long-term memory. These apply across projects unless t
 ## Write back every lesson and every pitfall (mandatory)
 
 - Whenever a pitfall is hit or a reusable lesson is learned during a task, write it into the matching file in this repository in the same session. Do not defer it, and do not wait for the user to ask. This applies to every session, not only audit work.
-- Route by topic: naming/process markers and false-positive scans go to `03_pitfalls/`, audit methods and checklists go to `02_audit/`, sync and multi-mirror operations go to `05_collaboration/`, tool quirks go to `03_pitfalls/Tooling and environment`. Append to an existing file rather than opening a new one.
+- Route by topic: naming/process markers and false-positive scans go to `03_pitfalls/`, audit methods and checklists go to `02_audit/`, sync and multi-mirror operations go to `05_collaboration/`, tool quirks go to `03_pitfalls/Tooling and environment`. Append to an existing file rather than opening a new one. `04_stata/` 已删除；课程特定的 Stata 命令白名单不保留在此库，避免携带特定科目口径。
 - Keep each entry short, factual, and general: strip project names, file paths, and dates unless the date fixes when a convention was established. If a lesson is project-specific, keep it in that project's own memory instead.
 - After editing, commit and push in the same turn, then verify the remote SHA matches local HEAD and the working tree is clean.
 
@@ -64,6 +64,10 @@ The full prompt text, the seven hard constraints, source notes and the self-chec
 - Set by the user on 2026-11-27. Generated or rewritten R code uses the base pipe `|>` only; never introduce the magrittr `%>%`.
 - Assignment prompt text is verbatim source and is never edited, including any `%>%` it contains. Convert only code you generate. Full rule: `07_tools/R_AND_PYTHON.md`.
 
+## 通用口径：不携带特定科目
+
+- 此库只保留按“用途”分类的可复用经验，不保留课程特定内容。已删除 `04_stata/`（ECON 490 Stata 命令白名单）及其所有课程专用引用；新条目不得出现课程号、课程名称、教材版本或特定学科的判据。若某经验只在某门课程成立，保留在该课程的项目工作区，不写入此库。
+
 ## Punctuation in slides and informal short text
 
 - Set by the user on 2026-11-26. In slides and other informal short text, do not add a terminal period to titles, labels, bullet points or standalone short lines, even when the line is grammatically complete. Connected prose and verbatim quotations keep normal punctuation. Never remove dots inside decimals, versions, abbreviations, filenames or URLs.
@@ -107,7 +111,7 @@ Never push to GitHub without an explicit instruction from the user. The default 
 每个新会话开始项前，按以下顺序执行，不跳过：
 
 1. **前置读取**：先读取共享仓库的 `README.md` 与 `00_preferences/PREFERENCES.md`，确认目录映射与全局偏好。
-2. **按需主题读取**：用到某主题（写作、审计、Stata、协作、设计、R/Python、人类审阅信号等）时，再读取对应目录下的既有文件；不要在主题明确的情况下跳过直接读全库。
+2. **按需主题读取**：用到某主题（写作、审计、协作、设计、R/Python、人类审阅信号等）时，再读取对应目录下的既有文件；不要在主题明确的情况下跳过直接读全库。
 3. **远端一致性检查**：在对任何共享仓库文件做修改前，先执行 `git fetch origin main`，比对本地 HEAD 与远端 SHA，确认无他人未合并的改动。
 4. **写回教训**：学到新的可复用教训或踩到坑时，立即追加到对应既有文件；条目简短、通用、去掉项目专名与路径；项目专属内容留在项目工作区记忆。
 5. **后置推送与核对**：写完后当轮 commit + push，使用内嵌凭据 URL + `-c credential.helper=`；推送后再次 `git fetch` 核对远端 SHA 等于本地 HEAD，工作树干净。

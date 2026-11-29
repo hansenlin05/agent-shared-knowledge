@@ -28,7 +28,6 @@ Repository visibility was chosen as private on 2026-11-24. If a future session n
 | `01_writing/` | English and Chinese prose prompts, de-AI rules, self-check list | Drafting or revising body text |
 | `02_audit/` | Audit methodology, process-evidence principle, source and web evidence checks | Reviewing code, text, numbers, or online claims |
 | `03_pitfalls/` | Mistakes made and corrections learned, kept general | A concrete failure needs to be recorded or avoided |
-| `04_stata/` | Stata command whitelist tied to a completed course; skip unless the project uses Stata | Checking whether a Stata command has a course source |
 | `05_collaboration/` | GitHub sync, shared-repo rules, credential handling | Pushing, resolving conflicts, or handling tokens |
 | `06_design/` | Poster design, slide construction and audit, speaking scripts, single-source reference files | Designing or checking a visual deliverable |
 | `07_tools/` | R and Python working conventions for reproducible analysis | Writing or auditing an R/Python analysis chain |
@@ -41,10 +40,9 @@ One topic has one home. Before adding a note, check the route above and append t
 
 1. Read `00_preferences/PREFERENCES.md` before drafting any deliverable.
 2. Read the relevant topic file only when that topic comes up. Do not load everything.
-3. `04_stata/` is optional. Skip entirely for projects using R, Python, or other tools.
-4. Mandatory: write back every pitfall and every reusable lesson as soon as it is encountered, in the same session and without waiting to be asked. Append to the right file here rather than creating a new document in each project workspace.
-5. Keep entries short, factual, and general. Strip project-specific names, numbers, and dates unless the date records when the convention was set.
-6. Commit and push the write-back in the same turn. Use the credential pointer in `05_collaboration/GITHUB_AND_COLLABORATION.md`; never write a token value into a file or a command that gets logged. Confirm the remote SHA equals local HEAD with a fresh remote query, and scan the working tree and git log for provenance wording before calling the push clean.
+3. Mandatory: write back every pitfall and every reusable lesson as soon as it is encountered, in the same session and without waiting to be asked. Append to the right file here rather than creating a new document in each project workspace.
+4. Keep entries short, factual, and general. Strip project-specific names, numbers, and dates unless the date records when the convention was set.
+5. Commit and push the write-back in the same turn. Use the credential pointer in `05_collaboration/GITHUB_AND_COLLABORATION.md`; never write a token value into a file or a command that gets logged. Confirm the remote SHA equals local HEAD with a fresh remote query, and scan the working tree and git log for provenance wording before calling the push clean.
 
 ## Language convention
 
@@ -55,3 +53,30 @@ Content language follows the topic and is not normalised by translation. Writing
 No tokens, passwords, or credentials in plaintext anywhere in this repository. Credential pointers by file path are acceptable; the values are not. This rule overrides convenience.
 
 Maintained by Hansen Lin and AI assistants. Initial population 2026-11-24.
+
+## Maintenance and growth cadence
+
+A reusable knowledge base decays without upkeep. The following rhythm keeps it searchable and current without turning maintenance into a separate project.
+
+**Daily (about 10 minutes):** File new notes and links into a single inbox, then process the day's most important items into the matching topic file and record action items. Do not redesign the directory structure.
+
+**Weekly (about 30 minutes):** Clear the inbox — file each note into a topic file or delete it, leaving no open cases. Find up to three orphan notes with no incoming links and either link them into a topic note or archive them. Update one topic note with the week's conclusions so the overview stays current. Archive completed projects.
+
+**Monthly (about 45 minutes):** Delete duplicate and expired content, mark outdated conclusions, and check for conflicting versions. Apply expiration rules: any content without an update date, a source, or a stated scope of applicability should not be used as a decision basis. A mature knowledge base knows when to delete content as well as when to add it.
+
+**Rules that keep the base usable:**
+
+- Maximum four directory levels. Classify by use, not by subject. Deeper nesting makes filing decisions expensive and notes get misfiled.
+- File names are searchable sentences: write "use + keyword" so a name is understandable on its own; avoid date-prefixed names except for logs and diaries.
+- One topic, one entry point. Avoid scattering the same content across files; merge short items into the topic note instead of creating fragment pages.
+- Link only where there is a semantic relationship; link to topic notes, not fragments. Do not mix tags and links into two filing systems. A small fixed tag set (status, type, scenario) is enough; keep it to two or three tags per note.
+- Effectiveness check: can you find an old item within three minutes? Is at least one item reused each week? Does similar work avoid repeated groping? If two weeks pass without any item being reused, check whether notes are too abstract before changing tools.
+
+### Sources used
+
+The maintenance cadence above was checked against the following sources; full text was retrieved for each, so they are treated as first-hand evidence rather than title-only hints:
+
+- Ruan Ji, "Build a personal knowledge base with Markdown: directory structure, bidirectional links, and review mechanism" — four-level directory cap, classify by use not subject, file-name-as-sentence rule, link discipline, weekly 30-minute review (clear inbox, link orphans, update topic note, archive projects).
+- People Also Ask, "How to organize notes so they are easy to find" — one main retrieval path, one topic one entry point, use-first keywords in titles, small fixed tag set, weekly ten-minute re-filing beats one big cleanup.
+- iWeaver, "How to build a personal knowledge base you will actually use" — weekly review to process new entries, remove duplicates, and move completed items out of the active set; replace outdated notes while keeping a marked status history.
+- Worktile, "How to build a personal knowledge base" — three-tier rhythm (daily 10 minutes, weekly 30 minutes, monthly 45 minutes); three effectiveness indicators (three-minute retrieval, weekly reuse, no repeated groping); expiration rules for processes, prices, policies, and product data.

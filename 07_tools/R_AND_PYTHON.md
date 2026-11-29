@@ -1,6 +1,6 @@
 # R and Python Working Conventions
 
-Reusable workflow rules for analysis scripts that must be reproduced, audited, or explained by a person. Concrete failure cases live in `03_pitfalls/PITFALLS.md`; this file states the workflow around them. Stata-specific material stays in `04_stata/`.
+Reusable workflow rules for analysis scripts that must be reproduced, audited, or explained by a person. Concrete failure cases live in `03_pitfalls/PITFALLS.md`; this file states the workflow around them.
 
 ## Layout and paths
 
@@ -20,7 +20,6 @@ Reusable workflow rules for analysis scripts that must be reproduced, audited, o
 
 ## Data handling
 
-- Compute lags before merging datasets. Computing them after a merge lets a missing outcome in one period erase the next period's lag.
 - Convert a logical response to a factor before fitting a classification model, or the call silently fits regression and returns no error rate or confusion matrix.
 - Keep missingness definitions consistent across the chain. A value that is dropped in one step and imputed in another will not survive a denominator check.
 - Keep data-provenance notes about artificially created rows out of deliverables; see `00_preferences/PREFERENCES.md`. If a conclusion depends on such rows, remove them and rerun before presenting it as a finding.
@@ -42,7 +41,6 @@ Reusable workflow rules for analysis scripts that must be reproduced, audited, o
 
 - R: a bare `====` divider is parsed as chained comparison and halts the script. Prefix every divider with the comment marker before joining source files.
 - R: an interpreter can crash in inline mode and run the same code from a script file. Change the execution mode before deciding the code is broken.
-- R: a command that prints "already numeric; no replace" is doing nothing. Delete it rather than leaving it in the log.
 - Python: openpyxl leaves formula caches empty after writing a formula. Excel recomputes on open; this is not data loss.
 - Python: python-docx cannot see an automatic table of contents through `paragraphs` or `tables`. Unpack `word/document.xml` and look for `w:sdt` and the TOC field code.
 - Python: when editing a paragraph's text, write the new text into the first run and blank the rest, or the paragraph splits across runs and formatting breaks.
