@@ -147,3 +147,10 @@ only the revised text.
 - "We are that partner" 这类句子在三方场景（作者、客户、提案对象）里几乎必然指代错误；改成实体名称比加解释更省字。
 - 年份口径是事实，不是措辞：上一年百分比与本年数字同篇并列要视为硬错误；同一数字的不同年份版本（如新闻稿的"前一年"与当年影响报告）不能靠"不标年份"糊过去，定稿只留一个年度。
 - 被动继承的 Word run 结构容易藏语法错（如 "resources is"）。改之前先看 run 切分，尽量只替换出错的那个 run，避免整段重排覆盖他人改动。
+
+## 十一、协作讲稿：编辑注记一律无人称（2026-11-28 补）
+
+- 多人共享的 speaker script 里，"you / your" 只应出现在成员**对台下说话的演讲正文**中；编辑注记、Length 行、Status 行、Overlap 提示、delivery note 一律无人称（the slide owner / the team / the slot / cue words）。读者是全体组员，第二人称会让每个人觉得是在被单独指派或代写。
+- 高代写观感的措辞：'no script has been written for you here'、'Add only your own wording'、'Fill only your own slide block'。改成中性说明（'Only the memorised first and last lines are supplied here; the middle remains cue words'）。版本痕迹 'kept for reference'、'Earlier table wording' 同样从交付物清除。
+- 语速口径统一 100 wpm（约一分钟一页），不要对 ESL 团队套用 130-150 wpm；按此重算每段时长，超限段落标'需由该页负责人精简约 N 词'，不代写。
+- 生成/修改任何交付物前，先按 README 目录映射读取对应主题文件（写作→01_writing、设计/口播→06_design、审计→02_audit、偏好→00_preferences），并把这条作为强制规则写进用户级 MEMORY.md。经验库若不被读取即形同虚设。
