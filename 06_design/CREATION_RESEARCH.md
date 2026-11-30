@@ -11,6 +11,14 @@ For document types that are unfamiliar, check the standard composition, readabil
 - In a Word template, narrow margins (0.5 inch) fit a multi-slide speaking table on one page. Shade the one block that is already filled so placeholders stay obvious.
 - Common failure modes: reading the slide aloud, memorising the whole script word for word, and moving between parts with no signpost.
 
+## Speaking scripts for non-native speakers (e.g. Chinese mother tongue)
+
+- Verify the current figures against the latest visual/poster source before drafting; handoff or planning notes often still carry superseded numbers. State explicitly which values are banned from speech.
+- A no-notes talk needs the visual itself as the cue: give every timed segment a "board action" (point to the exact panel while saying it) and a one-word memory hook. Rehearse segment by segment with a timer, then three full runs, dropping the script from the second run.
+- Budget by word count at roughly 120-130 words/minute for a non-native speaker, leaving slack for pointing and pauses; shorten a detail rather than overrun.
+- Include mother-tongue-specific pronunciation notes: how to read percentage points versus percent, Greek letters and subscripts, coarse versus precise number reading, word-final consonants, and stress placement. Give the exact English recovery phrases for "repeat the question", "let me think", "I don't have the exact figure", and closing down an answer.
+- For a timed Q&A, prepare one 40-50 second skeleton per likely generic question, plus a short list of project-specific points that will not appear on a printed universal question sheet and should only be used if probed verbally.
+
 ## Closing / call-to-action slide
 
 - One action and one message per slide. Keep the ask short, roughly 8 to 12 words.
