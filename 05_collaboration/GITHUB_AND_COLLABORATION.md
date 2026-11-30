@@ -74,6 +74,8 @@ Before the first commit, scan the working tree for identifiers and provenance wo
 
 Give each contributor a clear area. One person can own code while another owns written text. When an assistant produces most of a first draft, a person still reads it and takes responsibility. Commit messages describe the change in plain words and do not name the tools that produced the work.
 
+When a structured team record is filled from version-control history, commit authorship is the evidence for who did a task. Attribute completed work to the recorded author. Do not redistribute ownership across members to make task counts look even, because a balanced count built on invented owners is weaker than an honest imbalance. If a task cannot be tied to a person, leave the field empty rather than guessing. Fields that have no content, such as absence reasons or concerns, may stay blank or read N/A; this satisfies a minimum-record requirement without fabricating events.
+
 ## Reading team chat without being in it
 
 When asked to interpret a conversation you did not take part in, separate three layers before advising. State what is being discussed, then what is factually verifiable, then what should be stopped. Do not merge them.
