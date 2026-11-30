@@ -15,9 +15,10 @@ For document types that are unfamiliar, check the standard composition, readabil
 
 - Verify the current figures against the latest visual/poster source before drafting; handoff or planning notes often still carry superseded numbers. State explicitly which values are banned from speech.
 - A no-notes talk needs the visual itself as the cue: give every timed segment a "board action" (point to the exact panel while saying it) and a one-word memory hook. Rehearse segment by segment with a timer, then three full runs, dropping the script from the second run.
-- Budget by word count at roughly 120-130 words/minute for a non-native speaker, leaving slack for pointing and pauses; shorten a detail rather than overrun.
+- Budget by word count. Research sources disagree on the ideal rate (GWU and British Council/Michigan/Twente say about 100 wpm, others 120-160); default to about 100 wpm for technical material or an explicit request, which gives roughly 700 words in seven minutes. Read the actual script with a word-count script instead of estimating: manual estimates drifted by 80 words in one script. 100 wpm is an average, not a monotone rate — pause at transitions, slow for numbers and definitions, and cut a detail rather than overrun.
 - Include mother-tongue-specific pronunciation notes: how to read percentage points versus percent, Greek letters and subscripts, coarse versus precise number reading, word-final consonants, and stress placement. Give the exact English recovery phrases for "repeat the question", "let me think", "I don't have the exact figure", and closing down an answer.
 - For a timed Q&A, prepare one 40-50 second skeleton per likely generic question, plus a short list of project-specific points that will not appear on a printed universal question sheet and should only be used if probed verbally.
+- Non-native rehearsal method that works: memorise only the signpost sentences and one cue word per section, not the full text; record each section alone and change exactly one problem per take (filler words this round, pace next round); rehearse the opening and closing lines to automaticity because nervousness peaks at the start. Native-like signalling matters more than advanced vocabulary — short active sentences and fixed transitions survive pressure better than written-style prose.
 
 ## Closing / call-to-action slide
 
