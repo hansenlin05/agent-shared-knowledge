@@ -2,6 +2,13 @@
 
 Extracted from user-level long-term memory. These apply across projects unless the user says otherwise in the current conversation.
 
+## 联网调研落盘（每次联网调研必须执行）
+
+- 只要本轮做了联网调研，在进入成稿或引用前，必须同步写入一份本地调研记录。这是证据层，只存本地工作区，不进提交物或共享交付物。
+- 记录四要素：逐字原文（英文引用块，不翻译不改写）、来源编号加 URL 加访问日期、三级标注（事实 / 推断 / 不确定）、事实边界与未决项。否定性断言要双向核实，来源到断言要有映射。
+- 本地标"已核实"不等于交付物里有链接。成稿后逐条检查交付物本身是否含可点击 URL 且 HTTP 可访问；合并成员草稿时标记每条参考的来源层，标记只留本地。
+- 完整标准与执行入口：`02_audit/AUDIT_METHODOLOGY.md` 第二十一节。本节与其互为入口，一处更新须同步另一处。
+
 ## Write back every lesson and every pitfall (mandatory)
 
 - Whenever a pitfall is hit or a reusable lesson is learned during a task, write it into the matching file in this repository in the same session. Do not defer it, and do not wait for the user to ask. This applies to every session, not only audit work.
