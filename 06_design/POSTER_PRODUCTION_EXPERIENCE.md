@@ -110,3 +110,11 @@
 - 样本说明："All 10 observations from 2000 lack lagged leave durations for both mothers and fathers. All 20 observations from 2024 lack public leave spending."
 - 表格行名："Prior-year spending, controlling for next-year spending"
 - 散点图注："Each dot is a country-year (N = 347). The variables are residualized on controls, country and year fixed effects, and country-specific linear trends. The line is descriptive only, not the reported coefficient."
+
+## 渲染驱动排版修复（2026-11-29 追加）
+
+- python-pptx 里 `text_frame.text = ...` 会重写整框并清空所有 run 的字号/颜色/加粗。任何 text setter 调用后必须逐段落重设字体；白色标题字等特殊格式从同版式参考 run 复制 `rPr` XML，不要手猜属性。
+- LibreOffice 渲染 pptx 表格时按单元格字号自动计算行高，声明的行高/单元格边距低于其最小值时一律无效。控制渲染表格高度的可靠杠杆只有三个：字号、行数、纵向位置。布局预算一律以渲染实测为准。
+- 图片拉伸检查必须比对 pptx 内嵌媒体的真实像素纵横比（`ppt/media/*`），不能拿磁盘上的同名 PNG 当依据——两者可能版本不同。摆放纵横比与内嵌纵横比偏差 >2% 即为拉伸。
+- 大批量几何/文本修改后，唯一可信的验收方式是 LibreOffice 转 PDF 后用 PyMuPDF 逐块测：每面板"最低内容-面板底边"间距、文本块两两相交、全字号扫描。面板背景矩形会被算作 drawing 内容，测底距时要排除整面板大小的矩形。
+- 吸收协作者版本时先渲染对方版本独立审计、列出问题清单，再对照 do 链/源数据核实每条"事实错误"指控——旧版图形的行为可能已被上游更新（例如散点改为先缩尾再取残差），不要沿用旧结论下判断。
