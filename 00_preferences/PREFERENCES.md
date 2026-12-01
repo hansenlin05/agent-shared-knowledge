@@ -7,7 +7,12 @@ Extracted from user-level long-term memory. These apply across projects unless t
 - 只要本轮做了联网调研，在进入成稿或引用前，必须同步写入一份本地调研记录。这是证据层，只存本地工作区，不进提交物或共享交付物。
 - 记录四要素：逐字原文（英文引用块，不翻译不改写）、来源编号加 URL 加访问日期、三级标注（事实 / 推断 / 不确定）、事实边界与未决项。否定性断言要双向核实，来源到断言要有映射。
 - 本地标"已核实"不等于交付物里有链接。成稿后逐条检查交付物本身是否含可点击 URL 且 HTTP 可访问；合并成员草稿时标记每条参考的来源层，标记只留本地。
-- 完整标准与执行入口：`02_audit/AUDIT_METHODOLOGY.md` 第二十一节。本节与其互为入口，一处更新须同步另一处。
+- 完整标准与执行入口：`02_audit/AUDIT_METHODOLOGY.md` 第二十一节。本节与其互为入口，一处更新须同步另一处.
+
+## 演讲稿交付规则（每次生成/修改 speaker notes 必读）
+
+- 标点、句长、补气、爆破音、肢体语言、便签排版、练习闭环的铁律见 `01_writing/ENGLISH_WRITING_AND_HUMANIZING.md` 第十二节。
+- 任何 speaker script、notecard、full script、delivery note 产出前，必须先读取该节；口头演讲与书面报告的标点/句法规则不通用。
 
 ## Write back every lesson and every pitfall (mandatory)
 

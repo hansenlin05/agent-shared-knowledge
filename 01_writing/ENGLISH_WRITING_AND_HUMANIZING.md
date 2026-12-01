@@ -154,3 +154,14 @@ only the revised text.
 - 高代写观感的措辞：'no script has been written for you here'、'Add only your own wording'、'Fill only your own slide block'。改成中性说明（'Only the memorised first and last lines are supplied here; the middle remains cue words'）。版本痕迹 'kept for reference'、'Earlier table wording' 同样从交付物清除。
 - 语速口径统一 100 wpm（约一分钟一页），不要对 ESL 团队套用 130-150 wpm；按此重算每段时长，超限段落标'需由该页负责人精简约 N 词'，不代写。
 - 生成/修改任何交付物前，先按 README 目录映射读取对应主题文件（写作→01_writing、设计/口播→06_design、审计→02_audit、偏好→00_preferences），并把这条作为强制规则写进用户级 MEMORY.md。经验库若不被读取即形同虚设。
+
+## 十二、演讲稿断句、呼吸与肢体语言（2026-11-30 补）
+
+- **标点铁律**：演讲稿（speaker notes、notecard、full script）只用句号、逗号。**禁用分号、冒号、破折号**——它们迫使说话者在一口气里链接从句，导致气短、语速失控、重音模糊。
+- **句长上限**：单句 ≤ 12 词、单一完整意思。目标语速 **100 wpm**（非 130-150）。每句一个意思，中句跟短句、长句跟短句交替。
+- **补气标记**：练习版在**意群边界**标 `/`（吸气点），实战便签不带斜线。句号停 2-3 秒、逗号 1 秒、关键句前后 4-5 秒。
+- **爆破音 /k t p/**：词尾送气不释放会吞音；连读串（如 wishes were、transport programme）预留微停顿，**不改词、只改发音节奏**。
+- **小教室投影布局**：幕布在身后 → 身体 **45° 开立**，肩膀朝观众；眼神比例 **观众 70% : 屏幕 30%**；激光笔点 1-2 秒即收。
+- **手势/移动**：开放手势（掌心朝上/外）、列举用指尖计数；**目的性移动**——强调重点向前半步、转换话题侧步半步，**禁踱步、禁原地摇晃**。
+- **便签排版**：单面 4×6 英寸，大号字体，仅首末句全拼、中间 cue words；关键词加粗/下划线；不写完整句。
+- **练习闭环**：录音/录像 → 回放查连读卡顿点 → 夸张慢速 5 遍 → 恢复 100 wpm → 计时 ≤ 目标秒数 → 定稿。
