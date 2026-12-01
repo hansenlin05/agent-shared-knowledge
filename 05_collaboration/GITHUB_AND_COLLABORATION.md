@@ -62,6 +62,8 @@ On this machine, Git 2.55 does not accept `http.extraHeader` for GitHub pushes; 
 
 Never write the token into git config. Repository-scoped tokens may exist, but a permanent account-level token can cover several repositories. Confirm the actual scope from the user instead of assuming one token per repository.
 
+A recorded credential path can stop resolving when work moves to a different machine or user profile. Before concluding the token is lost, check whether a connected service still authorises the operation, then check the local session record for a previously used reference. Recover the value at use time into a shell variable. Never copy the value into a repository file, a workspace document, or a logged command, and never treat a recovered reference as a reason to relax the no-plaintext rule.
+
 ## Visibility and cross-session access
 
 A private repository is readable by every session authenticated to the same GitHub account. Visibility does not control which chat session can reach it. The practical problem for a new session is discovery, so the repository name and purpose must be recorded in user-level global memory. Making the repository public does not improve access for an authenticated session and exposes internal notes, so private is preferred for this knowledge base.
