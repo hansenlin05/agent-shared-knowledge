@@ -73,6 +73,18 @@ For document types that are unfamiliar, check the standard composition, readabil
 - Render the final deck to PDF and inspect every page at reading size. Look for clipping, overlap, text over the photo subject, and tables that reflow after a text edit.
 - Keep one person driving the deck during Q&A so nobody scrolls in front of the audience. Map each likely question to a visible slide number or table cell before the defence; a shared anchor list is more useful than per-person notes.
 
+## 幻灯片切换特效的克制原则（2026-12-01 补）
+
+- 正式提案/董事会汇报：切换特效默认答案就是"不加"或"全片统一一种 Fade"。多源一致认为"全局统一"比具体选哪种更重要，宁可让人忘记转场存在，也不要每页不同。
+- 要加就用 Fade（淡入淡出）应用到全部页，时长 0.5–1.2 s，单击换页，无音效。禁用 3D 翻转、立方体、旋转、随机切换、带声响切换；推入/擦除仅用于同一逻辑的相邻两页且方向一致。
+- 完整转场验证必须在 PowerPoint 内做：LibreOffice headless 导出 PDF 会丢弃切换特效，渲染 PDF 看不到切换；旧设备或导出视频时复杂特效会退化为硬切。
+- python-pptx 无公开 transition API，但可向每页 slide XML 注入 `<p:transition>` 实现批量切换；注入前先确认原文件无 transition 节点，避免重复。
+
+## 渲染审计要量化文字越界（2026-12-01 补）
+
+- 逐页肉眼目检会漏掉贴底被裁切的文字。量化方法：把最终 deck 转 PDF，用 `page.get_text("dict")` 逐行取 `bbox`，与页高比较；任何一行 `y1` 超过页高（如 810 pt 页面出现 y1=820）即为被裁切，必须修文本框高度或字号。
+- 文本框本身在页内不等于文字在页内：字号太大导致自动换行并把末行顶出页底时，形状边界检查不会报警，只有渲染后的行 bbox 能发现。
+
 ## 赞助信递交前调研要点（2026-11-27 补）
 
 - 课程 rubric 已经写全评分口径时，联网调研的重点不是"格式怎么写"，而是 rubric 里要求的具体事实：收件人姓名与现任头衔、官方申请渠道链接、公司使命原句、可引用的同类先例。这些决定内容是否得分，格式调研只作交叉验证。
