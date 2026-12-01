@@ -28,7 +28,7 @@ Repository visibility was chosen as private on 2026-11-24. If a future session n
 | `01_writing/` | English and Chinese prose prompts, de-AI rules, self-check list | Drafting or revising body text |
 | `02_audit/` | Audit methodology, process-evidence principle, source and web evidence checks | Reviewing code, text, numbers, or online claims |
 | `03_pitfalls/` | Mistakes made and corrections learned, kept general | A concrete failure needs to be recorded or avoided |
-| `05_collaboration/` | GitHub sync, shared-repo rules, credential handling | Pushing, resolving conflicts, or handling tokens |
+| `05_collaboration/` | GitHub sync, shared-repo rules, credential handling, agent precision practices, author profile page | Pushing, resolving conflicts, handling tokens, tuning how an agent works, or building a profile README |
 | `06_design/` | Poster design, slide construction and audit, speaking scripts, single-source reference files | Designing or checking a visual deliverable |
 | `07_tools/` | R and Python working conventions for reproducible analysis | Writing or auditing an R/Python analysis chain |
 | `08_human_signals/` | Human reviewer signals in text, code and work artifacts; safe habits for mimicking human practice | Reviewing an artifact as a human reader would, or deciding what habit to change |

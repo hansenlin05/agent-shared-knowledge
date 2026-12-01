@@ -99,3 +99,23 @@ After editing:
 5. Scan the working tree and git log for provenance wording and simulated-data markers. A clean working tree is not enough if the history names the generation process.
 
 The embedded-credential URL form in the credential section above is the working form on this machine; `http.extraHeader` is not.
+
+## Author profile page
+
+A repository named after the account turns its README into the panel shown at the top of the profile page. It is the first thing a visitor reads, so treat it as a conversion point rather than decoration. Keep it a live storefront and review it each quarter.
+
+Use a five part structure.
+
+1. One line of positioning. Say who the person is and what problem they work on in about ten seconds of reading.
+2. Contact links. Keep them few and current. Leave out private identifiers.
+3. Featured projects. Pick three to five. Give each a name, one sentence, a small set of technology labels, and a direct link.
+4. Now. State what is in progress. An empty section is better than a stale one.
+5. Technology stack. Use one consistent icon set.
+
+Keep the body under about 600 words. Put three lines at the top, a project table in the middle, and statistics at the bottom. Overloading the page with detail makes visitors stop reading.
+
+Each dynamic widget is an external request, often an SVG rendered by a third party service. Too many widgets slow the page and break badly on mobile. When a service goes down the page shows broken images. Keep at most two widgets, typically a statistics card and a technology badge set, and choose ones that support the point being made. Favour relative image paths inside the repository or stable services. Download important icons into an images folder so they survive link rot.
+
+Do not put personal identifiers, grades, account credentials, or private repository content on the profile page. Anything there is public.
+
+Review each quarter. Check whether the featured projects still represent the current work, whether language badges match the tools actually in use, whether the positioning line still fits, and whether links still resolve.
