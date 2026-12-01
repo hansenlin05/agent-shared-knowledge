@@ -66,7 +66,7 @@ A recorded credential path can stop resolving when work moves to a different mac
 
 ## Visibility and cross-session access
 
-A private repository is readable by every session authenticated to the same GitHub account. Visibility does not control which chat session can reach it. The practical problem for a new session is discovery, so the repository name and purpose must be recorded in user-level global memory. Making the repository public does not improve access for an authenticated session and exposes internal notes, so private is preferred for this knowledge base.
+An authenticated session reaches the repository whether it is private or public. Visibility does not control which chat session can read it. The practical problem for a new session is discovery, so the repository name and purpose must be recorded in user-level global memory. This knowledge base was public from 2026-11-30 by explicit user instruction. Because the tree is readable by anyone, keep project data, personal identifiers, and anything meant for a submission out of it.
 
 When a public repository is populated from a personal record such as a transcript or grade report, publish only the fields the knowledge base needs, for example course codes and titles. Keep names, identification numbers, dates of birth, grades, class statistics, and the source document itself out of the public tree. State that boundary in the README so later contributors preserve it.
 

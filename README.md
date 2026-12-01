@@ -1,6 +1,6 @@
 # Agent Shared Knowledge
 
-Private repository. Not a course or project submission target. This is a cross-session knowledge base that WorkBuddy, other agents, or AI assistants read at the start of a new project to pick up the user's preferences, working rules, audit habits, and mistakes already paid for once.
+Public repository. Not a course or project submission target. This is a cross-session knowledge base that WorkBuddy, other agents, or AI assistants read at the start of a new project to pick up the user's preferences, working rules, audit habits, and mistakes already paid for once.
 
 ## What this repository is for
 
@@ -14,11 +14,11 @@ Store language-independent, reusable material only:
 
 Do not store course deliverables, project data, grade-specific files, or anything that belongs in a submission. Project-specific material stays in the project's own workspace.
 
-## Why private
+## Visibility
 
-The content includes AI-related wording, internal process notes, and records of past errors. None of it needs to be public. A private repository is readable by every session authenticated to the same GitHub account, so secrecy does not reduce cross-session access. The real requirement for discovery is the pointer written in user-level global memory, not public visibility.
+Public since 2026-11-30 by explicit user instruction. The repository was private from 2026-11-24 to 2026-11-30. Visibility does not control which chat session can reach it; authenticated sessions reach it either way. The practical requirement for discovery is the pointer written in user-level global memory.
 
-Repository visibility was chosen as private on 2026-11-24. If a future session needs to change this, confirm with the user first.
+The content is general working practice, writing and audit rules, and corrections learned from past mistakes. Nothing here is a submission, a project dataset, or a personal identifier. Keep that boundary when adding entries, because the tree is now readable by anyone.
 
 ## Directory map and topic routing
 
