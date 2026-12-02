@@ -45,6 +45,24 @@ Track how many corrections a task needs. One published comparison reports that a
 
 The actionable rule is this. If you find yourself repeating an instruction such as "do not use that approach" or "add a test", that instruction belongs in the context file. A repeated correction is a missing rule.
 
+## Verification is the highest-leverage input
+
+Give the agent a check that returns pass or fail: a test, a build exit code, a linter, a script that diffs output against a fixture, or a screenshot beside the mockup. A check is worth more than a longer instruction, because the agent can then close its own loop.
+
+Ask for evidence, not a claim. "All tests pass" carries little information; the command run and its output, or the screenshot, can be inspected. When a reviewer subagent checks a diff, tell it to skip style. A reviewer asked to find problems will always find something.
+
+A rule that needs repeated emphasis is in the wrong place. If a line in the context file keeps being missed even after it is stressed, move it into a hook that enforces it mechanically. Tool-enforced beats text-requested.
+
+## Build rules from observed gaps, not from an imagined checklist
+
+Run a representative task first and watch where the agent struggles or asks for context that was not supplied. Add only the rule that closes that observed gap. This is the same signal as a repeated correction: the correction identifies the missing rule.
+
+For any instruction package, write down both what it does and when to use it, with the concrete keywords that should trigger it. A description that only names the topic does not give the agent enough to decide when to load the rest.
+
+## Subagents buy parallelism or a fresh read, not a smarter answer
+
+A subagent sends its own requests against the same usage budget and has to gather context the main session already holds, so it can be slower as well as more expensive. Use it to run independent work at the same time, keep long output out of the main conversation, or get a reviewer that has not seen how the work was made. It is usually the same model or a smaller one, so it does not raise answer quality by itself.
+
 ## Maintenance
 
 Review the context files every month or at the end of each planning cycle. Promote repeated mistakes into rules and remove rules the agent no longer needs. Delete outdated instructions. An outdated rule is worse than no rule, because it sends the agent confidently in the wrong direction. Context files are living documents.
@@ -56,3 +74,6 @@ Review the context files every month or at the end of each planning cycle. Promo
 - AgentsRoom article on one AGENTS.md shared across providers, with the import pattern and the Windows symlink warning.
 - dianyike/claude-code-insights, CLAUDE.md best practices, with the summary of the 2026 study Evaluating AGENTS.md.
 - Claude support article, Giving Claude context, with the prompt habits above.
+- Official best-practices documentation for a leading terminal coding agent, read 2026-12-02: verification ladder, evidence requirement, skip-style reviewer instruction, hook-over-emphasis signal, subagent cost warning, and the under-200-line memory guidance.
+- Agent Skills engineering article and the agentskills.io specification, read 2026-12-02: progressive disclosure in three layers, start-from-evaluation authoring, description-trigger guidance, and the one-level-deep file reference rule.
+- agents.md, the open cross-agent context-file convention, read 2026-12-02: one AGENTS.md works across providers; nested files take precedence in a monorepo.
