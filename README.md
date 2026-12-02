@@ -26,13 +26,15 @@ The content is general working practice, writing and audit rules, and correction
 |---|---|---|
 | `00_preferences/` | Global user preferences and working conventions | Preparing any deliverable, or deciding what stays out of a submission |
 | `01_writing/` | English and Chinese prose prompts, de-AI rules, self-check list | Drafting or revising body text |
-| `02_audit/` | Audit methodology, process-evidence principle, source and web evidence checks | Reviewing code, text, numbers, or online claims |
+| `02_audit/` | Core audit methodology, process-evidence principle, master checklist; `APA_AND_CITATION.md` for reference-list and in-text citation audits; `TEAM_DELIVERABLE_AUDIT.md` for team document, peer-review and merge decisions | Reviewing code, text, numbers, claims, citations or a team deliverable |
 | `03_pitfalls/` | Mistakes made and corrections learned, kept general | A concrete failure needs to be recorded or avoided |
 | `05_collaboration/` | GitHub sync, shared-repo rules, credential handling, agent precision practices, author profile page | Pushing, resolving conflicts, handling tokens, tuning how an agent works, or building a profile README |
-| `06_design/` | Poster design, slide construction and audit, speaking scripts, single-source reference files | Designing or checking a visual deliverable |
+| `06_design/` | `CREATION_RESEARCH.md` for creation research and readability evidence; `POSTER_PRODUCTION_EXPERIENCE.md` for design system and production experience; `POSTER_LAYOUT_AUDIT.md` for geometry, overflow and render checks | Designing or checking a visual deliverable |
 | `07_tools/` | R and Python working conventions for reproducible analysis | Writing or auditing an R/Python analysis chain |
 | `08_human_signals/` | Human reviewer signals in text, code and work artifacts; safe habits for mimicking human practice | Reviewing an artifact as a human reader would, or deciding what habit to change |
 | `09_travel/` | Travel planning and travel-document production experience, with industry-consensus research | Planning a trip, or producing itinerary / quick-reference / customs-overview documents |
+
+The `04_` slot is retired. The former Stata command whitelist was removed because it was course-specific; the number is not reused, so the sequence jumps from 03 to 05.
 
 One topic has one home. Before adding a note, check the route above and append to the existing file. Do not create a parallel section in another file; link to it instead.
 
@@ -46,7 +48,7 @@ One topic has one home. Before adding a note, check the route above and append t
 
 ## Language convention
 
-Content language follows the topic and is not normalised by translation. Writing and collaboration rules are in English; audit, tooling, and design notes may be Chinese or English. A new entry follows the language of the file it is appended to. Do not translate an existing entry only to make the repository look uniform.
+Content language follows the topic and is not normalised by translation. Writing and collaboration rules are in English; audit, tooling, and design notes may be Chinese or English. A new entry follows the language of the file it is appended to. Do not translate an existing entry only to make the repository look uniform. Keep one file in one principal language; do not mix languages within a single file when a topic moves between files.
 
 ## Safety boundary
 

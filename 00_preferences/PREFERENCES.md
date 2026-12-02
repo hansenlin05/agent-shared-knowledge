@@ -91,7 +91,9 @@ Applications installed by the user live in `D:\Program Files` by default. Do not
 
 ## Sync defaults
 
-Never push to GitHub without an explicit instruction from the user. The default destination is the project's own local or OneDrive workspace. Ask before any external write.
+Never push to project repositories on GitHub without an explicit instruction from the user. The default destination for project work is the project's own local or OneDrive workspace. Ask before any external write.
+
+This shared knowledge base is the exception. Write-back to this repository follows the per-session linking ritual below, which requires a commit and push in the same turn. That standing instruction covers this repository only and does not authorise pushes to any project repository.
 
 ## File and folder naming
 
@@ -143,7 +145,7 @@ Never push to GitHub without an explicit instruction from the user. The default 
 
 | 项目 | 路径/值 |
 |---|---|
-| 私有仓库 | `https://github.com/hansenlin05/agent-shared-knowledge.git` |
+| 仓库（公共，2026-11-30 起） | `https://github.com/hansenlin05/agent-shared-knowledge.git` |
 | 默认分支 | `main` |
 | 本地工作副本 | `E:\Hansen\Documents\ImportantDocuments\UBC\Course Files\ECON 490\.workbuddy\_agent_kb_repo` |
 | 内容源目录 | 工作区根目录 `_通用可复用经验/` |
