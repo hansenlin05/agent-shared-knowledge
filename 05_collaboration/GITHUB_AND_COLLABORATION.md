@@ -78,6 +78,8 @@ Give each contributor a clear area. One person can own code while another owns w
 
 When a structured team record is filled from version-control history, commit authorship is the evidence for who did a task. Attribute completed work to the recorded author. Do not redistribute ownership across members to make task counts look even, because a balanced count built on invented owners is weaker than an honest imbalance. If a task cannot be tied to a person, leave the field empty rather than guessing. Fields that have no content, such as absence reasons or concerns, may stay blank or read N/A; this satisfies a minimum-record requirement without fabricating events.
 
+An append-only contribution log can fall behind the daily work log, especially after a submission freeze. Before any peer-evaluation write-up, sweep the full daily log from the last recorded section and reconcile it against current Office internal timestamps. Attribute assistant-executed work to the human only when the user explicitly confirms that convention; otherwise leave the author field blank rather than guessing. Keep historical score snapshots unchanged when merely backfilling evidence.
+
 ## Reading team chat without being in it
 
 When asked to interpret a conversation you did not take part in, separate three layers before advising. State what is being discussed, then what is factually verifiable, then what should be stopped. Do not merge them.
