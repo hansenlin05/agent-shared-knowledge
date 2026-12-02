@@ -50,3 +50,5 @@
 - 当作业只明文要求 APA 参考表时，不要把整篇 APA 学生模板当硬要求。审计结论分三层写：明文要求、用户已定排版基线、可选 APA 优化。允许自由发挥的场景下，表格编号和题名属建议项，参考表机械错误属应修项，不能混成“不合 APA 所以必须改”。
 - 整篇渲染检查要看封面是否被多余空段落拆成两页，以及自动目录域缓存是否过期。Word 的 TOC 域缓存不会随内容变动自动刷新，定稿前必须 Update Field；离线渲染页码可用于量化偏差，最终以 Word 更新域后目检为准。
 - 参考表 URL 前空格要按 run 文本检查。Word 超链接常是独立 run，句号 run 后若没有空格会粘成 `.https://`，只看整段字符串可能误判为已修复。
+- When an assignment says the group has flexibility in organizing the report, locate that sentence before treating formatting as optional. If it sits under a "Suggested Report Structure" section, it changes section order only and does not waive a separate "Formatting Guidelines" block. Quote both blocks before deciding what is optional.
+- When a hard formatting rule specifies single spacing or a point size, it overrides the APA default on that dimension. Apply APA 7 only to dimensions the hard rule does not cover, and state the precedence explicitly in the audit.
