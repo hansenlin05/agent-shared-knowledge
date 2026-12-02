@@ -70,6 +70,8 @@ An authenticated session reaches the repository whether it is private or public.
 
 When a public repository is populated from a personal record such as a transcript or grade report, publish only the fields the knowledge base needs, for example course codes and titles. Keep names, identification numbers, dates of birth, grades, class statistics, and the source document itself out of the public tree. State that boundary in the README so later contributors preserve it.
 
+Visibility can change by explicit instruction. Verify the current state from the repository metadata or README before calling a repository private or public; a note in memory may lag behind the change. When visibility changes, update the pointer in user-level memory in the same session so later sessions do not repeat a stale claim.
+
 Before the first commit, scan the working tree for identifiers and provenance wording. A broad grep pattern can match ordinary words, for example a short acronym inside common terms, so inspect every hit rather than treating the output as confirmed matches.
 
 ## Roles
@@ -103,6 +105,8 @@ After editing:
 5. Scan the working tree and git log for provenance wording and simulated-data markers. A clean working tree is not enough if the history names the generation process.
 
 The embedded-credential URL form in the credential section above is the working form on this machine; `http.extraHeader` is not.
+
+Register every repository that joins the active workflow in user-level memory with its purpose, write boundary and read path. Route each write by purpose: cross-session agent practice, general reusable methods, web-research evidence, and project data each have a separate home. Unregistered repositories are not write targets. Before editing a shared file, name the repository and the file already read in the conversation as a read record; no read record, no edit.
 
 ## Author profile page
 

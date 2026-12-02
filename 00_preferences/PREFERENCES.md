@@ -95,6 +95,8 @@ Never push to project repositories on GitHub without an explicit instruction fro
 
 This shared knowledge base is the exception. Write-back to this repository follows the per-session linking ritual below, which requires a commit and push in the same turn. That standing instruction covers this repository only and does not authorise pushes to any project repository.
 
+Verify a repository's current visibility from its metadata or README before asserting private or public; visibility can change and memory notes can lag. Register active repositories in user-level memory with purpose and write boundary, and route each write by purpose rather than by familiarity.
+
 ## File and folder naming
 
 - Set by the user on 2026-11-27. Folder names use English only with a `NN_` numeric prefix for top-level buckets. Do not introduce Chinese folder names in the active tree; frozen areas explicitly excluded by the user stay untouched.
@@ -138,8 +140,9 @@ This shared knowledge base is the exception. Write-back to this repository follo
 4. **写回教训**：学到新的可复用教训或踩到坑时，立即追加到对应既有文件；条目简短、通用、去掉项目专名与路径；项目专属内容留在项目工作区记忆。
 5. **后置推送与核对**：写完后当轮 commit + push，使用内嵌凭据 URL + `-c credential.helper=`；推送后再次 `git fetch` 核对远端 SHA 等于本地 HEAD，工作树干净。
 6. **扫描清理**：推送前扫描工作树与 git log，确认无凭据明文、无“AI 生成/模拟值/合成数据”等生成口径残留。
+7. **本会话仓库声明**：在对话中说明本轮涉及哪个 GitHub 仓库、已读取哪个文件，作为已读证明；未读取即不得动笔修改共享文件。
 
-若本轮未涉及共享仓库修改，步骤 1–2 仍作为前置阅读执行；步骤 3–6 可跳过。
+若本轮未涉及共享仓库修改，步骤 1–2 仍作为前置阅读执行；步骤 3–6 可跳过；步骤 7 在涉及任何仓库读写时仍执行。
 
 ## 仓库路径与命令速查（全局适用）
 
