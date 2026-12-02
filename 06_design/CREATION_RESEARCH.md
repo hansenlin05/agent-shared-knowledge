@@ -251,3 +251,10 @@ For document types that are unfamiliar, check the standard composition, readabil
 - CO-branding 排版四件套：两标等高、同基线、等间距、中间 1pt 分隔线（机构品牌色或黑）；保护留白 ≥ logo 高度。副标题位字标高度取 0.4–0.6 英寸（20 英寸宽屏），90 dpi 渲染后确认可读即可；比正文副标题略高但不压主标题。
 - 落地流程：先在副本上删旧副标题文字 → 加两图 + 1pt 分隔矩形 → LibreOffice 转 PDF → 渲染目检（等高、基线、与上下文本无重叠、不越文字区）→ 再写回共享文件；写回前后都核对 Office 内部 UTC 时间戳，确认无他人新改。
 - 品牌合规提示：官方授权页通常写"商业使用需先获授权"；课堂模拟 pitch 属教育用途，但交付说明里应提示"若对外发布需取得品牌方授权"。
+
+### 二语者口头问答骨架：短句的官方依据（2026-12-01 补）
+
+- IELTS 官方 band descriptors 对 Band 6 的原话是 "Produces a mix of short and complex sentence forms"，并写明复杂结构里的错误 "rarely impede communication"，词汇不当但 "meaning is clear"，整体 "generally be understood throughout without much effort"。官方教学文章进一步写 "far more important to be intelligible than to sound intelligent"。因此给二语者的口头答题骨架，短句加常用词不是降级，而是与目标档位一致；术语保留，动词与连接词换成熟词。
+- 官方对 "spoken sentence" 的定义以停顿和句末语调为界，并强调把话语切成有意义的 chunk。答题骨架因此按"结论句 / 依据句 / 局限句"三段写，段间留停顿，不写成一整段书面语。标点只用句号与逗号，去掉冒号、分号、破折号，因为它们迫使一口气串起从句。
+- 改写执行与校验：按句子拆分后数词，目标每句 12 词以内、14 词为上限；改写前后抽取英文数字 token 逐题比对，确认数值未被措辞调整带走。措辞变化造成的 token 差异要逐条复核语义，例如把 "subtract three" 改写为 "subtract three treatment effects" 属安全，把 "minus" 改成 "and" 则危险。
+- 备考材料里若保留"幻灯片现文 versus 建议改为"的对照表，一旦对方明确已提交且不可改，整节必须删除，不能留着让组员去改已定稿页面。相应信息改写成"被问到时如何如实回答"，并把出处换成定稿版本上真实存在的文字。逐题扫描旧句残留，确认归零。
