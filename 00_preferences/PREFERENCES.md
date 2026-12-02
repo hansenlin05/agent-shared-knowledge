@@ -11,8 +11,8 @@ Extracted from user-level long-term memory. These apply across projects unless t
 
 ## 演讲稿交付规则（每次生成/修改 speaker notes 必读）
 
-- 标点、句长、补气、爆破音、肢体语言、便签排版、练习闭环的铁律见 `01_writing/ENGLISH_WRITING_AND_HUMANIZING.md` 第十二节。
-- 任何 speaker script、notecard、full script、delivery note 产出前，必须先读取该节；口头演讲与书面报告的标点/句法规则不通用。
+- 标点、句长、补气、爆破音、肢体语言、便签排版、练习闭环的铁律见 `01_writing/ENGLISH_WRITING_AND_HUMANIZING.md` 第十二节；中文母语团队已具目标口语水平时的口径与分工见第十三节。
+- 任何 speaker script、notecard、full script、delivery note 或口头 Q&A 备考笔记产出前，必须先读取这两节；口头演讲与书面报告的标点/句法规则不通用。
 
 ## Write back every lesson and every pitfall (mandatory)
 
