@@ -71,6 +71,14 @@ Start with the warm layer as plain Markdown for a single user or small team. Add
 
 Carrier boundaries matter more than features. Local auto-memory is machine-local and is not shared across machines or cloud environments, so an external carrier is needed for true cross-device persistence. Connecting a service through MCP does not import another client's chat history; memory has to be written explicitly. A memory service that stores private, editable facts is different from one that merely indexes documents for retrieval. Write down only what cannot be derived from the code or existing sources; anything derivable should stay in the source, not in memory.
 
+## Verify a memory carrier by round-trip, not by feature list
+
+Before relying on a document store as a cross-device memory carrier, run one write-read round trip end to end. The full chain is: list stores and inspect write permission per store, request an upload ticket, push a small test file with the exact advertised headers, commit it into the store, confirm the entry count rose and parsing completed, then retrieve it by a unique marker through semantic search and again by raw content fetch. A feature list or a successful API connection proves none of these steps.
+
+Use a test file containing only a unique marker and no real preferences or project data, and record which client can delete it afterwards. Many memory connectors expose read and write but not delete or update; if there is no delete tool, the test entry is permanent unless removed in the native client.
+
+Passing the round trip proves write, retrieval, and per-item export. It does not make the store an automatic memory: writes still fire only when the agent calls the tool, and recall still needs a query. Keep automatic semantic memory in the platform profile and use the verified document store as the explicit, cross-device retrieval layer. Do not claim two-device behaviour from a single-device test; state that the shared-cloud path is inferred, not measured.
+
 ## Maintenance
 
 Review the context files every month or at the end of each planning cycle. Promote repeated mistakes into rules and remove rules the agent no longer needs. Delete outdated instructions. An outdated rule is worse than no rule, because it sends the agent confidently in the wrong direction. Context files are living documents.
@@ -86,3 +94,4 @@ Review the context files every month or at the end of each planning cycle. Promo
 - Agent Skills engineering article and the agentskills.io specification, read 2026-12-02: progressive disclosure in three layers, start-from-evaluation authoring, description-trigger guidance, and the one-level-deep file reference rule.
 - agents.md, the open cross-agent context-file convention, read 2026-12-02: one AGENTS.md works across providers; nested files take precedence in a monorepo.
 - Three-layer agent memory references and the official local-auto-memory documentation, read 2026-12-03: working/episodic/semantic split, warm-versus-cold retrieval, machine-local storage limit, and the explicit-write requirement for external memory.
+- Hands-on round-trip test of a document-store MCP as a memory carrier, performed 2026-12-03: permission scoping, upload-ticket plus header-exact upload, commit, marker-based semantic recall, and raw content fetch.
