@@ -77,6 +77,8 @@ Before relying on a document store as a cross-device memory carrier, run one wri
 
 Use a test file containing only a unique marker and no real preferences or project data, and record which client can delete it afterwards. Many memory connectors expose read and write but not delete or update; if there is no delete tool, the test entry is permanent unless removed in the native client.
 
+When no delete tool exists, test the duplicate-name strategies before choosing a write convention. A REPLACE strategy may match on file name rather than document id: uploading revised content under the same name can replace the entry in place, keep the item count unchanged, and invalidate the old id so its content can no longer be fetched. A CANCEL strategy may silently refuse the duplicate and return the existing id without an error, so a caller that ignores the returned id will believe the update succeeded when nothing changed. This makes the file name the update handle; treat naming as identity and always verify the returned id and the recallable marker after an update, not just the HTTP status.
+
 Passing the round trip proves write, retrieval, and per-item export. It does not make the store an automatic memory: writes still fire only when the agent calls the tool, and recall still needs a query. Keep automatic semantic memory in the platform profile and use the verified document store as the explicit, cross-device retrieval layer. Do not claim two-device behaviour from a single-device test; state that the shared-cloud path is inferred, not measured.
 
 ## Maintenance
@@ -95,3 +97,4 @@ Review the context files every month or at the end of each planning cycle. Promo
 - agents.md, the open cross-agent context-file convention, read 2026-12-02: one AGENTS.md works across providers; nested files take precedence in a monorepo.
 - Three-layer agent memory references and the official local-auto-memory documentation, read 2026-12-03: working/episodic/semantic split, warm-versus-cold retrieval, machine-local storage limit, and the explicit-write requirement for external memory.
 - Hands-on round-trip test of a document-store MCP as a memory carrier, performed 2026-12-03: permission scoping, upload-ticket plus header-exact upload, commit, marker-based semantic recall, and raw content fetch.
+- Duplicate-name strategy test on the same carrier, performed 2026-12-03: REPLACE replaces by file name and invalidates the old id, CANCEL silently refuses and returns the existing id, no explicit delete tool is exposed.
