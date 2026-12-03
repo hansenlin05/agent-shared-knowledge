@@ -103,3 +103,4 @@
 - 面板内留白要放到内容链条面板：内容固定高度的表格面板多给的高度只能变成边距，真正缺空间的是标签与表交替的链条面板
 - 双行表头冗余：编号只有图注引用时才有意义，删编号行并同步改写图注更干净
 - 段间间距上限由文本块底距门禁反推：先加间距再渲染读底距，超了回退一档
+- When a teammate returns a fork made without seeing the latest base, diff by normalized text sets (strip punctuation/whitespace, compare both directions) to isolate genuinely new content instead of eyeballing. Adopt the fork's content architecture (e.g. moving threat statements into a strategy section and slimming the old section) rather than appending its text verbatim, or the poster ends up saying the same thing twice. Before promising an addition to a panel, measure that panel's actual free space in the recipient file - fork and base geometry differ - and remember that a missing element in the fork (e.g. dropped citations) may be exactly the space its new idea relies on.
