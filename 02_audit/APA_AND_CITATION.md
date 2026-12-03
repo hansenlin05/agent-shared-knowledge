@@ -52,3 +52,10 @@
 - 参考表 URL 前空格要按 run 文本检查。Word 超链接常是独立 run，句号 run 后若没有空格会粘成 `.https://`，只看整段字符串可能误判为已修复。
 - When an assignment says the group has flexibility in organizing the report, locate that sentence before treating formatting as optional. If it sits under a "Suggested Report Structure" section, it changes section order only and does not waive a separate "Formatting Guidelines" block. Quote both blocks before deciding what is optional.
 - When a hard formatting rule specifies single spacing or a point size, it overrides the APA default on that dimension. Apply APA 7 only to dimensions the hard rule does not cover, and state the precedence explicitly in the audit.
+
+## 四十九、APA 7 何时必须有 URL（2026-12-02 补）
+
+- APA 7 不要求每条参考都带链接。决策顺序：有 DOI 用 DOI（`https://doi.org/...` 格式，即使同时有 URL 也只写 DOI）；印刷作品无 DOI 不加 URL；学术数据库作品无 DOI 不加 URL 也不写数据库名；普通网站作品无 DOI 应加可直接访问的 URL。来源：APA Style "DOIs and URLs"，https://apastyle.apa.org/style-grammar-guidelines/references/dois-urls 。
+- 审计参考表时先按来源类型分组再判断 URL 是否应存在。新闻稿、机构网页、在线报告 PDF、在线新闻、监管备案都属网站来源，应有 URL；印刷书籍和学术数据库文章属应省略 URL 的类型。只数“有多少条有 URL”而不分类，会得出错误结论。
+- URL 呈现规则：可点击超链接或非下划线纯文本都可接受；末尾不加句号，以免影响链接功能；不加 `Retrieved from` 或 `Accessed from`；静态网页不写检索日期，只有未存档且持续变动的作品才写。
+- 用 python-docx 检查时要分别统计无 URL 条目、URL 后句号、真实超链接与纯文本 URL 数量。 Word 中只有部分条目是 `w:hyperlink`，其余是纯文本，二者在 APA 7 下都合规，不要因为不是蓝色下划线就判为缺失链接。
