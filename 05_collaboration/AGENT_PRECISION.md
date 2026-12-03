@@ -63,6 +63,14 @@ For any instruction package, write down both what it does and when to use it, wi
 
 A subagent sends its own requests against the same usage budget and has to gather context the main session already holds, so it can be slower as well as more expensive. Use it to run independent work at the same time, keep long output out of the main conversation, or get a reviewer that has not seen how the work was made. It is usually the same model or a smaller one, so it does not raise answer quality by itself.
 
+## Long-term memory across sessions: layers and carrier boundaries
+
+A working memory model has three layers with different lifetimes: working memory is the current task scratchpad, episodic memory is an append-only log of what happened with timestamps, and semantic memory holds distilled, deduplicated facts and preferences. Working memory is summarised into the other two when the task ends. In practice the useful split is warm versus cold: a small always-loaded warm layer for user facts and active project context, and a cold layer queried on demand for history.
+
+Start with the warm layer as plain Markdown for a single user or small team. Add a vector or graph store only when history outgrows the context window or the user repeatedly asks what was discussed earlier.
+
+Carrier boundaries matter more than features. Local auto-memory is machine-local and is not shared across machines or cloud environments, so an external carrier is needed for true cross-device persistence. Connecting a service through MCP does not import another client's chat history; memory has to be written explicitly. A memory service that stores private, editable facts is different from one that merely indexes documents for retrieval. Write down only what cannot be derived from the code or existing sources; anything derivable should stay in the source, not in memory.
+
 ## Maintenance
 
 Review the context files every month or at the end of each planning cycle. Promote repeated mistakes into rules and remove rules the agent no longer needs. Delete outdated instructions. An outdated rule is worse than no rule, because it sends the agent confidently in the wrong direction. Context files are living documents.
@@ -77,3 +85,4 @@ Review the context files every month or at the end of each planning cycle. Promo
 - Official best-practices documentation for a leading terminal coding agent, read 2026-12-02: verification ladder, evidence requirement, skip-style reviewer instruction, hook-over-emphasis signal, subagent cost warning, and the under-200-line memory guidance.
 - Agent Skills engineering article and the agentskills.io specification, read 2026-12-02: progressive disclosure in three layers, start-from-evaluation authoring, description-trigger guidance, and the one-level-deep file reference rule.
 - agents.md, the open cross-agent context-file convention, read 2026-12-02: one AGENTS.md works across providers; nested files take precedence in a monorepo.
+- Three-layer agent memory references and the official local-auto-memory documentation, read 2026-12-03: working/episodic/semantic split, warm-versus-cold retrieval, machine-local storage limit, and the explicit-write requirement for external memory.
