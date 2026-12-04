@@ -380,3 +380,7 @@ For document types that are unfamiliar, check the standard composition, readabil
 ### 四、中文占比的可读性下限
 - 汉字笔画复杂度要求最小字号高于西文（CJK 排版实践中低于 12px/9pt 开始糊），固定字号下"汉字更省空间"成立，但不能靠继续缩小字号兑现。
 - 混排时中文只用于**功能词**（因/故/但/仅/若/每/约/非/与/或），术语、公式、结论保持英文——术语中文化会破坏与考题措辞的对应。
+
+- 补检索（2026-12-04）：`SXP-Simon/Panache`（Flutter/Rust 桌面端，AGPL-3.0，公式/表格/流程图 + 照片纸样 + 本地 MCP）功能最全但仍走重建路线，且第三方实测生僻数学符号缺字回退或丢失；`Nemoyuzx/handwritten-pdf-tool` 是把答案覆盖到已有 PDF 指定坐标，非整篇转换；`lyc07/MarkdownToHandwrite` 仅 Markdown 输入。都不改变"密排 LaTeX 件宜原稿换字体"的结论。
+- 原 `.tex` 换字体的实测量级：印刷体 10.4pt 的密排件换手写体后，同字号编译会从 4 页涨到 8 页（手写体字宽更大）。降到 9.0pt / 行距 11.25pt 才回到 4 页。**换字体后必须重新定字号，不能沿用印刷版的字号**。
+- 中英分字体写法： XeLaTeX 下 `\setmainfont{LatinHand.ttf}` + `\setCJKmainfont{KaiTi.ttf}` + `mathastext[italic]` 可让英文手写、中文楷体、公式字母手写而符号仍专业。`\textcolor` 类宏不切字体；特殊符号（①②③）若拉丁字体缺字，需单独 `\newfontfamily` + 显式包裹切到中文字体。
