@@ -103,6 +103,8 @@ A single-user cross-device setup gains nothing from a shared store: sync covers 
 
 Caveat: putting preferences into a document store does not make them automatically loaded. A session reads them only when a rule or explicit instruction points to that store. The authoritative pointer still has to live where the agent starts each session.
 
+When a platform generates an automatic user profile, a dated read-only snapshot of it can be mirrored into the retrieval store for cross-device access. Mark the snapshot as background, state that corrections in the authoritative local memory override it, and refresh by replacing the same file name. This preserves the platform's semantic view without treating inferred or stale profile lines as instructions.
+
 ## Maintenance
 
 Review the context files every month or at the end of each planning cycle. Promote repeated mistakes into rules and remove rules the agent no longer needs. Delete outdated instructions. An outdated rule is worse than no rule, because it sends the agent confidently in the wrong direction. Context files are living documents.
