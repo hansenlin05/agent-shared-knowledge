@@ -93,6 +93,16 @@ Writing rules from the official setup guide match the audit habit here. Keep one
 
 Practical split for a multi-carrier setup: keep the versioned repository as the authoritative source, use a verified document store as the cross-device semantic retrieval mirror, and leave automatic semantic memory to the platform profile. A mirror is not a second source of truth. Push changes one way from the repository, keep a stable file name as the update handle, and confirm the returned id and a recallable marker after every write.
 
+## Classify knowledge stores by visibility, not by retrieval capability
+
+A common planning mistake is to send "content that needs semantic search" to a collaborative or published store while keeping preferences in a private store. In document-store products with both private and shared stores, the private store usually has the same semantic search, tag filtering, cited answers, and cross-store query capability as the shared one. Semantic search is therefore not a reason to create a shared store.
+
+Use three axes instead: who may see the content, who maintains it, and how fast it changes. Private and preference-like material stays in the private store. Content that needs outside contributors or publication goes to a shared store. High-churn evidence and verbatim research notes stay in a local evidence layer rather than any cloud store; only distilled findings and source grading are published.
+
+A single-user cross-device setup gains nothing from a shared store: sync covers both store types, and a shared store adds permission surface and accidental-publication risk. Prefer one private store with folders and tags, plus the versioned repository as the authoritative source. Create a shared store only when a second person writes, or when deliberate publication is the goal. Do not use source labels such as course codes as the top-level structure for a memory store; classify by use, and keep source-based course libraries separate from agent memory.
+
+Caveat: putting preferences into a document store does not make them automatically loaded. A session reads them only when a rule or explicit instruction points to that store. The authoritative pointer still has to live where the agent starts each session.
+
 ## Maintenance
 
 Review the context files every month or at the end of each planning cycle. Promote repeated mistakes into rules and remove rules the agent no longer needs. Delete outdated instructions. An outdated rule is worse than no rule, because it sends the agent confidently in the wrong direction. Context files are living documents.
@@ -113,3 +123,4 @@ Review the context files every month or at the end of each planning cycle. Promo
 - Notion official blog "Building Shared Memory for AI Agents in Notion" and the open-source makeNotion/lore repository, read 2026-12-03: five-store vault, expiring facts with relation values, stop-hook autosave and wake-up, retrieval and paired model benchmarks, and the vault-quality audit.
 - Notion developer setup prompt and MCP documentation, read 2026-12-03: one-topic memories, source and date and uncertainty preserved, memory as background not instruction, no secrets or repository-recoverable content, and MCP does not import another client's chat history.
 - Intelcraft market scan "User-Owned Memory and Knowledge Bases", read 2026-12-03: canonical markdown-plus-instructions form, built-in assistant memory rejected as a home, and the conclusion that keeping the brain correct is the unsolved problem.
+- Product documentation and practitioner comparisons of private versus shared knowledge stores, read 2026-12-04: semantic search, cited answers, tag filtering, cross-store queries, and multi-device sync available in both store types; shared stores differ only in membership, permission, and publication.
