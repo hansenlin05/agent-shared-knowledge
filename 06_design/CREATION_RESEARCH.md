@@ -390,3 +390,7 @@ For document types that are unfamiliar, check the standard composition, readabil
 
 - **换字体后必须重新扫描字号**：为字体 A 调好的字号换成字体 B 后不能沿用。实测 Patrick Hand 比 LHANDW 横向更省，沿用 9.0pt 使内容高度缩水约 30%，右栏从满版掉到 30–45%；重新扫描到 11.5pt 才恢复 91–100%。扫描方法：按 0.2pt 步进编译，记录页数与逐栏填充，取仍保持目标页数且填充最高的字号。
 - **多栏排版的填充率必须逐栏测**：`multicols*` 先填满第一栏再填第二栏。若只取整页最深墨迹 y，左栏恒为 100%，会掩盖右栏空一半的缺陷。正确做法：按栏的 x 区间分别取最深墨迹行。填充率报告必须给出每栏数字，不能只给整页均值。
+
+- 中文手写体选型（密集速查表，实测）：`ZCOOL KuaiLe`（站酷快乐体）最佳——清晰、不连笔、手写感自然；`STXINGKA`（行楷）、`FZSTK`（舒体）连笔/变形，小字号难辨；`SIMYOU`（幼圆）是印刷圆体非手写。判据与英文一致：密集件优先辨认度，其次笔迹味。
+- XeLaTeX 中英分手写字体写法：`\setmainfont{LatinHand.ttf}[Path=./fonts/]` + `\setCJKmainfont{CJKHand.ttf}[Path=./fonts/]` **且** `\setCJKsansfont` 也要带同样的 Path。正文若 `\renewcommand{\familydefault}{\sfdefault}`，只设 main 不设 sans 会导致中文回退到拉丁字体、大量缺字。系统已安装字体直接写文件名，不要加 `[Path=]`。
+- Google Fonts 中文字体常缺间隔号 `·`（U+00B7）等拉丁标点；用 `\newfontfamily` 切到含该字形的系统字体并显式包裹即可。
