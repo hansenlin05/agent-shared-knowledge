@@ -127,3 +127,13 @@ Each dynamic widget is an external request, often an SVG rendered by a third par
 Do not put personal identifiers, grades, account credentials, or private repository content on the profile page. Anything there is public.
 
 Review each quarter. Check whether the featured projects still represent the current work, whether language badges match the tools actually in use, whether the positioning line still fits, and whether links still resolve.
+
+## Converting a closed project repository into a public demo
+
+When a project ends, a course-named working repository can be reshaped into a portfolio demo. Build a fresh tree instead of editing the old one in place. Keep the reproducible chain: data, scripts, outputs, a short method note, and a collection note. Drop course-only material such as grading rules, reviewer comments, task assignments, decision logs, and source inventories. Rename the repository to a source-neutral, descriptive slug that does not carry a course code.
+
+If the old public history contains words that must not appear in a deliverable, reset to a single clean commit and force-push after explicit user confirmation. Warn that existing clones are invalidated. Verify remotely that the commit count is one, the description and topics are set, and the README renders from the new slug. Fetch the raw README to confirm the public copy, not just the local tree.
+
+The demo README should answer four questions in order: what the project does, what result it found, how to reproduce it, and what limits the conclusion. Use relative links to figures and documents, short paragraphs, and a limitations section. Do not invent a live demo link for a static analysis project; the figures in the repository serve as the demo.
+
+Research note: GitHub states a README tells others why a project is useful, what they can do with it, and how they can use it, and recommends relative links over absolute links for cloned repositories. Official docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes (accessed 2026-12-05). Repository rename uses PATCH on /repos/{owner}/{repo} with the name field: https://docs.github.com/en/rest/repos/repos#update-a-repository (accessed 2026-12-05).
