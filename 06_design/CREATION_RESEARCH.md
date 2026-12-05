@@ -387,3 +387,6 @@ For document types that are unfamiliar, check the standard composition, readabil
 
 - 手写体选型的辨认度分级（实测六款排同一段密集英文）：`Patrick Hand` > `Kalam` > `Indie Flower` > `Architects Daughter` > `Gochi Hand` > `LHANDW`（Windows 自带）。`LHANDW` 连笔严重、密集排版几乎不可读；`Patrick Hand` 字母独立、x-height 大、不连笔，是密集速查表的首选。Google Fonts 的 ofl/ 目录可直接 curl 下载 TTF。
 - 手写体"手写感"与"辨认度"常反向：Kalam 手写感强但字偏大行挤；Architects Daughter 笔画太淡；Indie Flower 偏细。密集件优先辨认度，其次才看笔迹味。
+
+- **换字体后必须重新扫描字号**：为字体 A 调好的字号换成字体 B 后不能沿用。实测 Patrick Hand 比 LHANDW 横向更省，沿用 9.0pt 使内容高度缩水约 30%，右栏从满版掉到 30–45%；重新扫描到 11.5pt 才恢复 91–100%。扫描方法：按 0.2pt 步进编译，记录页数与逐栏填充，取仍保持目标页数且填充最高的字号。
+- **多栏排版的填充率必须逐栏测**：`multicols*` 先填满第一栏再填第二栏。若只取整页最深墨迹 y，左栏恒为 100%，会掩盖右栏空一半的缺陷。正确做法：按栏的 x 区间分别取最深墨迹行。填充率报告必须给出每栏数字，不能只给整页均值。
