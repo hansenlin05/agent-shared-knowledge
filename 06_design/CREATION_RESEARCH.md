@@ -384,3 +384,6 @@ For document types that are unfamiliar, check the standard composition, readabil
 - 补检索（2026-12-04）：`SXP-Simon/Panache`（Flutter/Rust 桌面端，AGPL-3.0，公式/表格/流程图 + 照片纸样 + 本地 MCP）功能最全但仍走重建路线，且第三方实测生僻数学符号缺字回退或丢失；`Nemoyuzx/handwritten-pdf-tool` 是把答案覆盖到已有 PDF 指定坐标，非整篇转换；`lyc07/MarkdownToHandwrite` 仅 Markdown 输入。都不改变"密排 LaTeX 件宜原稿换字体"的结论。
 - 原 `.tex` 换字体的实测量级：印刷体 10.4pt 的密排件换手写体后，同字号编译会从 4 页涨到 8 页（手写体字宽更大）。降到 9.0pt / 行距 11.25pt 才回到 4 页。**换字体后必须重新定字号，不能沿用印刷版的字号**。
 - 中英分字体写法： XeLaTeX 下 `\setmainfont{LatinHand.ttf}` + `\setCJKmainfont{KaiTi.ttf}` + `mathastext[italic]` 可让英文手写、中文楷体、公式字母手写而符号仍专业。`\textcolor` 类宏不切字体；特殊符号（①②③）若拉丁字体缺字，需单独 `\newfontfamily` + 显式包裹切到中文字体。
+
+- 手写体选型的辨认度分级（实测六款排同一段密集英文）：`Patrick Hand` > `Kalam` > `Indie Flower` > `Architects Daughter` > `Gochi Hand` > `LHANDW`（Windows 自带）。`LHANDW` 连笔严重、密集排版几乎不可读；`Patrick Hand` 字母独立、x-height 大、不连笔，是密集速查表的首选。Google Fonts 的 ofl/ 目录可直接 curl 下载 TTF。
+- 手写体"手写感"与"辨认度"常反向：Kalam 手写感强但字偏大行挤；Architects Daughter 笔画太淡；Indie Flower 偏细。密集件优先辨认度，其次才看笔迹味。
