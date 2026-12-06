@@ -105,6 +105,14 @@ Caveat: putting preferences into a document store does not make them automatical
 
 When a platform generates an automatic user profile, a dated read-only snapshot of it can be mirrored into the retrieval store for cross-device access. Mark the snapshot as background, state that corrections in the authoritative local memory override it, and refresh by replacing the same file name. This preserves the platform's semantic view without treating inferred or stale profile lines as instructions.
 
+## Map sources to stores before adding repositories
+
+When several authoritative repositories feed one retrieval store, the failure mode is not too few stores. It is an unstated mapping: some sources are mirrored, others are not, and file names do not reveal which source a mirror came from. Audit the actual entry list before proposing new stores. An empty private store is a routing slot, not a reason to create another one.
+
+Fix three things in writing before expanding the set of stores: a one-way authority direction from repository to mirror, a fixed source-to-store table, and a file-name prefix that identifies the source and doubles as the update handle. Derive the prefix from the source, keep it stable, and never rename an existing mirror when the connector has no delete operation, because renaming creates an orphan that cannot be removed. Verify every update by the returned id and a recallable marker, since a duplicate-name cancel can return the old id without an error.
+
+Classify by visibility and maintainer, not by retrieval capability. Keep preferences and agent-working mirrors in one private store, put general-method and research mirrors in a second private store only to reduce noise, and reserve shared stores for outside contributors or deliberate publication. Do not merge an active knowledge repository with an archived course project just to reduce the count; history and reference paths carry value. Mirror only distilled findings, never the local verbatim evidence layer, submissions, or credentials.
+
 ## Maintenance
 
 Review the context files every month or at the end of each planning cycle. Promote repeated mistakes into rules and remove rules the agent no longer needs. Delete outdated instructions. An outdated rule is worse than no rule, because it sends the agent confidently in the wrong direction. Context files are living documents.
