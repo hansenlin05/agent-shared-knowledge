@@ -113,6 +113,10 @@ Fix three things in writing before expanding the set of stores: a one-way author
 
 Classify by visibility and maintainer, not by retrieval capability. Keep preferences and agent-working mirrors in one private store, put general-method and research mirrors in a second private store only to reduce noise, and reserve shared stores for outside contributors or deliberate publication. Do not merge an active knowledge repository with an archived course project just to reduce the count; history and reference paths carry value. Mirror only distilled findings, never the local verbatim evidence layer, submissions, or credentials.
 
+## Keep the live memory file under its injection cap
+
+A user-level memory file injected at session start has a per-session size cap, and overflow is truncated silently: rules stored past the cap stop reaching every new session while still looking intact on disk. Confirm the truncation point by comparing the injected copy with the file, then keep the live file under the cap: corrections and pointers first, full rule text in the versioned knowledge repository, and a same-name full backup in the document store for recovery. Re-measure the file after any large addition instead of trusting that nothing was lost.
+
 ## Maintenance
 
 Review the context files every month or at the end of each planning cycle. Promote repeated mistakes into rules and remove rules the agent no longer needs. Delete outdated instructions. An outdated rule is worse than no rule, because it sends the agent confidently in the wrong direction. Context files are living documents.
@@ -139,3 +143,4 @@ Review the context files every month or at the end of each planning cycle. Promo
 - Notion developer setup prompt and MCP documentation, read 2026-12-03: one-topic memories, source and date and uncertainty preserved, memory as background not instruction, no secrets or repository-recoverable content, and MCP does not import another client's chat history.
 - Intelcraft market scan "User-Owned Memory and Knowledge Bases", read 2026-12-03: canonical markdown-plus-instructions form, built-in assistant memory rejected as a home, and the conclusion that keeping the brain correct is the unsolved problem.
 - Product documentation and practitioner comparisons of private versus shared knowledge stores, read 2026-12-04: semantic search, cited answers, tag filtering, cross-store queries, and multi-device sync available in both store types; shared stores differ only in membership, permission, and publication.
+- Local audit of the user-level memory file, performed 2026-12-06: injection cap found near 4,000 characters, silent truncation confirmed by comparing the injected copy with the file on disk, and compression plus a document-store backup applied the same day.
