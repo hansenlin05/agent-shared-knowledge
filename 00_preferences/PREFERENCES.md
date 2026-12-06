@@ -89,6 +89,11 @@ The full prompt text, the seven hard constraints, source notes and the self-chec
 
 Applications installed by the user live in `D:\Program Files` by default. Do not look in `C:\Program Files` or `C:\Program Files (x86)`, and do not conclude software is missing because it is absent from PATH. Confirmed: R 4.5.2 at `D:\Program Files\R\R-4.5.2`, RStudio at `D:\Program Files\RStudio\rstudio.exe`. In Git Bash use `/d/Program Files/...` with quotes.
 
+## Compact printable reference cards
+
+- Set by the user on 2026-11-20. Compact printable study cards are delivered as HTML A4 print layouts: white background on print, dark/light adaptive on screen, two columns, natural pagination up to about 4 pages with each item kept unbroken. A prior single-page squeeze was rejected as too dense.
+- Non-everyday technical terms are labelled bilingually (Chinese with English original). Everyday words are not labelled. This applies to cards for a Chinese speaker preparing for an English-language exam.
+
 ## Sync defaults
 
 Never push to project repositories on GitHub without an explicit instruction from the user. The default destination for project work is the project's own local or OneDrive workspace. Ask before any external write.
