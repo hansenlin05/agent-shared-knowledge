@@ -117,6 +117,11 @@ Classify by visibility and maintainer, not by retrieval capability. Keep prefere
 
 Review the context files every month or at the end of each planning cycle. Promote repeated mistakes into rules and remove rules the agent no longer needs. Delete outdated instructions. An outdated rule is worse than no rule, because it sends the agent confidently in the wrong direction. Context files are living documents.
 
+## Responding to a discouraged user
+
+- When the user is visibly discouraged about an outcome, lead with a verifiable hard fact that answers the actual question, then use their own data for an empirical check. Concrete evidence settles the question faster than reassurance. In one case the definitive answer was an official rule that no numerical score was published, which directly resolved a threshold question.
+- Keep this general: give the checkable rule first, then the user's own numbers, then the action. Avoid empty comfort as the opening move.
+
 ## Sources
 
 - GitCode blog, guide to writing AGENTS.md and CLAUDE.md, with line count targets and a chapter order.
