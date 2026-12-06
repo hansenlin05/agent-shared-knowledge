@@ -128,6 +128,10 @@ Do not put personal identifiers, grades, account credentials, or private reposit
 
 Review each quarter. Check whether the featured projects still represent the current work, whether language badges match the tools actually in use, whether the positioning line still fits, and whether links still resolve.
 
+Renaming a repository silently breaks every inbound link: profile README tables, other repositories' READMEs, and any ima mirror headers that cite the old path. Treat the rename as unfinished until every sibling repository and the profile page have been searched for the old name and updated in the same turn. The failure surfaces only when a visitor clicks the dead link, so no push-time check catches it.
+
+Trailing metadata lines in a public README (for example a "last extraction" date) are read as facts. A placeholder with a future date undermines every credibility claim in the same file. Derive such dates from the repository's last push, not from a draft note, and reread the tail of the file whenever the top is edited.
+
 ## Converting a closed project repository into a public demo
 
 When a project ends, a course-named working repository can be reshaped into a portfolio demo. Build a fresh tree instead of editing the old one in place. Keep the reproducible chain: data, scripts, outputs, a short method note, and a collection note. Drop course-only material such as grading rules, reviewer comments, task assignments, decision logs, and source inventories. Rename the repository to a source-neutral, descriptive slug that does not carry a course code.
