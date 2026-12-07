@@ -132,6 +132,10 @@ Renaming a repository silently breaks every inbound link: profile README tables,
 
 Trailing metadata lines in a public README (for example a "last extraction" date) are read as facts. A placeholder with a future date undermines every credibility claim in the same file. Derive such dates from the repository's last push, not from a draft note, and reread the tail of the file whenever the top is edited.
 
+Distinction on a profile page comes from the information structure, not from the number of components. Emoji section labels, an icon strip, and a long project table share the same visual language as most templates. A defensible alternative is a positioning line, three works written as question, method and result, and collapsed sections for background and contact. Remove grades and private identifiers from the public page even when an older version carried them. Keep link text descriptive and title levels unskipped so the page stays readable by assistive technology.
+
+Before copying a named reference profile, verify that the account actually has a public profile README. A named reference with no public repository cannot be compared, and guessing its style produces a redesign aimed at a target that was never seen. Ask for a link or state the assumption before editing.
+
 ## Converting a closed project repository into a public demo
 
 When a project ends, a course-named working repository can be reshaped into a portfolio demo. Build a fresh tree instead of editing the old one in place. Keep the reproducible chain: data, scripts, outputs, a short method note, and a collection note. Drop course-only material such as grading rules, reviewer comments, task assignments, decision logs, and source inventories. Rename the repository to a source-neutral, descriptive slug that does not carry a course code.
