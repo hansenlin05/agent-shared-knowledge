@@ -111,6 +111,7 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - Treat a stated page cap as a hard constraint that must be re-verified after every content change, not estimated. Convert DOCX to PDF headless, count pages from the PDF `/Count` objects, then render the pages to images and inspect them for clipping or overflow. For double-sided printing, N pages equal 2N faces; state both numbers when reporting compliance.
 - A file currently open in a preview/editor panel holds a handle and cannot be deleted or trashed (fail-closed). If a deletion fails twice on a specific file while its siblings succeed, do not force it; ask the user to close the preview, then retry. A verified copy already at the destination makes the delay harmless.
 - A cleanup that removes local scripts does not erase them from the session record. Before rebuilding scripts from memory, parse the session JSONL for Write tool calls with .py file paths and restore the exact text. Scan recovered files for credential values and provenance wording before publishing them anywhere.
+- An editor SDK can insert a valid-looking Word footnote but write `word/footnotes.xml` in the wrong part order: normal footnote first, separator and continuationSeparator after. Zip integrity and Python re-opening still pass, yet LibreOffice headless refuses the file with "source file could not be loaded". Reorder the parts to separator (id -1), continuationSeparator (id 0), then normal notes, and re-render before delivery.
 
 ## File organisation moves
 
