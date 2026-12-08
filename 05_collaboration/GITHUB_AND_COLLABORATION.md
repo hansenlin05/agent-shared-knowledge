@@ -128,6 +128,8 @@ Do not put personal identifiers, grades, account credentials, or private reposit
 
 Review each quarter. Check whether the featured projects still represent the current work, whether language badges match the tools actually in use, whether the positioning line still fits, and whether links still resolve.
 
+Repository descriptions age separately from their READMEs. A visibility or scope change does not touch the one-line description shown in repository lists and search results, so the description can contradict the repository it labels. The shared knowledge base was described as private for days after it became public, and the description survived a full reorganization untouched. Rewrite the description in the same turn as any visibility or scope change, and read every repository description during the quarterly profile review.
+
 Renaming a repository silently breaks every inbound link: profile README tables, other repositories' READMEs, and any ima mirror headers that cite the old path. Treat the rename as unfinished until every sibling repository and the profile page have been searched for the old name and updated in the same turn. The failure surfaces only when a visitor clicks the dead link, so no push-time check catches it.
 
 Trailing metadata lines in a public README (for example a "last extraction" date) are read as facts. A placeholder with a future date undermines every credibility claim in the same file. Derive such dates from the repository's last push, not from a draft note, and reread the tail of the file whenever the top is edited.
