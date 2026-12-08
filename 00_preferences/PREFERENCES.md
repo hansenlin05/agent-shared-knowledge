@@ -59,6 +59,12 @@ Team-shared documents must never be Markdown. Markdown is only for WorkBuddy wor
 - Apply the same standard to public repository descriptions, README files, method notes, and command output labels. Plain labels such as chance, hit rate, and gain replace jargon where the simple words say the same thing.
 - A small sample result is reported as an observation, not as a rule about the source of the data.
 
+## Report weak signals when the goal is marginal gain
+
+- Set by the user on 2026-12-08. When an analysis helps a low-information user gain a small edge, strict significance is not the only useful bar. Report two layers: a confirmed layer that clears every gate, and a clearly labelled weak layer for any clue that beats chance.
+- State sample size and the chance that the gap is luck beside each weak result. Label direction as "pick" or "avoid" so a negative gap is also actionable.
+- Never present a weak result as a finding about the source of the data. The weak layer serves a decision under uncertainty, not a claim about a habit.
+
 ## English prose
 
 Applies to any English body text that will be submitted, audited, or generated. It does not apply to explanatory notes or reasoning written in Chinese.
