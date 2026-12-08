@@ -59,6 +59,12 @@ Team-shared documents must never be Markdown. Markdown is only for WorkBuddy wor
 - Apply the same standard to public repository descriptions, README files, method notes, and command output labels. Plain labels such as chance, hit rate, and gain replace jargon where the simple words say the same thing.
 - A small sample result is reported as an observation, not as a rule about the source of the data.
 
+## Public demo repositories carry no source identifier
+
+- Set by the user on 2026-12-08. A repository presented as a demo must not name a course, course code, institution, or other source identifier in README files, result pages, file names, or commit messages.
+- Describe the sample paper as a real midterm from an upper-year university course. Publish counts and hit rates only. Keep question text, answer keys, and source-specific vocabulary in the local workspace.
+- When the user asks to erase a source identifier from a public repository, rewrite the history into one clean commit and force push with a lease. Check the remote SHA first, then confirm the new remote tree and scan for credentials and provenance wording.
+
 ## Report weak signals when the goal is marginal gain
 
 - Set by the user on 2026-12-08. When an analysis helps a low-information user gain a small edge, strict significance is not the only useful bar. Report two layers: a confirmed layer that clears every gate, and a clearly labelled weak layer for any clue that beats chance.
