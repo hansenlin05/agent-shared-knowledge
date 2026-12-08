@@ -52,6 +52,13 @@ Extracted from user-level long-term memory. These apply across projects unless t
 
 Team-shared documents must never be Markdown. Markdown is only for WorkBuddy work records, `.workbuddy/memory`, and AI synchronization. Anything a human teammate will edit, read, or share should be Word (.docx) or another native human-friendly format. Do not rebuild markdown skeletons for team sharing. This rule overrides any older habit of drafting an md skeleton first.
 
+## Plain language for analysis records and repository docs
+
+- Set by the user on 2026-12-08. Analysis results and repository documentation are written for a non-specialist reader by default.
+- Lead with the conclusion, then the evidence, then the limits. Explain each technical term at first use in words a general reader can follow. Keep formulas and test names in a separate method section.
+- Apply the same standard to public repository descriptions, README files, method notes, and command output labels. Plain labels such as chance, hit rate, and gain replace jargon where the simple words say the same thing.
+- A small sample result is reported as an observation, not as a rule about the source of the data.
+
 ## English prose
 
 Applies to any English body text that will be submitted, audited, or generated. It does not apply to explanatory notes or reasoning written in Chinese.
