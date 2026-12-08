@@ -64,6 +64,7 @@ Team-shared documents must never be Markdown. Markdown is only for WorkBuddy wor
 - Set by the user on 2026-12-08. A repository presented as a demo must not name a course, course code, institution, or other source identifier in README files, result pages, file names, or commit messages.
 - Describe the sample paper as a real midterm from an upper-year university course. Publish counts and hit rates only. Keep question text, answer keys, and source-specific vocabulary in the local workspace.
 - When the user asks to erase a source identifier from a public repository, rewrite the history into one clean commit and force push with a lease. Check the remote SHA first, then confirm the new remote tree and scan for credentials and provenance wording.
+- If older scripts carry absolute paths or source names, move them to a local archive and remove them from the public tree before the history rewrite. Publish only the tools that run on the documented input formats.
 
 ## Report weak signals when the goal is marginal gain
 
