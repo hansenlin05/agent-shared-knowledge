@@ -62,6 +62,7 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - When one message names both a reference repository and a target project, confirm which object the action applies to. Reading notes from a repository is not permission to change that repository. Name the target before any destructive step.
 - A remote-tracking ref edited by hand makes the working tree report a false lead. Judge sync state from a fresh fetch or the remote API, not from a locally edited tracking ref.
 - A reviewer or TA who asks a question in a chat thread is not automatically a decision maker for grading. Confirm who actually assigns the marks before treating a comment as a scoring requirement.
+- Do not report an earlier assistant inference as a team decision. When recalling past conventions, separate what the user or team actually said from what an assistant recommended at the time; if the user corrects the record, accept the correction and update the local project memory instead of defending the earlier claim.
 
 ## Cloud-synced working files
 
