@@ -9,6 +9,12 @@ Extracted from user-level long-term memory. These apply across projects unless t
 - 本地标"已核实"不等于交付物里有链接。成稿后逐条检查交付物本身是否含可点击 URL 且 HTTP 可访问；合并成员草稿时标记每条参考的来源层，标记只留本地。
 - 完整标准与执行入口：`general-reusable-knowledge` 仓库 `topics/audit-methodology.md` 第二十一节（2026-12-05 由本库 `02_audit/` 迁入）。本节与其互为入口，一处更新须同步另一处。
 
+## 开工前先检索可复用资源（崭新或大工程任务必读）
+
+- Set by the user on 2026-12-08. Before starting a genuinely new task or a large piece of work (a new tool, site, app, pipeline, or any multi-step build), search for existing solutions first instead of building from scratch.
+- Check two layers in order: first installable or available skills in the current assistant environment (load the matching skill before doing the work), then mature GitHub projects that already solve the core problem (prefer maintained ones with recent commits and usable docs).
+- Adopt an existing solution after a quick fit check on license, maintenance status, and match with the user's conventions; adapt rather than reinvent. Building from scratch is the fallback when nothing suitable exists, and that conclusion is stated in one line so the search is not repeated next session.
+
 ## 演讲稿交付规则（每次生成/修改 speaker notes 必读）
 
 - 标点、句长、补气、爆破音、肢体语言、便签排版、练习闭环的铁律见 `general-reusable-knowledge` 仓库 `topics/english-writing-and-humanizing.md` 第十二节；中文母语团队已具目标口语水平时的口径与分工见第十三节（2026-12-05 由本库 `01_writing/` 迁入）。
