@@ -153,6 +153,8 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - A professor's screenshot of an equation template may establish symbol conventions (i/t indices, sequential beta numbering, dedicated FE letters, defined epsilon) without requiring the template's variables. Check whether the model's substance differs before treating a mismatch as an error.
 - When a PPTX uses large main runs plus small ASCII subscript runs, converting to Unicode subscripts requires rebuilding each paragraph as one uniformly sized run; otherwise subscripts get scaled twice. Verify by rendering the slide region to an image, not by PDF text extraction, which drops Unicode subscripts.
 - After metadata-only cleanup of an Office file, the three copies can diverge (one with clean theme, one with Unicode edits). Compare shape-level content to find the most complete copy and make it the single source for all endpoints; re-export derivatives from it.
+- When a results table uses a denominator larger than the number of items actually analysed, name the extra items. Otherwise counts that should sum to the analysed set look impossible.
+- A reporting tier defined in prose with one threshold but implemented with another mislabels results. Keep the code constant, the README, the method note and the sample results on one value.
 
 ## Submission package hygiene
 
