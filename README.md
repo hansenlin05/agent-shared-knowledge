@@ -22,42 +22,41 @@ The content is general working practice, writing and audit rules, and correction
 
 ## Scope: this repository is for AI collaboration conventions only
 
-This repository holds what an agent must follow to work reliably: user preferences and working conventions, the per-session linking ritual, pitfalls already paid for, GitHub and credential practice, and agent precision. General working methods that a human can use without an agent live in `hansenlin05/general-reusable-knowledge`. On 2026-12-05, ten method files moved there; their old paths here are short pointers, not copies of the text. One topic has one home, so do not restore the moved text in this repository.
+This repository holds what an agent must follow to work reliably: user preferences and working conventions, the per-session linking ritual, pitfalls already paid for, GitHub and credential practice, and agent precision. General working methods that a human can use without an agent live in `hansenlin05/general-reusable-knowledge`. Research findings with evidence trails live in `hansenlin05/web-research`. The contract between the three layers is defined once in [`general-reusable-knowledge/LAYERING.md`](https://github.com/hansenlin05/general-reusable-knowledge/blob/main/LAYERING.md). On 2026-12-05, ten method files moved to the methods repository; on 2026-12-08 the leftover pointer stubs were removed and this repository was flattened to root-level files. One topic has one home, so do not restore the moved text in this repository.
 
-## Directory map and topic routing
+## File map and topic routing
 
-| Path | Contents | Route here when |
+| File | Contents | Route here when |
 |---|---|---|
-| `00_preferences/` | Global user preferences, working conventions, per-session ritual, store paths | Preparing any deliverable, deciding conventions, or starting a session |
-| `03_pitfalls/` | Mistakes made and corrections learned, kept general | A concrete failure needs to be recorded or avoided |
-| `05_collaboration/` | GitHub sync, shared-repo rules, credential handling, agent precision practices, author profile page | Pushing, resolving conflicts, handling tokens, tuning how an agent works, or building a profile README |
+| `PREFERENCES.md` | Global user preferences, working conventions, per-session ritual, store paths | Preparing any deliverable, deciding conventions, or starting a session |
+| `PITFALLS.md` | Mistakes made and corrections learned, kept general | A concrete failure needs to be recorded or avoided |
+| `AGENT_PRECISION.md` | Context-engineering evidence, context file sizing, prompt habits, rework-rate verification | Tuning how an agent works |
+| `GITHUB_AND_COLLABORATION.md` | GitHub sync, shared-repo rules, credential handling, author profile page | Pushing, resolving conflicts, handling tokens, or building a profile README |
 
-Moved out on 2026-12-05. Each old path below is now a pointer to the authoritative file in `general-reusable-knowledge`:
+Topics that live in `general-reusable-knowledge/topics/` (authoritative homes; do not copy here):
 
-| Old path here | Authoritative path now | Subject |
-|---|---|---|
-| `01_writing/ENGLISH_WRITING_AND_HUMANIZING.md` | `topics/english-writing-and-humanizing.md` | English prose prompts, de-AI rules, speaking scripts |
-| `02_audit/APA_AND_CITATION.md` | `topics/apa-and-citation.md` | Reference-list and in-text citation audits |
-| `02_audit/AUDIT_METHODOLOGY.md` | `topics/audit-methodology.md` | Process-evidence audit, master checklist, research logging |
-| `02_audit/TEAM_DELIVERABLE_AUDIT.md` | `topics/team-deliverable-audit.md` | Team documents, peer review and merge decisions |
-| `06_design/CREATION_RESEARCH.md` | `topics/creation-research.md` | Creation research, slides, posters, readability evidence |
-| `06_design/POSTER_LAYOUT_AUDIT.md` | `topics/poster-layout-audit.md` | Geometry, overflow and render checks |
-| `06_design/POSTER_PRODUCTION_EXPERIENCE.md` | `topics/poster-production-experience.md` | Design system and production experience |
-| `07_tools/R_AND_PYTHON.md` | `topics/r-and-python.md` | R and Python working conventions |
-| `08_human_signals/HUMAN_REVIEW_SIGNALS.md` | `topics/human-review-signals.md` | Human reviewer signals and safe imitation habits |
-| `09_travel/TRAVEL_PLANNING.md` | `topics/travel-planning.md` | Travel planning and travel-document production |
-
-The `04_` slot is retired. The former Stata command whitelist was removed because it was course-specific; the number is not reused, so the sequence jumps from 03 to 05.
+| Authoritative path | Subject |
+|---|---|
+| `topics/english-writing-and-humanizing.md` | English prose prompts, de-AI rules, speaking scripts |
+| `topics/apa-and-citation.md` | Reference-list and in-text citation audits |
+| `topics/audit-methodology.md` | Process-evidence audit, master checklist, research logging |
+| `topics/team-deliverable-audit.md` | Team documents, peer review and merge decisions |
+| `topics/creation-research.md` | Creation research, slides, posters, readability evidence |
+| `topics/poster-layout-audit.md` | Geometry, overflow and render checks |
+| `topics/poster-production-experience.md` | Design system and production experience |
+| `topics/r-and-python.md` | R and Python working conventions |
+| `topics/human-review-signals.md` | Human reviewer signals and safe imitation habits |
+| `topics/travel-planning.md` | Travel planning and travel-document production |
 
 One topic has one home. Before adding a note, check the route above and append to the existing file. Do not create a parallel section in another file; link to it instead.
 
 ## How a new session should use this repository
 
-1. Read `00_preferences/PREFERENCES.md` before drafting any deliverable.
-2. Read the relevant topic file only when that topic comes up. Do not load everything. If the path is one of the moved pointers above, open the authoritative file in `general-reusable-knowledge` instead.
+1. Read `PREFERENCES.md` before drafting any deliverable.
+2. Read the relevant topic file only when that topic comes up. Do not load everything. If the topic is one of the routed subjects above, open the authoritative file in `general-reusable-knowledge` instead.
 3. Mandatory: write back every pitfall and every reusable lesson as soon as it is encountered, in the same session and without waiting to be asked. Append to the right file here rather than creating a new document in each project workspace.
 4. Keep entries short, factual, and general. Strip project-specific names, numbers, and dates unless the date records when the convention was set.
-5. Commit and push the write-back in the same turn. Use the credential pointer in `05_collaboration/GITHUB_AND_COLLABORATION.md`; never write a token value into a file or a command that gets logged. Confirm the remote SHA equals local HEAD with a fresh remote query, and scan the working tree and git log for provenance wording before calling the push clean.
+5. Commit and push the write-back in the same turn. Use the credential pointer in `GITHUB_AND_COLLABORATION.md`; never write a token value into a file or a command that gets logged. Confirm the remote SHA equals local HEAD with a fresh remote query, and scan the working tree and git log for provenance wording before calling the push clean.
 
 ## Language convention
 
