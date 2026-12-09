@@ -79,6 +79,7 @@ Team-shared documents must never be Markdown. Markdown is only for WorkBuddy wor
 - Set by the user on 2026-12-08. When an analysis helps a low-information user gain a small edge, strict significance is not the only useful bar. Report two layers: a confirmed layer that clears every gate, and a clearly labelled weak layer for any clue that beats chance.
 - State sample size and the chance that the gap is luck beside each weak result. Label direction as "pick" or "avoid" so a negative gap is also actionable.
 - Never present a weak result as a finding about the source of the data. The weak layer serves a decision under uncertainty, not a claim about a habit.
+- Set by the user on 2026-12-09. When a new sample arrives, rerun the existing clue family on the pooled data and report any sample-specific clue as its own layer. Do not mix a poll-consensus hit rate with text-clue hit rates. A poll run after teaching measures what the class knew, not a habit of the examiner.
 
 ## English prose
 
