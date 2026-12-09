@@ -183,9 +183,9 @@ Verify a repository's current visibility from its metadata or README before asse
 |---|---|
 | 仓库（公共，2026-11-30 起） | `https://github.com/hansenlin05/agent-shared-knowledge.git` |
 | 默认分支 | `main` |
-| 本地工作副本 | `E:\Hansen\Documents\ImportantDocuments\UBC\Course Files\ECON 490\.workbuddy\_agent_kb_repo` |
-| 内容源目录 | 工作区根目录 `_通用可复用经验/` |
-| GitHub PAT 规范路径 | `C:\Users\Hansen\.workbuddy\credentials\github_hansenlin05_pat.txt` |
-| 推送命令模板 | `TOK=$(cat "C:/Users/Hansen/.workbuddy/credentials/github_hansenlin05_pat.txt") && GIT_TERMINAL_PROMPT=0 git -C "<repo>" -c credential.helper= push "https://hansenlin05:$TOK@github.com/hansenlin05/agent-shared-knowledge.git" main` |
+| 本地工作副本（canonical 克隆，只 pull 不 clone） | `E:\WorkBuddyWorkPlace\550D-IQC\Github\agent-shared-knowledge`（general、web-research 两库同目录并列） |
+| 内容源目录 | 已并入仓库本体（2026-12-05 迁移完成，直接编辑仓库文件） |
+| GitHub PAT 规范路径 | `C:\Users\ASUS\.workbuddy\credentials\github_hansenlin05_pat.txt` |
+| 推送命令模板 | `TOK=$(cat "C:/Users/ASUS/.workbuddy/credentials/github_hansenlin05_pat.txt") && GIT_TERMINAL_PROMPT=0 git -C "<repo>" -c credential.helper= push "https://hansenlin05:$TOK@github.com/hansenlin05/agent-shared-knowledge.git" main` |
 | 远端核对命令 | `git fetch origin main && echo "LOCAL: $(git rev-parse HEAD)" && echo "REMOTE: $(git rev-parse origin/main)"` |
 | 凭据扫描命令 | `grep -rniE 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}' --exclude-dir=.git .` |

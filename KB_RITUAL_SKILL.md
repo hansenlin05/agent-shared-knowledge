@@ -14,7 +14,7 @@ author: Hansen
 
 权威源仓库：`hansenlin05/agent-shared-knowledge`（协作规范，根级 `PREFERENCES.md` 等）与 `hansenlin05/general-reusable-knowledge`（通用方法 `topics/`）。本文件与权威源冲突时以 GitHub 为准。
 
-本地副本路径：agent 库 `E:\Hansen\Documents\ImportantDocuments\UBC\Course Files\ECON 490\.workbuddy\_agent_kb_repo`；general 库副本同目录 `_general_kb_repo`。
+本地副本路径：canonical 克隆目录 `E:\WorkBuddyWorkPlace\550D-IQC\Github\`（agent-shared-knowledge、general-reusable-knowledge、web-research 三库并列；只 pull 不 clone，多会话共享同一份工作树）。
 
 ## 每会话仪式（七步，纯查询只执行第 1、2、7 步）
 
@@ -50,7 +50,7 @@ author: Hansen
 ## 推送命令速查（完整版=agent 库 PREFERENCES.md「仓库路径与命令速查」）
 
 ```bash
-TOK=$(cat "C:/Users/Hansen/.workbuddy/credentials/github_hansenlin05_pat.txt")
+TOK=$(cat "C:/Users/ASUS/.workbuddy/credentials/github_hansenlin05_pat.txt")
 GIT_TERMINAL_PROMPT=0 git -C "<repo>" -c credential.helper= push \
   "https://hansenlin05:$TOK@github.com/hansenlin05/<repo>.git" main
 ```
