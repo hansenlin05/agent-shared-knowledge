@@ -113,6 +113,12 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - A cleanup that removes local scripts does not erase them from the session record. Before rebuilding scripts from memory, parse the session JSONL for Write tool calls with .py file paths and restore the exact text. Scan recovered files for credential values and provenance wording before publishing them anywhere.
 - An editor SDK can insert a valid-looking Word footnote but write `word/footnotes.xml` in the wrong part order: normal footnote first, separator and continuationSeparator after. Zip integrity and Python re-opening still pass, yet LibreOffice headless refuses the file with "source file could not be loaded". Reorder the parts to separator (id -1), continuationSeparator (id 0), then normal notes, and re-render before delivery.
 - After an editor SDK saves a DOCX opened from a path, verify the zip still contains every original `word/media/*` part. One save path can silently drop binary image parts while text still reads correctly; a later Python open then fails with `KeyError: There is no item named word/media/imageN.png`. Restore from a verified backup and edit the XML at zip level when this happens.
+- A multiple-testing correction computed from one-sided p-values in the positive direction discards strong negative-direction effects. If a report still labels those effects as advice to avoid, the advice has no corrected support. Test each direction separately or remove the advice.
+- Keyword sets matched with `split()` miss words followed by punctuation, so the rule silently undercounts. Tokenise with word boundaries before checking membership in a keyword set.
+- Rewriting one XML part of an OOXML file with ElementTree and registering only the main namespace renames other prefixes to generated ones and can drop compatibility namespaces. Register every prefix found on the source root before serialising, or patch the text node in the zip bytes.
+- Hit-count guards written with `assert` disappear under `python -O`. Checks that protect an output file need explicit exceptions.
+- A reporting helper that recomputes a tier with default thresholds instead of the caller's thresholds can drop a result from both output lists. Pass the same parameters to every call.
+- A feature whose word list is derived from the whole bank leaks information into a train and holdout check. Build the feature from the training slice only.
 
 ## File organisation moves
 
