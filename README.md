@@ -32,6 +32,7 @@ This repository holds what an agent must follow to work reliably: user preferenc
 | `PITFALLS.md` | Mistakes made and corrections learned, kept general | A concrete failure needs to be recorded or avoided |
 | `AGENT_PRECISION.md` | Context-engineering evidence, context file sizing, prompt habits, rework-rate verification | Tuning how an agent works |
 | `GITHUB_AND_COLLABORATION.md` | GitHub sync, shared-repo rules, credential handling, author profile page | Pushing, resolving conflicts, handling tokens, or building a profile README |
+| `KB_RITUAL_SKILL.md` | Authoritative copy of the kb-ritual skill (per-session ritual, routing, rule digest); deployed copy lives at the machine's `~/.workbuddy/skills/kb-ritual/SKILL.md` and must stay byte-identical | Setting up a new device, editing the skill, or syncing the two copies |
 
 Topics that live in `general-reusable-knowledge/topics/` (authoritative homes; do not copy here):
 

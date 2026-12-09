@@ -1,0 +1,58 @@
+---
+name: kb-ritual
+display_name: 知识库仪式与规则入口
+display_name_en: KB Ritual & Rules Entry
+description: 每会话开工仪式与共享知识库规则入口。任何任务开工前、涉及 GitHub 共享仓库读写或推送、写回教训、生成英文交付物或演讲稿、联网调研落盘、作业排版、大/新任务启动检索时调用。执行七步仪式（读 PREFERENCES、按主题读文件、fetch 比对、写回、push 核对、扫描、声明已读），并给出写回路由与关键工作规则速览。
+description_zh: 每会话开工仪式与共享知识库规则入口。任何任务开工前、涉及 GitHub 共享仓库读写或推送、写回教训、生成英文交付物或演讲稿、联网调研落盘、作业排版、大/新任务启动检索时调用。执行七步仪式，并给出写回路由与关键工作规则速览。权威源为 GitHub 仓库，本文件是部署副本。
+version: 1.1.0
+author: Hansen
+---
+
+# 知识库仪式与规则入口
+
+**同步与权威源**：GitHub `hansenlin05/agent-shared-knowledge` 根级 `KB_RITUAL_SKILL.md` 为权威源；本文件（`~/.workbuddy/skills/kb-ritual/SKILL.md`）为部署副本，两份保持字节一致。改动流程：任一端修改后，当轮把改动复制到另一端，GitHub 端走 push 仪式（fetch 比对→commit→push→核对 SHA）。新设备恢复：从 agent 库复制本文件到本机 skill 目录即完成。
+
+权威源仓库：`hansenlin05/agent-shared-knowledge`（协作规范，根级 `PREFERENCES.md` 等）与 `hansenlin05/general-reusable-knowledge`（通用方法 `topics/`）。本文件与权威源冲突时以 GitHub 为准。
+
+本地副本路径：agent 库 `E:\Hansen\Documents\ImportantDocuments\UBC\Course Files\ECON 490\.workbuddy\_agent_kb_repo`；general 库副本同目录 `_general_kb_repo`。
+
+## 每会话仪式（七步，纯查询只执行第 1、2、7 步）
+
+1. **前置读取**：读 agent 库 `README.md` 与根级 `PREFERENCES.md`。
+2. **按主题读取**：用到某主题（写作、审计、设计、R/Python、人类审阅信号、旅行等）时再读对应文件；路由主题的权威文件在 general 库 `topics/`，不跳过直接读全库。
+3. **远端一致性**：改共享仓库文件前 `git fetch origin main`，比对本地 HEAD 与远端 SHA。
+4. **写回教训**：踩坑或学到可复用教训，当轮追加到既有文件；简短、通用、去专名与路径。
+5. **推送核对**：当轮 commit+push（内嵌凭据 URL + `-c credential.helper=`），推送后再 fetch 核对远端 SHA=本地 HEAD、工作树干净。
+6. **扫描**：推送前扫描工作树与 git log，确认无令牌明文、无生成口径残留。
+7. **仓库声明**：对话中说明本轮涉及哪个仓库、已读哪个文件；未读不写。
+
+## 写回路由
+
+- 协作规范/踩坑→agent 库；通用方法→general 库 `topics/`；调研发现→web-research；课程数据→课程仓库（提交物留 OneDrive）。
+- 课程内容不进跨会话库；任何仓库不写令牌明文。
+
+## 关键工作规则速览（完整版见 agent 库 PREFERENCES.md 与 general 库 topics/）
+
+- **动笔前必读**对应主题文件，不读就写=工作无效。
+- **开工检索**：大/新任务先检索 skill，后 GitHub 成熟项目；需专业判断/多角色时检索专家/专家团并推荐候选，结合预置子 Agent 给方案、预计 token 消耗与最优推荐，用户选定再开工。
+- **英文正文**：ASCII；百分比用 %；阿拉伯数字；加拿大拼写；短句短段无清单；不用破折号/分号/冒号串句；只答所问；推断须标注；括号仅 APA 引用；正文后另段中文说明生成逻辑；演讲稿先读 general 库 `topics/english-writing-and-humanizing.md` 第十二节。
+- **模拟值与 AI 生成痕迹**、元追踪只留本地，不进提交物/仓库/注释/commit/README；交付物不带修订痕迹。
+- **团队共享文档**一律 Word 等原生格式，绝不用 Markdown。
+- **普通读者口径**：文档先结论，术语即时解释，统计细节放方法段。
+- **工作区治理**：不滥建 md；分析直接在对话给；改前查他人更新；共享目录不留备份/checklist。
+- **标点**：PPT 标题/要点/独立短句不加句号；小数/版本/网址的点不删；聊天不句句加句号。
+- **R 代码**只用基础管道 `|>`，禁 `%>%`（题面原文除外）。
+- **作业排版**：有模版按要求；否则 Times New Roman 12pt、首行缩进、两端对齐、附 title page；清元数据生成痕迹；URL 逐个实测；PDF 用户自导。
+- **联网调研**进成稿前写本地调研记录：逐字原文、URL+访问日期、事实/推断/不确定三级标注、事实边界；本地"已核实"≠交付物有活链接；创作调研结论归档 general 库 `topics/creation-research.md`。
+- **旅游附件**移入 Travel 工作区附件/，英文命名，当轮更新引用。
+- **本机**：软件默认 D:\Program Files（R 4.5.2、RStudio）；LibreOffice 在 C:\Program Files；断言未安装前实查 C、D 盘。OneDrive 个人盘 E:\Hansen\OneDrive；Google Drive G:/我的云端硬盘，匿名分享首选 Drive 原地覆盖。
+
+## 推送命令速查（完整版=agent 库 PREFERENCES.md「仓库路径与命令速查」）
+
+```bash
+TOK=$(cat "C:/Users/Hansen/.workbuddy/credentials/github_hansenlin05_pat.txt")
+GIT_TERMINAL_PROMPT=0 git -C "<repo>" -c credential.helper= push \
+  "https://hansenlin05:$TOK@github.com/hansenlin05/<repo>.git" main
+```
+
+核对：`git fetch origin main && git rev-parse HEAD origin/main`（勿只信 tracking ref）。扫描：`grep -rniE 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}' --exclude-dir=.git .`。GitHub 连接器无写入权限（403）；http.extraHeader 不可用。
