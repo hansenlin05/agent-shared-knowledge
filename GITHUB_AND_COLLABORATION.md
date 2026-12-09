@@ -114,6 +114,11 @@ Register every repository that joins the active workflow in user-level memory wi
 - Use SAVE as the normal path. Write the sync date and a version marker in the mirror header; the newest timestamp-suffixed title identifies the current copy. Record both media ids, tell the user which older entry to delete in the ima client, and sweep duplicate pairs weekly.
 - Verify which copy is current by search after every mirror write. The entry title alone no longer identifies the fresh version, and a replaced enum can return without warning between sessions. Do not edit mirror bodies inside ima; the GitHub file is the only place to change content.
 
+## Byte parity across Windows and GitHub
+
+- Set 2026-12-09. A file written by a Windows editor can carry CRLF while the committed blob uses LF, so `cmp` and `sha256sum` report a false drift even when the text is identical. Compare after normalising line endings, for example `tr -d '\r' < file | sha256sum` against the raw URL hash.
+- For skill deployment copies, the GitHub blob is the authority. Copy from the repo, normalise to LF on the local machine, then verify. Record a real drift only after normalisation.
+
 ## Author profile page
 
 A repository named after the account turns its README into the panel shown at the top of the profile page. It is the first thing a visitor reads, so treat it as a conversion point rather than decoration. Keep it a live storefront and review it each quarter.

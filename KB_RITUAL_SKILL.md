@@ -67,7 +67,7 @@ GIT_TERMINAL_PROMPT=0 git -C "<repo>" -c credential.helper= push \
 
 ```bash
 curl -s "https://raw.githubusercontent.com/hansenlin05/agent-shared-knowledge/main/KB_RITUAL_SKILL.md" | sha256sum
-sha256sum "$HOME/.workbuddy/skills/kb-ritual/SKILL.md"
+tr -d '\r' < "$HOME/.workbuddy/skills/kb-ritual/SKILL.md" | sha256sum
 ```
 
-哈希不一致时从 GitHub 权威源覆盖本机副本，并把本次差异当作 pitfall 写回 agent 库。
+Windows 写入工具可能产出 CRLF，远端 blob 是 LF；先去掉 CR 再比内容哈希，否则 73 字节的换行差会被误判为漂移。哈希不一致时从 GitHub 权威源覆盖本机副本，并把本次差异当作 pitfall 写回 agent 库。
