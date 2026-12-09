@@ -136,7 +136,9 @@ Trailing metadata lines in a public README (for example a "last extraction" date
 
 Distinction on a profile page comes from the information structure, not from the number of components. Emoji section labels, an icon strip, and a long project table share the same visual language as most templates. A defensible alternative is a positioning line, three works written as question, method and result, and collapsed sections for background and contact. Remove grades and private identifiers from the public page even when an older version carried them. Keep link text descriptive and title levels unskipped so the page stays readable by assistive technology.
 
-Before copying a named reference profile, verify that the account actually has a public profile README. A named reference with no public repository cannot be compared, and guessing its style produces a redesign aimed at a target that was never seen. Ask for a link or state the assumption before editing.
+Before copying a named reference profile, confirm the exact account name first. A spoken or remembered handle can differ from the real one, and checking the wrong name produces a confident but false conclusion that no public README exists. Ask for the exact profile link, or state the unchecked assumption, before claiming the reference cannot be compared.
+
+When several sessions edit the same profile repository, one session can commit on top of an older structure and silently reverse another session's redesign. Fetch before editing and read every commit the remote gained. Merge by keeping the content the other session added and rebuilding only the structure layer, rather than restoring either version wholesale.
 
 ## Converting a closed project repository into a public demo
 
