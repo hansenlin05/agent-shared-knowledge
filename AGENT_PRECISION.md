@@ -113,6 +113,14 @@ Fix three things in writing before expanding the set of stores: a one-way author
 
 Classify by visibility and maintainer, not by retrieval capability. Keep preferences and agent-working mirrors in one private store, put general-method and research mirrors in a second private store only to reduce noise, and reserve shared stores for outside contributors or deliberate publication. Do not merge an active knowledge repository with an archived course project just to reduce the count; history and reference paths carry value. Mirror only distilled findings, never the local verbatim evidence layer, submissions, or credentials.
 
+## Mirror sync discipline: trigger, handle, recall check
+
+A versioned repository is the only authority; the document store is a cross-device retrieval mirror, never a second source. Three rules make that mirror trustworthy in practice:
+
+1. Trigger: when a push to `general-reusable-knowledge`, `web-research`, or `agent-shared-knowledge` changes body text, sync the corresponding mirror entries in the same turn. Pure path, ritual, or metadata fixes do not require a mirror write. A manual batch left the mirrors three days stale once; do not wait for a batch again.
+2. Handle: the connector currently exposes only `DUPLICATE_NAME_STRATEGY_SAVE`. Against an existing file name it does not replace: the new entry is stored with an auto-appended `_YYMMDDHHMMSS` suffix and the stale original remains, with no delete tool available. Treat the suffix as the formal version handle: state in the new entry header which older file it supersedes and on what date, rank retrieval by that header date, and regard older copies as retained history rather than active rules.
+3. Recall check: a successful upload is not proof of retrievability. After each batch, search the store for 2-3 keywords that appear only in the newly written entries and verify they are returned. One such check found that a distilled map used the phrase "new session rules" but not the skill name, so queries for that skill returned nothing until the term was added. Mirror headers should carry the source file name and the exact terms users will search for.
+
 ## Keep the live memory file under its injection cap
 
 A user-level memory file injected at session start has a per-session size cap, and overflow is truncated silently: rules stored past the cap stop reaching every new session while still looking intact on disk. Confirm the truncation point by comparing the injected copy with the file, then keep the live file under the cap: corrections and pointers first, full rule text in the versioned knowledge repository, and a same-name full backup in the document store for recovery. Re-measure the file after any large addition instead of trusting that nothing was lost.

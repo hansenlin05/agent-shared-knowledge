@@ -12,17 +12,19 @@ author: Hansen
 
 **同步与权威源**：GitHub `hansenlin05/agent-shared-knowledge` 根级 `KB_RITUAL_SKILL.md` 为权威源；本文件（`~/.workbuddy/skills/kb-ritual/SKILL.md`）为部署副本，两份保持字节一致。改动流程：先在 GitHub 权威源修改并 push，再用权威源覆盖本机副本；不得反向同步，把本机路径写回公共库。校验命令见文末。新设备恢复：克隆 agent 库，复制本文件到本机 skill 目录，再写本机 `LOCAL.md`。
 
-权威源仓库：`hansenlin05/agent-shared-knowledge`（协作规范，根级 `PREFERENCES.md` 等）与 `hansenlin05/general-reusable-knowledge`（通用方法 `topics/`）。本文件与权威源冲突时以 GitHub 为准。
+权威源仓库：`hansenlin05/agent-shared-knowledge`（协作规范，根级 `PREFERENCES.md` 等）与 `hansenlin05/general-reusable-knowledge`（通用方法 `topics/`）。本文件与权威源冲突时以 GitHub 为准。每次改动任一端后当轮复制到另一端并用 `cmp` 校验字节一致，校验不通过时以 GitHub 端为准重部署。
 
 本地副本路径：按仓库名在用户工作区定位 canonical clone（agent-shared-knowledge、general-reusable-knowledge、web-research 三库并列；只 pull 不 clone，多会话共享同一份工作树）。机器特定绝对路径只记在本机 `~/.workbuddy/skills/kb-ritual/LOCAL.md`，该文件不进 GitHub。
+
+新设备恢复（5 步，完成前不得写回共享仓库）：① 克隆三库到 canonical 路径（具体路径记在 `LOCAL.md`）；② 建立凭据文件（路径记在 `LOCAL.md`，只存令牌值，`icacls` 限制当前用户，令牌不进仓库/日志/git config）；③ 从权威源复制本文件到本机 skill 目录并 `cmp` 校验；④ 用户级 MEMORY.md 只写设备无关指针，本机状态写进 `LOCAL.md`；⑤ 首次 `git fetch origin main` 核对 SHA，重读 README + PREFERENCES 后再写回。完整约定见 `PREFERENCES.md`「新设备 bootstrap」。
 
 ## 每会话仪式（七步，纯查询只执行第 1、2、7 步）
 
 1. **前置读取**：读 agent 库 `README.md` 与根级 `PREFERENCES.md`。
 2. **按主题读取**：用到某主题（写作、审计、设计、R/Python、人类审阅信号、旅行等）时再读对应文件；路由主题的权威文件在 general 库 `topics/`，不跳过直接读全库。
-3. **远端一致性**：改共享仓库文件前 `git fetch origin main`，比对本地 HEAD 与远端 SHA。
-4. **写回教训**：踩坑或学到可复用教训，当轮追加到既有文件；简短、通用、去专名与路径。
-5. **推送核对**：当轮 commit+push（内嵌凭据 URL + `-c credential.helper=`），推送后再 fetch 核对远端 SHA=本地 HEAD、工作树干净。
+3. **远端一致性**：改共享仓库文件前 `git fetch origin main`，比对本地 HEAD 与远端 SHA，并看最近 3 条 git log 识别并发会话的改动。
+4. **写回教训**：踩坑或学到可复用教训，当轮追加到既有文件；简短、通用、去专名与路径。同一坑出现两次即升格为 PREFERENCES.md 的预防规则，原条目留指针。
+5. **推送核对**：当轮 commit+push（内嵌凭据 URL + `-c credential.helper=`）。推送被拒时：pull --rebase → grep 验证本方编辑存活 → 再推 → fetch 核对远端 SHA=本地 HEAD、工作树干净。
 6. **扫描**：推送前扫描工作树与 git log，确认无令牌明文、无生成口径残留。
 7. **仓库声明**：对话中说明本轮涉及哪个仓库、已读哪个文件；未读不写。
 

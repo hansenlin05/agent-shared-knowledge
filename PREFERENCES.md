@@ -169,13 +169,23 @@ Verify a repository's current visibility from its metadata or README before asse
 
 1. **前置读取**：先读取共享仓库的 `README.md` 与 `PREFERENCES.md`，确认目录映射与全局偏好。
 2. **按需主题读取**：用到某主题（写作、审计、协作、设计、R/Python、人类审阅信号等）时，再读取对应目录下的既有文件；不要在主题明确的情况下跳过直接读全库。
-3. **远端一致性检查**：在对任何共享仓库文件做修改前，先执行 `git fetch origin main`，比对本地 HEAD 与远端 SHA，确认无他人未合并的改动。
+3. **远端一致性检查**：在对任何共享仓库文件做修改前，先执行 `git fetch origin main`，比对本地 HEAD 与远端 SHA；并查看最近 3 条 `git log`，识别其他会话刚做的改动，避免重复造轮子或覆盖并发工作。
 4. **写回教训**：学到新的可复用教训或踩到坑时，立即追加到对应既有文件；条目简短、通用、去掉项目专名与路径；项目专属内容留在项目工作区记忆。
-5. **后置推送与核对**：写完后当轮 commit + push，使用内嵌凭据 URL + `-c credential.helper=`；推送后再次 `git fetch` 核对远端 SHA 等于本地 HEAD，工作树干净。
+5. **后置推送与冲突处理**：写完后当轮 commit + push，使用内嵌凭据 URL + `-c credential.helper=`。推送被拒（远端被并发会话推进）时的标准动作：`git pull --rebase origin main` → grep 验证本方编辑存活 → 再推 → 重新 `git fetch` 核对远端 SHA 等于本地 HEAD、工作树干净。勿只信本地 tracking ref。
 6. **扫描清理**：推送前扫描工作树与 git log，确认无凭据明文、无“AI 生成/模拟值/合成数据”等生成口径残留。
 7. **本会话仓库声明**：在对话中说明本轮涉及哪个 GitHub 仓库、已读取哪个文件，作为已读证明；未读取即不得动笔修改共享文件。
 
 若本轮未涉及共享仓库修改，步骤 1–2 仍作为前置阅读执行；步骤 3–6 可跳过；步骤 7 在涉及任何仓库读写时仍执行。
+
+## 新设备 bootstrap（跨设备契约）
+
+新设备接入同一套知识库，完成以下 5 步前不得写回共享仓库：
+
+1. 克隆三库到 canonical 路径 `E:\WorkBuddyWorkPlace\550D-IQC\Github\`（其他设备用各自的固定路径），后续只 pull 不 clone，多会话共用同一份工作树。
+2. 建立凭据文件（本机为 `C:\Users\ASUS\.workbuddy\credentials\github_hansenlin05_pat.txt`，其他设备用各自路径），只存令牌值；用 `icacls` 限制当前用户访问；令牌不进仓库、文档、日志或 git config。
+3. 从 agent 库根级 `KB_RITUAL_SKILL.md` 复制到本机 `~/.workbuddy/skills/kb-ritual/SKILL.md`，用 `cmp` 校验字节一致。任一端改动后当轮同步另一端并再校验——两份不一致时以 GitHub 权威源为准。
+4. 用户级 MEMORY.md 只写设备无关指针（库用途、路由、仪式引用）；本机状态单列一节，随设备变化更新。
+5. 首次 `git fetch origin main` 核对 SHA，并重读 README + PREFERENCES 确认当前结构，再开始写回。
 
 ## 仓库路径与命令速查（全局适用）
 
