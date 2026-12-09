@@ -14,6 +14,8 @@ Extracted from user-level long-term memory. These apply across projects unless t
 - Set by the user on 2026-12-08. Before starting a genuinely new task or a large piece of work (a new tool, site, app, pipeline, or any multi-step build), search for existing solutions first instead of building from scratch.
 - Check two layers in order: first installable or available skills in the current assistant environment (load the matching skill before doing the work), then mature GitHub projects that already solve the core problem (prefer maintained ones with recent commits and usable docs).
 - Adopt an existing solution after a quick fit check on license, maintenance status, and match with the user's conventions; adapt rather than reinvent. Building from scratch is the fallback when nothing suitable exists, and that conclusion is stated in one line so the search is not repeated next session.
+- Set by the user on 2026-12-08. If a large or brand-new task also needs professional judgment, deep research, or multi-role collaboration, search the assistant's expert and expert-team catalogue and present matching candidates for the user to pick from.
+- Check the preset subagents available in the session as well. Propose an execution plan that names the chosen experts or subagents, states the expected token cost of each option, and gives one recommended best option with reasons. Wait for the user's choice before starting heavy external work.
 
 ## 演讲稿交付规则（每次生成/修改 speaker notes 必读）
 
