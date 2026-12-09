@@ -63,6 +63,7 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - A remote-tracking ref edited by hand makes the working tree report a false lead. Judge sync state from a fresh fetch or the remote API, not from a locally edited tracking ref.
 - A reviewer or TA who asks a question in a chat thread is not automatically a decision maker for grading. Confirm who actually assigns the marks before treating a comment as a scoring requirement.
 - Do not report an earlier assistant inference as a team decision. When recalling past conventions, separate what the user or team actually said from what an assistant recommended at the time; if the user corrects the record, accept the correction and update the local project memory instead of defending the earlier claim.
+- When a push is rejected because the remote moved, fetch and inspect the new commit before replaying local work. Rebase the local patch on the fetched remote, resolve documentation conflicts by keeping both additions, then recheck file-level parity before pushing again. A forced reset of the clone can erase work that arrived while the patch was being prepared.
 
 ## Cloud-synced working files
 
