@@ -118,6 +118,7 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - Rewriting one XML part of an OOXML file with ElementTree and registering only the main namespace renames other prefixes to generated ones and can drop compatibility namespaces. Register every prefix found on the source root before serialising, or patch the text node in the zip bytes.
 - Hit-count guards written with `assert` disappear under `python -O`. Checks that protect an output file need explicit exceptions.
 - A reporting helper that recomputes a tier with default thresholds instead of the caller's thresholds can drop a result from both output lists. Pass the same parameters to every call.
+- An early return for an empty primary list also suppresses a secondary list computed after it. Compute every output list before any early return, or the secondary results vanish silently.
 - A feature whose word list is derived from the whole bank leaks information into a train and holdout check. Build the feature from the training slice only.
 
 ## File organisation moves
