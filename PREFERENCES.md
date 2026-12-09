@@ -179,13 +179,15 @@ Verify a repository's current visibility from its metadata or README before asse
 
 ## 仓库路径与命令速查（全局适用）
 
-| 项目 | 路径/值 |
+绝对路径不写进公共库。发现规则在下面，机器实际值写在本机 `~/.workbuddy/skills/kb-ritual/LOCAL.md`（不进 GitHub）。跨设备协作时按规则解析，不照抄另一台机器的路径。
+
+| 项目 | 值 / 发现规则 |
 |---|---|
 | 仓库（公共，2026-11-30 起） | `https://github.com/hansenlin05/agent-shared-knowledge.git` |
 | 默认分支 | `main` |
-| 本地工作副本（canonical 克隆，只 pull 不 clone） | `E:\WorkBuddyWorkPlace\550D-IQC\Github\agent-shared-knowledge`（general、web-research 两库同目录并列） |
+| 本地工作副本 | 按仓库名在用户工作区定位 canonical clone（agent-shared-knowledge、general-reusable-knowledge、web-research 三库并列；只 pull 不 clone，多会话共享同一份工作树）。本机实际目录见 `LOCAL.md`。 |
 | 内容源目录 | 已并入仓库本体（2026-12-05 迁移完成，直接编辑仓库文件） |
-| GitHub PAT 规范路径 | `C:\Users\ASUS\.workbuddy\credentials\github_hansenlin05_pat.txt` |
-| 推送命令模板 | `TOK=$(cat "C:/Users/ASUS/.workbuddy/credentials/github_hansenlin05_pat.txt") && GIT_TERMINAL_PROMPT=0 git -C "<repo>" -c credential.helper= push "https://hansenlin05:$TOK@github.com/hansenlin05/agent-shared-knowledge.git" main` |
+| GitHub PAT | 按当前用户目录解析 `$HOME/.workbuddy/credentials/github_hansenlin05_pat.txt`；永久令牌供所有库共用，旧文件名兼容副本保留。本机实际位置见 `LOCAL.md`。 |
+| 推送命令模板 | `TOK=$(cat "$HOME/.workbuddy/credentials/github_hansenlin05_pat.txt") && GIT_TERMINAL_PROMPT=0 git -C "<repo>" -c credential.helper= push "https://hansenlin05:$TOK@github.com/hansenlin05/<repo>.git" main` |
 | 远端核对命令 | `git fetch origin main && echo "LOCAL: $(git rev-parse HEAD)" && echo "REMOTE: $(git rev-parse origin/main)"` |
 | 凭据扫描命令 | `grep -rniE 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}' --exclude-dir=.git .` |

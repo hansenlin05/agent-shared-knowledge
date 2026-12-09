@@ -24,6 +24,12 @@ The content is general working practice, writing and audit rules, and correction
 
 This repository holds what an agent must follow to work reliably: user preferences and working conventions, the per-session linking ritual, pitfalls already paid for, GitHub and credential practice, and agent precision. General working methods that a human can use without an agent live in `hansenlin05/general-reusable-knowledge`. Research findings with evidence trails live in `hansenlin05/web-research`. The contract between the three layers is defined once in [`general-reusable-knowledge/LAYERING.md`](https://github.com/hansenlin05/general-reusable-knowledge/blob/main/LAYERING.md). On 2026-12-05, ten method files moved to the methods repository; on 2026-12-08 the leftover pointer stubs were removed and this repository was flattened to root-level files. One topic has one home, so do not restore the moved text in this repository.
 
+## Three-end contract (GitHub / ima / local machine)
+
+- GitHub is the single source of truth for rules, methods, and evidence. Never write a machine-specific absolute path, a credential value, or local-only state here. Discovery rules replace absolute paths: resolve the credential under the current user's home directory and locate a clone by repository name.
+- ima is a read-only semantic retrieval mirror. Its header carries a sync date and version marker; the body is never edited in ima. Since `add_knowledge` accepted only SAVE from 2026-12-08, each update creates a timestamp-suffixed copy. Keep the newest copy and delete the older same-name entry in the ima client on a weekly sweep.
+- The local machine holds the running skill copy and `LOCAL.md` with machine-specific paths. `LOCAL.md` never enters GitHub. A new device restores by cloning this repository, copying `KB_RITUAL_SKILL.md` into the skill directory, and writing its own `LOCAL.md`.
+
 ## File map and topic routing
 
 | File | Contents | Route here when |

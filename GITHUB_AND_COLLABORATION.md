@@ -108,11 +108,11 @@ The embedded-credential URL form in the credential section above is the working 
 
 Register every repository that joins the active workflow in user-level memory with its purpose, write boundary and read path. Route each write by purpose: cross-session agent practice, general reusable methods, web-research evidence, and project data each have a separate home. Unregistered repositories are not write targets. Before editing a shared file, name the repository and the file already read in the conversation as a read record; no read record, no edit.
 
-## ima mirror replace strategy
+## ima mirror updates
 
-- Set 2026-12-08. The ima MCP `add_knowledge` REPLACE enum stopped passing schema validation; only `DUPLICATE_NAME_STRATEGY_SAVE` is accepted. Under SAVE the server keeps the old entry and stores the new upload under an auto timestamp suffix (for example `AGENTKB_00_preferences_261209123704.md`), so a same-name mirror update silently creates a duplicate pair instead of replacing.
-- Check whether the REPLACE enum is accepted before a mirror update. When it is not, use SAVE and then record both media ids, tell the user which older entry to delete in the ima client, and keep the mirror-header sync date as the marker of the current copy.
-- Verify which copy is current by search after every mirror write; with timestamp suffixes the entry title alone no longer identifies the fresh version, and a replaced enum can return without warning between sessions.
+- Set 2026-12-08, treated as the standing behaviour from 2026-12-09. The ima MCP `add_knowledge` REPLACE enum no longer passes schema validation; only `DUPLICATE_NAME_STRATEGY_SAVE` is accepted. Under SAVE the server keeps the old entry and stores the new upload under an auto timestamp suffix (for example `AGENTKB_00_preferences_261209123704.md`), so a same-name mirror update silently creates a duplicate pair instead of replacing.
+- Use SAVE as the normal path. Write the sync date and a version marker in the mirror header; the newest timestamp-suffixed title identifies the current copy. Record both media ids, tell the user which older entry to delete in the ima client, and sweep duplicate pairs weekly.
+- Verify which copy is current by search after every mirror write. The entry title alone no longer identifies the fresh version, and a replaced enum can return without warning between sessions. Do not edit mirror bodies inside ima; the GitHub file is the only place to change content.
 
 ## Author profile page
 

@@ -4,17 +4,17 @@ display_name: 知识库仪式与规则入口
 display_name_en: KB Ritual & Rules Entry
 description: 每会话开工仪式与共享知识库规则入口。任何任务开工前、涉及 GitHub 共享仓库读写或推送、写回教训、生成英文交付物或演讲稿、联网调研落盘、作业排版、大/新任务启动检索时调用。执行七步仪式（读 PREFERENCES、按主题读文件、fetch 比对、写回、push 核对、扫描、声明已读），并给出写回路由与关键工作规则速览。
 description_zh: 每会话开工仪式与共享知识库规则入口。任何任务开工前、涉及 GitHub 共享仓库读写或推送、写回教训、生成英文交付物或演讲稿、联网调研落盘、作业排版、大/新任务启动检索时调用。执行七步仪式，并给出写回路由与关键工作规则速览。权威源为 GitHub 仓库，本文件是部署副本。
-version: 1.1.0
+version: 1.2.0
 author: Hansen
 ---
 
 # 知识库仪式与规则入口
 
-**同步与权威源**：GitHub `hansenlin05/agent-shared-knowledge` 根级 `KB_RITUAL_SKILL.md` 为权威源；本文件（`~/.workbuddy/skills/kb-ritual/SKILL.md`）为部署副本，两份保持字节一致。改动流程：任一端修改后，当轮把改动复制到另一端，GitHub 端走 push 仪式（fetch 比对→commit→push→核对 SHA）。新设备恢复：从 agent 库复制本文件到本机 skill 目录即完成。
+**同步与权威源**：GitHub `hansenlin05/agent-shared-knowledge` 根级 `KB_RITUAL_SKILL.md` 为权威源；本文件（`~/.workbuddy/skills/kb-ritual/SKILL.md`）为部署副本，两份保持字节一致。改动流程：先在 GitHub 权威源修改并 push，再用权威源覆盖本机副本；不得反向同步，把本机路径写回公共库。校验命令见文末。新设备恢复：克隆 agent 库，复制本文件到本机 skill 目录，再写本机 `LOCAL.md`。
 
 权威源仓库：`hansenlin05/agent-shared-knowledge`（协作规范，根级 `PREFERENCES.md` 等）与 `hansenlin05/general-reusable-knowledge`（通用方法 `topics/`）。本文件与权威源冲突时以 GitHub 为准。
 
-本地副本路径：canonical 克隆目录 `E:\WorkBuddyWorkPlace\550D-IQC\Github\`（agent-shared-knowledge、general-reusable-knowledge、web-research 三库并列；只 pull 不 clone，多会话共享同一份工作树）。
+本地副本路径：按仓库名在用户工作区定位 canonical clone（agent-shared-knowledge、general-reusable-knowledge、web-research 三库并列；只 pull 不 clone，多会话共享同一份工作树）。机器特定绝对路径只记在本机 `~/.workbuddy/skills/kb-ritual/LOCAL.md`，该文件不进 GitHub。
 
 ## 每会话仪式（七步，纯查询只执行第 1、2、7 步）
 
@@ -45,14 +45,29 @@ author: Hansen
 - **作业排版**：有模版按要求；否则 Times New Roman 12pt、首行缩进、两端对齐、附 title page；清元数据生成痕迹；URL 逐个实测；PDF 用户自导。
 - **联网调研**进成稿前写本地调研记录：逐字原文、URL+访问日期、事实/推断/不确定三级标注、事实边界；本地"已核实"≠交付物有活链接；创作调研结论归档 general 库 `topics/creation-research.md`。
 - **旅游附件**移入 Travel 工作区附件/，英文命名，当轮更新引用。
-- **本机**：软件默认 D:\Program Files（R 4.5.2、RStudio）；LibreOffice 在 C:\Program Files；断言未安装前实查 C、D 盘。OneDrive 个人盘 E:\Hansen\OneDrive；Google Drive G:/我的云端硬盘，匿名分享首选 Drive 原地覆盖。
+- **本机**：软件默认 D:\Program Files（R 4.5.2、RStudio）；LibreOffice 在 C:\Program Files；断言未安装前实查 C、D 盘。个人云盘（OneDrive、Google Drive）的本机挂载路径见 `LOCAL.md`，匿名分享首选 Drive 原地覆盖。
 
 ## 推送命令速查（完整版=agent 库 PREFERENCES.md「仓库路径与命令速查」）
 
 ```bash
-TOK=$(cat "C:/Users/ASUS/.workbuddy/credentials/github_hansenlin05_pat.txt")
+TOK=$(cat "$HOME/.workbuddy/credentials/github_hansenlin05_pat.txt")
 GIT_TERMINAL_PROMPT=0 git -C "<repo>" -c credential.helper= push \
   "https://hansenlin05:$TOK@github.com/hansenlin05/<repo>.git" main
 ```
 
 核对：`git fetch origin main && git rev-parse HEAD origin/main`（勿只信 tracking ref）。扫描：`grep -rniE 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}' --exclude-dir=.git .`。GitHub 连接器无写入权限（403）；http.extraHeader 不可用。
+
+## 三端契约与一致性校验
+
+- GitHub 是规则、方法与证据的唯一权威源；不写机器绝对路径、令牌值或本机状态。
+- ima 是只读语义检索副本；镜像头写同步日期与版本，正文不在 ima 内改写。2026-12-08 起 `add_knowledge` 只接受 SAVE，同名更新生成带时间戳的新条目；每周在客户端删除旧同名条目，保留最新副本。
+- 本机只放运行副本 `SKILL.md` 与机器配置 `LOCAL.md`；`LOCAL.md` 不进 GitHub。
+
+校验双副本字节一致：
+
+```bash
+curl -s "https://raw.githubusercontent.com/hansenlin05/agent-shared-knowledge/main/KB_RITUAL_SKILL.md" | sha256sum
+sha256sum "$HOME/.workbuddy/skills/kb-ritual/SKILL.md"
+```
+
+哈希不一致时从 GitHub 权威源覆盖本机副本，并把本次差异当作 pitfall 写回 agent 库。
