@@ -118,6 +118,7 @@ Register every repository that joins the active workflow in user-level memory wi
 
 - Set 2026-12-09. A file written by a Windows editor can carry CRLF while the committed blob uses LF, so `cmp` and `sha256sum` report a false drift even when the text is identical. Compare after normalising line endings, for example `tr -d '\r' < file | sha256sum` against the raw URL hash.
 - For skill deployment copies, the GitHub blob is the authority. Copy from the repo, normalise to LF on the local machine, then verify. Record a real drift only after normalisation.
+- The raw.githubusercontent.com URL is not a reliable parity check right after a push: its CDN can keep serving the previous blob for minutes. Compare against `git show origin/main:<path>` from a freshly fetched clone instead.
 
 ## Author profile page
 

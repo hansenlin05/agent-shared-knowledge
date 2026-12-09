@@ -65,8 +65,11 @@ GIT_TERMINAL_PROMPT=0 git -C "<repo>" -c credential.helper= push \
 
 校验双副本字节一致：
 
+以 git blob 为准，不用 raw URL（其 CDN 有缓存延迟，推送后短期仍返回旧内容）。agent 库克隆目录见本机 `LOCAL.md`。
+
 ```bash
-curl -s "https://raw.githubusercontent.com/hansenlin05/agent-shared-knowledge/main/KB_RITUAL_SKILL.md" | sha256sum
+git -C "<agent repo>" fetch origin main
+git -C "<agent repo>" show origin/main:KB_RITUAL_SKILL.md | sha256sum
 tr -d '\r' < "$HOME/.workbuddy/skills/kb-ritual/SKILL.md" | sha256sum
 ```
 
