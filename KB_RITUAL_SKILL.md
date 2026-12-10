@@ -33,6 +33,19 @@ author: Hansen
 - 协作规范/踩坑→agent 库；通用方法→general 库 `topics/`；调研发现→web-research；课程数据→课程仓库（提交物留 OneDrive）。
 - 课程内容不进跨会话库；任何仓库不写令牌明文。
 
+## 任务入口速查（按意图走步骤，规则只在引用的文件里，不在此复述）
+
+| 任务意图 | 入口（按序执行） |
+|---|---|
+| 英文交付物 / 演讲稿 | general 库 `topics/english-writing-and-humanizing.md` §12–13 → 该文件正文规则 → 正文后另段中文说明生成逻辑 |
+| 课程作业排版 | 有官方模版/页数要求时模版优先；否则 agent 库 PREFERENCES.md「作业排版」节 → 清元数据 → URL 逐个实测 → PDF 用户自导 |
+| GitHub 推送 | `git fetch` + 看最近 3 条 log → 暂存指定文件 → 工作区 `kb-sync.sh` → 核对远端 SHA=本地 HEAD |
+| 新设备接入 | agent 库 PREFERENCES.md「新设备 bootstrap」5 步 |
+| ima 镜像同步 | 正文有变的推送当轮同步 → 日期后缀句柄 → 入库后抽查 2–3 个新词召回 |
+| 联网调研落盘 | 进成稿前写本地调研记录（逐字原文、URL+访问日期、事实/推断/不确定三级、事实边界）→ 交付物只放结论与引用 |
+| 旅行附件/证件 | 移入 Travel 工作区附件/ → 英文 ISO 日期命名 → 当轮更新项目内引用 → 证件数据只留本地 |
+| 团队共享文档 | 一律 Word 等原生格式，禁 Markdown；Markdown 只留工作记录与 AI 同步 |
+
 ## 关键工作规则速览（完整版见 agent 库 PREFERENCES.md 与 general 库 topics/）
 
 - **动笔前必读**对应主题文件，不读就写=工作无效。
