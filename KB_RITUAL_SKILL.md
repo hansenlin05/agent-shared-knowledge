@@ -63,7 +63,10 @@ GIT_TERMINAL_PROMPT=0 git -C "<repo>" -c credential.helper= push \
 ## 三端契约与一致性校验
 
 - GitHub 是规则、方法与证据的唯一权威源；不写机器绝对路径、令牌值或本机状态。
-- ima 是只读语义检索副本；镜像头写同步日期与版本，正文不在 ima 内改写。2026-12-08 起 `add_knowledge` 只接受 SAVE，同名更新生成带时间戳的新条目；每周在客户端删除旧同名条目，保留最新副本。
+- ima 是只读语义检索副本；镜像头写同步日期与版本，正文不在 ima 内改写。
+- 更新镜像一律用 `duplicate_name_strategy: DUPLICATE_NAME_STRATEGY_REPLACE`，同名同库直接覆盖，不留副本。REPLACE 在 2026-12-08 前后一度被服务端拒收，期间改用 SAVE 生成的带时间戳副本需要一次性在客户端清掉；此后默认 REPLACE。
+- 入库后必须用 `get_knowledge_list` 回查，确认该名只有一条且字节数与源相符。`add_knowledge` 返回的 media_id 不可信：同批多次调用可能返回同一个 id，条目名也可能被自动加时间戳后缀。
+- 检索 ima 一律显式传 `knowledge_base_ids`。不带库过滤时问答型会话条目检索不到，会误判为「库里没有」。
 - 本机只放运行副本 `SKILL.md` 与机器配置 `LOCAL.md`；`LOCAL.md` 不进 GitHub。
 
 ### 镜像覆盖表（决定哪些文件进 ima）

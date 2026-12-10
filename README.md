@@ -27,7 +27,7 @@ This repository holds what an agent must follow to work reliably: user preferenc
 ## Three-end contract (GitHub / ima / local machine)
 
 - GitHub is the single source of truth for rules, methods, and evidence. Never write a machine-specific absolute path, a credential value, or local-only state here. Discovery rules replace absolute paths: resolve the credential under the current user's home directory and locate a clone by repository name.
-- ima is a read-only semantic retrieval mirror. Its header carries a sync date and version marker; the body is never edited in ima. Since `add_knowledge` accepted only SAVE from 2026-12-08, each update creates a timestamp-suffixed copy. Keep the newest copy and delete the older same-name entry in the ima client on a weekly sweep.
+- ima is a read-only semantic retrieval mirror. Its header carries a sync date and version marker; the body is never edited in ima. Updates use `DUPLICATE_NAME_STRATEGY_REPLACE` so a mirror keeps exactly one entry per name. Timestamp-suffixed duplicates left over from the 2026-12-08 to 2026-12-10 window when only SAVE was accepted are a one-time residue and are cleared in the ima client.
 - The local machine holds the running skill copy and `LOCAL.md` with machine-specific paths. `LOCAL.md` never enters GitHub. A new device restores by cloning this repository, copying `KB_RITUAL_SKILL.md` into the skill directory, and writing its own `LOCAL.md`.
 
 ### ima mirror coverage

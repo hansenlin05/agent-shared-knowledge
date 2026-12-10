@@ -110,9 +110,11 @@ Register every repository that joins the active workflow in user-level memory wi
 
 ## ima mirror updates
 
-- Set 2026-12-08, treated as the standing behaviour from 2026-12-09. The ima MCP `add_knowledge` REPLACE enum no longer passes schema validation; only `DUPLICATE_NAME_STRATEGY_SAVE` is accepted. Under SAVE the server keeps the old entry and stores the new upload under an auto timestamp suffix (for example `AGENTKB_00_preferences_261209123704.md`), so a same-name mirror update silently creates a duplicate pair instead of replacing.
-- Use SAVE as the normal path. Write the sync date and a version marker in the mirror header; the newest timestamp-suffixed title identifies the current copy. Record both media ids, tell the user which older entry to delete in the ima client, and sweep duplicate pairs weekly.
-- Verify which copy is current by search after every mirror write. The entry title alone no longer identifies the fresh version, and a replaced enum can return without warning between sessions. Do not edit mirror bodies inside ima; the GitHub file is the only place to change content.
+- Standing behaviour from 2026-12-10. Use `duplicate_name_strategy: DUPLICATE_NAME_STRATEGY_REPLACE` for every mirror update. Same name in the same library is overwritten in place, so a mirror keeps one entry and its title stays stable.
+- Between roughly 2026-12-08 and 2026-12-10 the server rejected REPLACE at schema validation and only accepted SAVE. SAVE keeps the old entry and stores the new upload under an auto timestamp suffix, which produced duplicate pairs. Those pairs are a one-time residue: clear them in the ima client. Do not reintroduce SAVE as a workaround without re-testing REPLACE first.
+- After every write, list the library and confirm one entry per name with the expected byte count. The media id returned by `add_knowledge` is not reliable evidence: one batch can return the same id several times, and a name can come back with a timestamp suffix even under REPLACE.
+- Never edit mirror bodies inside ima. The GitHub file is the only place to change content.
+- Always pass `knowledge_base_ids` when searching. Without a library filter, question-and-answer session entries are not returned, which reads as a false empty result.
 
 ## Byte parity across Windows and GitHub
 
