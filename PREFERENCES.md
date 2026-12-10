@@ -95,6 +95,7 @@ The full prompt text, the seven hard constraints, source notes and the self-chec
 - Facts come only from the material in the current context and verifiable sources. User-supplied content takes priority.
 - Mark inference as inference. Leave gaps where evidence is absent. Do not silently change numbers, names, links, or premises the user has verified.
 - Join sentences with periods and commas plus ordinary connectives. No em dashes, semicolons, or colons chaining long clauses.
+- Set by the user on 2026-12-10. The dash ban above applies to dashes that connect phrases. Hyphens inside compound words and other normal uses stay allowed. Research describing punctuation monotony as a detection signal does not weaken this writing rule. Do not downgrade a dash check on the basis of that research.
 - Use compounding hyphens normally.
 - Parentheses only for APA in-text citations. Quotation marks only for verbatim source text.
 - No metaphors, no stock phrases.
