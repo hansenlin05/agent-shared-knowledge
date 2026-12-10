@@ -43,7 +43,7 @@ Coverage is decided here, not case by case. A file added to either repository is
 | `agent-shared-knowledge/KB_RITUAL_SKILL.md` | 领航者 | Yes | `AGENTKB_KB_RITUAL.md` | Full text, so another device can recover the ritual |
 | `agent-shared-knowledge/README.md` | reusable | Yes | `AGENT_SHARED_KNOWLEDGE_MAP.md` | Distilled map is acceptable |
 | `general-reusable-knowledge/topics/*.md` | reusable | Yes | `GENKB_topics_<slug>.md` | One entry per topic |
-| `general-reusable-knowledge/README.md`, `LAYERING.md` | reusable | Yes | `GENKB_00_readme.md`, `GENKB_LAYERING.md` | Contract text |
+| `general-reusable-knowledge/README.md`, `LAYERING.md`, `quick-reference.md` | reusable | Yes | `GENKB_00_readme.md`, `GENKB_LAYERING.md`, `GENKB_01_quick_reference.md` | Contract text and the short lookup card |
 | `web-research/*.md` | reusable | Yes | `WEBRES_<slug>.md` | Consolidated findings only |
 | Verbatim evidence files, credentials, tokens, local logs | — | Never | — | Stays local |
 
