@@ -83,6 +83,8 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 
 ## Tooling and environment
 
+When a three-way sync check reports many mirror failures at once, rebuild the local mirror cache from the authoritative repositories before concluding that the remote knowledge store has drifted. A stale or partially assembled cache produces the same failure shape as a genuine remote drift, and the two need opposite fixes. Confirm the remote entries separately by listing the library and fetching one entry, then compare header dates and sizes. A small size difference with identical headers and body is usually storage-layer stripping of angle-bracket placeholders, not stale content.
+
 When a write tool reports a Unix-style path on Windows, verify the real location before running the file. One tool resolved `/tmp/...` to a drive-root `E:/tmp/...` while the shell resolved the same text to the user temp directory. A file can exist and still be invisible to the command that is supposed to run it. Copy or write to the path the executing shell actually uses, then test the file before treating the write as done.
 
 - Line endings differ across operating systems. The same script can produce logs of different lengths on Windows and on a Mac. This is normal. Judge a log by its content and page count, not by matching a line count from another machine.
