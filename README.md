@@ -34,18 +34,18 @@ This repository holds what an agent must follow to work reliably: user preferenc
 
 Coverage is decided here, not case by case. A file added to either repository is registered in this table in the same turn.
 
-| Repository file | Mirror to ima | Entry name | Note |
-|---|---|---|---|
-| `agent-shared-knowledge/PREFERENCES.md` | Yes | `AGENTKB_00_preferences.md` | Full text |
-| `agent-shared-knowledge/PITFALLS.md` | Yes | `AGENTKB_03_pitfalls.md` | Full text |
-| `agent-shared-knowledge/AGENT_PRECISION.md` | Yes | `AGENTKB_05_agent_precision.md` | Full text |
-| `agent-shared-knowledge/GITHUB_AND_COLLABORATION.md` | Yes | `AGENTKB_04_github_collaboration.md` | Full text |
-| `agent-shared-knowledge/KB_RITUAL_SKILL.md` | Yes | `AGENTKB_KB_RITUAL.md` | Full text, so another device can recover the ritual |
-| `agent-shared-knowledge/README.md` | Yes | `AGENTKB_02_readme.md` | Distilled map is acceptable |
-| `general-reusable-knowledge/topics/*.md` | Yes | `GENKB_topics_<slug>.md` | One entry per topic |
-| `general-reusable-knowledge/README.md`, `LAYERING.md` | Yes | `GENKB_00_readme.md`, `GENKB_LAYERING.md` | Contract text |
-| `web-research/*.md` | Yes | `WEBRES_<slug>.md` | Consolidated findings only |
-| Verbatim evidence files, credentials, tokens, local logs | Never | — | Stays local |
+| Repository file | Library | Mirror to ima | Entry name | Note |
+|---|---|---|---|---|
+| `agent-shared-knowledge/PREFERENCES.md` | 领航者 | Yes | `AGENTKB_00_preferences.md` | Full text |
+| `agent-shared-knowledge/PITFALLS.md` | 领航者 | Yes | `AGENTKB_03_pitfalls.md` | Full text |
+| `agent-shared-knowledge/AGENT_PRECISION.md` | 领航者 | Yes | `AGENTKB_05_agent_precision.md` | Full text |
+| `agent-shared-knowledge/GITHUB_AND_COLLABORATION.md` | 领航者 | Yes | `AGENTKB_04_github_collaboration.md` | Full text |
+| `agent-shared-knowledge/KB_RITUAL_SKILL.md` | 领航者 | Yes | `AGENTKB_KB_RITUAL.md` | Full text, so another device can recover the ritual |
+| `agent-shared-knowledge/README.md` | reusable | Yes | `AGENT_SHARED_KNOWLEDGE_MAP.md` | Distilled map is acceptable |
+| `general-reusable-knowledge/topics/*.md` | reusable | Yes | `GENKB_topics_<slug>.md` | One entry per topic |
+| `general-reusable-knowledge/README.md`, `LAYERING.md` | reusable | Yes | `GENKB_00_readme.md`, `GENKB_LAYERING.md` | Contract text |
+| `web-research/*.md` | reusable | Yes | `WEBRES_<slug>.md` | Consolidated findings only |
+| Verbatim evidence files, credentials, tokens, local logs | — | Never | — | Stays local |
 
 A missing mirror is a defect, not a choice. A mirror whose header still names a pre-flattening directory path is stale and must be rebuilt.
 
