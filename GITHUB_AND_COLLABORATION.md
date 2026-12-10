@@ -115,6 +115,9 @@ Register every repository that joins the active workflow in user-level memory wi
 - After every write, list the library and confirm one entry per name with the expected byte count. The media id returned by `add_knowledge` is not reliable evidence: one batch can return the same id several times, and a name can come back with a timestamp suffix even under REPLACE.
 - Never edit mirror bodies inside ima. The GitHub file is the only place to change content.
 - Always pass `knowledge_base_ids` when searching. Without a library filter, question-and-answer session entries are not returned, which reads as a false empty result.
+- The official wiki OpenAPI surface has no delete, rename, move, tag, folder-create or knowledge-base-create endpoint. `check_repeated_names` → `create_media` → COS PUT → `add_knowledge` is the whole write path. So mirror maintenance can be fully automated, but deletion of a stale entry, folder creation and folder placement cannot. Those stay manual in the ima client. Do not hunt for a workaround tool that reaches these operations, and do not claim a cleanup is done before the user has done it.
+- Community MCP servers advertising delete or rename reach them through browser cookie authentication, not the official OpenAPI. They carry a session token that expires and must be re-harvested from developer tools, which makes them unsuitable for a standing sync. Prefer the official credential path and accept the manual gaps.
+- Byte-diff a mirror against its source after normalising line endings. Windows-written mirrors carry CRLF while the repository blob is LF, and a raw byte diff then reports a drift of roughly one byte per line on a file that is actually identical. Compare character counts on normalised text, or strip CR first. A real stale mirror shows a delta in the hundreds or thousands, not one per line.
 
 ## Byte parity across Windows and GitHub
 
