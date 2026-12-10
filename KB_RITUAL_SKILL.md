@@ -36,7 +36,8 @@ author: Hansen
 ## 关键工作规则速览（完整版见 agent 库 PREFERENCES.md 与 general 库 topics/）
 
 - **动笔前必读**对应主题文件，不读就写=工作无效。
-- **开工检索**：大/新任务先检索 skill，后 GitHub 成熟项目；需专业判断/多角色时检索专家/专家团并推荐候选，结合预置子 Agent 给方案、预计 token 消耗与最优推荐，用户选定再开工。
+- **开工检索**：大/新任务先检索 skill，后 GitHub 成熟项目；需专业判断/多角色时检索专家/专家团并推荐候选，结合预置子 Agent 给方案、预计 token 消耗与最优推荐，**等用户选定后才开工重活**。检索结论一行记进 `LOCAL.md` 的「检索台账」，避免下轮重查。
+- **大/新任务判定门槛**（任一命中即触发检索）：要新建文件树或工作区；改动跨 3 个以上文件；需要一个此前没用过的外部数据源、工具链或部署目标；用户明确说「做一个新的」。都不命中就按既有主题文件直接做，不检索。
 - **英文正文**：ASCII；百分比用 %；阿拉伯数字；加拿大拼写；短句短段无清单；不用破折号/分号/冒号串句；只答所问；推断须标注；括号仅 APA 引用；正文后另段中文说明生成逻辑；演讲稿先读 general 库 `topics/english-writing-and-humanizing.md` 第十二节。
 - **模拟值与 AI 生成痕迹**、元追踪只留本地，不进提交物/仓库/注释/commit/README；交付物不带修订痕迹。
 - **团队共享文档**一律 Word 等原生格式，绝不用 Markdown。
@@ -65,7 +66,21 @@ GIT_TERMINAL_PROMPT=0 git -C "<repo>" -c credential.helper= push \
 - ima 是只读语义检索副本；镜像头写同步日期与版本，正文不在 ima 内改写。2026-12-08 起 `add_knowledge` 只接受 SAVE，同名更新生成带时间戳的新条目；每周在客户端删除旧同名条目，保留最新副本。
 - 本机只放运行副本 `SKILL.md` 与机器配置 `LOCAL.md`；`LOCAL.md` 不进 GitHub。
 
-校验双副本字节一致：
+### 镜像覆盖表（决定哪些文件进 ima）
+
+镜像覆盖清单以 agent 库 `README.md`「ima mirror coverage」表为准，新增文件时同轮登记。原则：规则与方法必镜像，逐字证据与令牌永不镜像。
+
+### 校验三处触发
+
+不只在开工时校验。以下三个时点各跑一次同一组检查：
+
+1. 会话开工前（仪式第 1 步之后）。
+2. 每次 push 完成、核对 SHA 之后。
+3. 每周固定一次巡检（可并入知识库维护节奏）。
+
+三项固定检查：skill 双副本哈希、ima 镜像头同步日期、源文件与镜像字节差（差值与头长度相当即视为同步）。任一项不符即当轮修复，并把触发原因写回 agent 库。
+
+### 校验命令
 
 以 git blob 为准，不用 raw URL（其 CDN 有缓存延迟，推送后短期仍返回旧内容）。agent 库克隆目录见本机 `LOCAL.md`。
 
@@ -75,4 +90,4 @@ git -C "<agent repo>" show origin/main:KB_RITUAL_SKILL.md | sha256sum
 tr -d '\r' < "$HOME/.workbuddy/skills/kb-ritual/SKILL.md" | sha256sum
 ```
 
-Windows 写入工具可能产出 CRLF，远端 blob 是 LF；先去掉 CR 再比内容哈希，否则 73 字节的换行差会被误判为漂移。哈希不一致时从 GitHub 权威源覆盖本机副本，并把本次差异当作 pitfall 写回 agent 库。
+Windows 写入工具可能产出 CRLF，远端 blob 是 LF；先去掉 CR 再比内容哈希，否则几十字节的换行差会被误判为漂移。哈希不一致时从 GitHub 权威源覆盖本机副本，并把本次差异当作 pitfall 写回 agent 库。
