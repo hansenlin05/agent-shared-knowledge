@@ -202,3 +202,6 @@ Verify a repository's current visibility from its metadata or README before asse
 | 推送命令模板 | `TOK=$(cat "$HOME/.workbuddy/credentials/github_hansenlin05_pat.txt") && GIT_TERMINAL_PROMPT=0 git -C "<repo>" -c credential.helper= push "https://hansenlin05:$TOK@github.com/hansenlin05/<repo>.git" main` |
 | 远端核对命令 | `git fetch origin main && echo "LOCAL: $(git rev-parse HEAD)" && echo "REMOTE: $(git rev-parse origin/main)"` |
 | 凭据扫描命令 | `grep -rniE 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}' --exclude-dir=.git .` |
+
+## Layered command audit baseline (2026-12-09, ECON project professor ruling)
+When auditing student-facing do files under a strict course whitelist, apply a two-layer standard: analysis/regression commands must come from course tutorials + whitelist; table/figure beautification options (colors, scale, sizes, legend, export width) are separately permitted from cheat sheets. Classify each borderline command by layer before flagging. A loop variable source command (levelsof-type) that sits outside the whitelist is best eliminated by unrolling the loop itself.
