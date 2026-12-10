@@ -83,6 +83,17 @@ GIT_TERMINAL_PROMPT=0 git -C "<repo>" -c credential.helper= push \
 
 三项固定检查：skill 双副本哈希、ima 镜像头同步日期、源文件与镜像字节差（差值与头长度相当即视为同步）。任一项不符即当轮修复，并把触发原因写回 agent 库。
 
+三条检查已脚本化在 `reusable-scripts` 仓库 `03_agent_kb_sync/check_sync.py`，一次跑完仓库同步、skill 哈希、全部镜像字节与凭据扫描，任何一项不符即非零退出。开机与 push 后优先跑它，手工命令只用于排查单项。
+
+```bash
+python "<reusable-scripts clone>/03_agent_kb_sync/check_sync.py" \
+  --root "<目录：并列放三个仓库 clone>" \
+  --cache "<目录：本地镜像组装副本>" \
+  --skill-dir "$HOME/.workbuddy/skills/kb-ritual"
+```
+
+脚本按 git remote 识别仓库名，不依赖机器路径；看不到的项目报 SKIP，不报 PASS。
+
 ### 校验命令
 
 以 git blob 为准，不用 raw URL（其 CDN 有缓存延迟，推送后短期仍返回旧内容）。agent 库克隆目录见本机 `LOCAL.md`。
