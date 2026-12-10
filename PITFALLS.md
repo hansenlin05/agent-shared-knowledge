@@ -83,6 +83,8 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 
 ## Tooling and environment
 
+When a write tool reports a Unix-style path on Windows, verify the real location before running the file. One tool resolved `/tmp/...` to a drive-root `E:/tmp/...` while the shell resolved the same text to the user temp directory. A file can exist and still be invisible to the command that is supposed to run it. Copy or write to the path the executing shell actually uses, then test the file before treating the write as done.
+
 - Line endings differ across operating systems. The same script can produce logs of different lengths on Windows and on a Mac. This is normal. Judge a log by its content and page count, not by matching a line count from another machine.
 - A generated Office file inherits the generator's theme: if the theme specifies an accent colour and a compact body style, the output will not meet a separate course format even when the text is correct. Read the actual font size, spacing, margins, and colours, and override them when the submission has explicit formatting rules.
 - Before asserting that a program "is not installed on this machine", list the Program Files directories on every drive (C:\Program Files, C:\Program Files (x86), D:\...). Absence from PATH (`command -v`) only proves the binary is not on PATH; desktop applications on Windows are routinely installed under Program Files without being added to PATH. One full listing per drive is cheaper than a wrong conclusion that blocks a deliverable.
