@@ -154,6 +154,18 @@ Before copying a named reference profile, confirm the exact account name first. 
 
 When several sessions edit the same profile repository, one session can commit on top of an older structure and silently reverse another session's redesign. Fetch before editing and read every commit the remote gained. Merge by keeping the content the other session added and rebuilding only the structure layer, rather than restoring either version wholesale.
 
+## Retiring material without erasing it
+
+Two different intents get confused: removing something from the front door, and destroying it. A reconstruction or a cleanup is almost always the first. Move the old material into an `archive/` folder inside the same repository with `git mv`, so history stays browsable and the earlier version remains available as process evidence. Delete only genuine residue: editor folders, build output, checkpoint folders, and large binaries that were never part of the argument and can be regenerated.
+
+When the repository is public and the archived material mattered, say why it was retired in the README. A reader who sees a folder named `archive/` cannot tell whether the code failed or the scope changed. One sentence distinguishes a deliberate scope decision from a broken build, and it costs nothing to write.
+
+## Reporting a corrected number
+
+A rebuild that fixes a methodological flaw usually produces a worse number. Never publish the corrected figure alone. State the old figure, the mechanism that produced it, and the corrected figure together: the earlier result was optimistic because the final model was fitted on the rows it was then scored on, and the pipeline now fits on training data only. Without the explanation the change reads as a regression; with it, the change is the evidence that the work was audited. Keep the flawed artefact in `archive/` so the claim can be checked rather than trusted.
+
+Course-named material needs the same treatment when it moves into a portfolio. Scripts and READMEs are the usual leak points, not the commit history: a course code or a worksheet name survives in a comment long after the repository has been renamed.
+
 ## Converting a closed project repository into a public demo
 
 When a project ends, a course-named working repository can be reshaped into a portfolio demo. Build a fresh tree instead of editing the old one in place. Keep the reproducible chain: data, scripts, outputs, a short method note, and a collection note. Drop course-only material such as grading rules, reviewer comments, task assignments, decision logs, and source inventories. Rename the repository to a source-neutral, descriptive slug that does not carry a course code.
