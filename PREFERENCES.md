@@ -139,6 +139,7 @@ Verify a repository's current visibility from its metadata or README before asse
 - General naming convention from research: ISO 8601 dates (`YYYY-MM-DD` or `YYYYMMDD`) placed first for chronological sorting, ASCII letters and digits with `_` or `-` separators, no spaces or special characters, 3-5 meaningful elements, version suffix `_v01` last, and leading zeros for sequence numbers. Keep names under about 50 characters.
 - Organise by actionability, not topic: work with a defined goal and deadline goes in Projects, ongoing responsibilities in Areas, reference material in Resources, and completed or inactive items in Archives. An active plan with dated deliverables does not belong in Archives.
 - Travel photo practice: group by year then event or place, name files `YYYY-MM-DD_Event_###`, rely on EXIF DateTimeOriginal for grouping, and keep a 3-2-1 backup.
+- Set by the user on 2026-12-12. When the user sends a file that is important by level or sensitivity, rename it and file it into the folder matching its role in the same turn, using the ISO naming and PARA bucket rules above. This overrides the "do not rename files during a folder-organising pass" default for those files.
 
 ## Deliverable docs carry no revision history
 
