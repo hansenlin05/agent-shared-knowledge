@@ -46,11 +46,23 @@ author: Hansen
 | 旅行附件/证件 | 移入 Travel 工作区附件/ → 英文 ISO 日期命名 → 当轮更新项目内引用 → 证件数据只留本地 |
 | 团队共享文档 | 一律 Word 等原生格式，禁 Markdown；Markdown 只留工作记录与 AI 同步 |
 | skill 装备巡检 | 每周巡检或用户要求时：读已装 skill 清单 → 检索市场候选 → 有价值的列给用户选定后安装 → 结论一行记 LOCAL.md 检索台账 |
+| 文档/表格/演示文稿/脑图任务 | 先过 `workbuddy-office-routing` 定路由：Word→`workbuddy-docx`，PPT→`workbuddy-pptx`，表格→`workbuddy-sheetagent`，PDF→`workbuddy-pdf`，脑图→`tencent-xmind`；本地实时编辑走 `workbuddy-local-office-edit` |
+| 去 AI 味润色 | 英文正文交付前用 `humanizer`/`humanizer-zh` 过一遍，再按英文正文规则终检 |
+| 网站/小程序后端或发布 | 后端需求（数据、登录、存储）→ `cloud-service`；本地项目上线 → `发布为应用` |
+| 资料库/知识库建设 | `library` skill：文档、表格、页面、收集表、汇报页 |
+| 金融场景（股票/基金/财报/宏观等） | `workbuddy-finance-skill` 总入口，优先级高于其他金融 skill |
+| 外部服务接入（连接器/专家） | 连接器候选 → `recommend-plugins`；专家/专家团 → `recommend-experts`；装 skill → `search_and_install_skills` |
+
+## 内置 skill 使用原则
+
+- 路由表是「意图→skill」的入口；skill 加载后以其自身指令为准，仪式不重复其内容。
+- 同一任务多 skill 串联时按表序执行（如：docx 创作 → humanizer 润色 → 交付前闸门）。
+- 内置 skill 只增不删地按需加载，不为未触发的任务预载。
 
 ## 关键工作规则速览（完整版见 agent 库 PREFERENCES.md 与 general 库 topics/）
 
 - **动笔前必读**对应主题文件，不读就写=工作无效。
-- **开工检索**：大/新任务先检索 skill，后 GitHub 成熟项目；需专业判断/多角色时检索专家/专家团并推荐候选，结合预置子 Agent 给方案、预计 token 消耗与最优推荐，**等用户选定后才开工重活**。检索结论一行记进 `LOCAL.md` 的「检索台账」，避免下轮重查。
+- **开工检索**：大/新任务先检索 skill（`search_and_install_skills`），后 GitHub 成熟项目；需外部服务时先搜连接器（`recommend-plugins`），需专业判断/多角色时搜专家（`recommend-experts`）并推荐候选，结合预置子 Agent 给方案、预计 token 消耗与最优推荐，**等用户选定后才开工重活**。检索结论一行记进 `LOCAL.md` 的「检索台账」，避免下轮重查。
 - **大/新任务判定门槛**（任一命中即触发检索）：要新建文件树或工作区；改动跨 3 个以上文件；需要一个此前没用过的外部数据源、工具链或部署目标；用户明确说「做一个新的」。都不命中就按既有主题文件直接做，不检索。
 - **英文正文**：ASCII；百分比用 %；阿拉伯数字；加拿大拼写；短句短段无清单；不用破折号/分号/冒号串句；只答所问；推断须标注；括号仅 APA 引用；正文后另段中文说明生成逻辑；演讲稿先读 general 库 `topics/english-writing-and-humanizing.md` 第十二节。
 - **模拟值与 AI 生成痕迹**、元追踪只留本地，不进提交物/仓库/注释/commit/README；交付物不带修订痕迹。
