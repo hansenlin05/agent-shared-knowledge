@@ -155,6 +155,8 @@ Distinction on a profile page comes from the information structure, not from the
 
 Before copying a named reference profile, confirm the exact account name first. A spoken or remembered handle can differ from the real one, and checking the wrong name produces a confident but false conclusion that no public README exists. Ask for the exact profile link, or state the unchecked assumption, before claiming the reference cannot be compared.
 
+A small original wordmark can replace a plain heading without adding a widget or a badge. Build it as two lightweight SVG files in a repository `assets/` folder and select them with `<picture>` plus `prefers-color-scheme`. GitHub rewrites relative paths into the account's raw path and wraps the block in a themed picture element, so verify the live profile HTML after pushing instead of trusting the Markdown source. Keep the mark self-contained with system font stacks and plain shapes because SVG is served through a proxy that strips external fonts and scripts.
+
 When several sessions edit the same profile repository, one session can commit on top of an older structure and silently reverse another session's redesign. Fetch before editing and read every commit the remote gained. Merge by keeping the content the other session added and rebuilding only the structure layer, rather than restoring either version wholesale.
 
 ## Retiring material without erasing it
