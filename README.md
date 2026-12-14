@@ -41,6 +41,7 @@ Coverage is decided here, not case by case. A file added to either repository is
 | `agent-shared-knowledge/AGENT_PRECISION.md` | 领航者 | Yes | `AGENTKB_05_agent_precision.md` | Full text |
 | `agent-shared-knowledge/GITHUB_AND_COLLABORATION.md` | 领航者 | Yes | `AGENTKB_04_github_collaboration.md` | Full text |
 | `agent-shared-knowledge/KB_RITUAL_SKILL.md` | 领航者 | Yes | `AGENTKB_KB_RITUAL.md` | Full text, so another device can recover the ritual |
+| `agent-shared-knowledge/SKILL_INVENTORY.md` | 领航者 | Yes | `AGENTKB_SKILL_INVENTORY.md` | Full text; installed-skill checklist for machine alignment |
 | `agent-shared-knowledge/README.md` | reusable | Yes | `AGENT_SHARED_KNOWLEDGE_MAP.md` | Distilled map is acceptable |
 | `general-reusable-knowledge/topics/*.md` | reusable | Yes | `GENKB_topics_<slug>.md` | One entry per topic |
 | `general-reusable-knowledge/README.md`, `LAYERING.md`, `quick-reference.md` | reusable | Yes | `GENKB_00_readme.md`, `GENKB_LAYERING.md`, `GENKB_01_quick_reference.md` | Contract text and the short lookup card |
