@@ -96,8 +96,9 @@ GIT_TERMINAL_PROMPT=0 git -C "<repo>" -c credential.helper= push \
 
 - GitHub 是规则、方法与证据的唯一权威源；不写机器绝对路径、令牌值或本机状态。
 - ima 是只读语义检索副本；镜像头写同步日期与版本，正文不在 ima 内改写。
-- 更新镜像一律用 `duplicate_name_strategy: DUPLICATE_NAME_STRATEGY_REPLACE`，同名同库直接覆盖，不留副本。REPLACE 在 2026-12-08 前后一度被服务端拒收，期间改用 SAVE 生成的带时间戳副本需要一次性在客户端清掉；此后默认 REPLACE。
-- 入库后必须用 `get_knowledge_list` 回查，确认该名只有一条且字节数与源相符。`add_knowledge` 返回的 media_id 不可信：同批多次调用可能返回同一个 id，条目名也可能被自动加时间戳后缀。
+- 更新镜像一律用 `duplicate_name_strategy: DUPLICATE_NAME_STRATEGY_REPLACE`，同名同库直接覆盖，不留副本。**SAVE 硬禁令**：任何情况下不得用 SAVE 或默认策略更新镜像，SAVE 会生成带时间戳后缀的新条目而不覆盖旧条目，必然制造残留。REPLACE 被服务端拒绝时立即停止并报告，不得降级到 SAVE，不得换个文件名重试。2026-12-08 至 12-10 窗口的 SAVE 残留是一次性历史遗留，不是可复用的回退路径。
+- 入库后必须用 `get_knowledge_list` 回查，确认该名只有一条且字节数与源相符。`add_knowledge` 返回的 media_id 不可信：同批多次调用可能返回同一个 id，条目名也可能被自动加时间戳后缀。回查须同时覆盖库根目录与条目所属文件夹；同一文件名可同时存在于两处而内容不同，以文件夹内条目为准。
+- **无人值守任务只读**：定时任务与后台巡检一律不写 ima，不调用 create_media / add_knowledge，不删除条目。发现漂移只报告漂移清单与字节差，上传与删除留给有用户在场的当轮会话执行。自动化的职责是检测，不是修复外部状态。
 - 检索 ima 一律显式传 `knowledge_base_ids`。不带库过滤时问答型会话条目检索不到，会误判为「库里没有」。
 - 本机只放运行副本 `SKILL.md` 与机器配置 `LOCAL.md`；`LOCAL.md` 不进 GitHub。
 
@@ -113,7 +114,7 @@ GIT_TERMINAL_PROMPT=0 git -C "<repo>" -c credential.helper= push \
 2. 每次 push 完成、核对 SHA 之后。
 3. 每周固定一次巡检（可并入知识库维护节奏）：三端一致性检查之外，同轮执行一次 skill 装备巡检（见任务入口速查表），核对已装 skill 有无失效或可替代项，避免为已卸载能力写流程。
 
-三项固定检查：skill 双副本哈希、ima 镜像头同步日期、源文件与镜像字节差（差值与头长度相当即视为同步）。任一项不符即当轮修复，并把触发原因写回 agent 库。
+四项固定检查：skill 双副本哈希、ima 镜像头同步日期、源文件与镜像字节差（差值与头长度相当即视为同步）、ima 云端重复条目扫描（带时间戳后缀的副本与同名重复项，需 get_knowledge_list 全量拉取，含文件夹）。任一项不符即当轮修复，并把触发原因写回 agent 库。前三项由 check_sync.py 覆盖；第四项脚本无法读取云端，须在当轮会话手动执行。
 
 三条检查已脚本化在 `reusable-scripts` 仓库 `03_agent_kb_sync/check_sync.py`，一次跑完仓库同步、skill 哈希、全部镜像字节与凭据扫描，任何一项不符即非零退出。开机与 push 后优先跑它，手工命令只用于排查单项。
 
