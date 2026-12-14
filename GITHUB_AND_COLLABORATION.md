@@ -180,3 +180,11 @@ If the old public history contains words that must not appear in a deliverable, 
 The demo README should answer four questions in order: what the project does, what result it found, how to reproduce it, and what limits the conclusion. Use relative links to figures and documents, short paragraphs, and a limitations section. Do not invent a live demo link for a static analysis project; the figures in the repository serve as the demo.
 
 Research note: GitHub states a README tells others why a project is useful, what they can do with it, and how they can use it, and recommends relative links over absolute links for cloned repositories. Official docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes (accessed 2026-12-05). Repository rename uses PATCH on /repos/{owner}/{repo} with the name field: https://docs.github.com/en/rest/repos/repos#update-a-repository (accessed 2026-12-05).
+
+## Adding a mirrored source file
+
+A file that joins the mirror set needs three registrations in the same turn: the coverage table in the repository README, the mirror map in the sync checker, and the distilled structure map. A commit that adds only the source file and the checker map leaves the coverage table and the distilled map stale, and the next session has to repair both. The distilled map is hand maintained and the build script does not regenerate it, so a source change also needs a manual header update and a REPLACE upload.
+
+## Machine scoped inventories
+
+An installed-skill inventory describes one machine at one point in time. Read it as a reinstall checklist, not as proof of what another machine currently runs. Before any alignment, enumerate the local installation and report the difference. Do not install or remove entries just to match the file.
