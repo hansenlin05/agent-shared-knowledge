@@ -188,3 +188,7 @@ A file that joins the mirror set needs three registrations in the same turn: the
 ## Machine scoped inventories
 
 An installed-skill inventory describes one machine at one point in time. Read it as a reinstall checklist, not as proof of what another machine currently runs. Before any alignment, enumerate the local installation and report the difference. Do not install or remove entries just to match the file.
+
+## Cross-machine handoff: carry a decision and constraint register (2026-12-14)
+
+For long tasks that span sessions or machines, the private handoff note should carry three compact tables: active constraints by deliverable variant, decisions already made with the evidence file that supports them, and open questions with the next evidence layer to check. On resume, read the handoff, compare it with the current files, and report any difference before continuing. A question the user asks a second time is a signal to inspect the register for a stale or text-only conclusion, not a reason to repeat the same answer. Keep the register in the private handoff repository, not in the shared knowledge base, and do not write machine-specific paths into shared files.

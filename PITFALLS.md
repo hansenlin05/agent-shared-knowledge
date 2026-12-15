@@ -375,3 +375,12 @@ A scheduled integrity check was given a repair loop that included uploading rebu
 
 ## Batch-installing marketplace skills: search and install one name at a time (2026-12-14)
 A single install call with several skill names can refuse most of them with "not in the marketplace catalog" even though an earlier search returned those exact names. The search result is a candidate list, not a guarantee that the install endpoint will accept every name in the same batch. The reliable sequence is search, then immediately install one name, then repeat search and install for the next name. Names that fail in a batch can succeed when installed individually after a fresh search. Verify the outcome with the installed-skills list instead of trusting the batch status, because a mixed result can show installed and refused entries in one response.
+
+## Variant deliverables and derived assets (2026-12-14)
+
+- A restriction stated for one variant was applied to a sibling variant of the same deliverable. Valid reference material was withheld until the user corrected the scope. Name the variant before applying any rule, and carry the per-variant constraints in the project handoff.
+- A layout-freedom instruction was read as permission to change speaker notes. Layout freedom is not content freedom. Diff visible text, numbers, and notes against the source after each rebuild.
+- "Nothing left to absorb from the reference file" was concluded from extracted text alone. The real package held grouped shapes, media, and display-size type that the text layer could not show. For visual references, inspect slides, relationships, and media; if only text was available, state that evidence limit instead of concluding none.
+- Inserting a new image into an OOXML package renumbered media parts. A derivative script that replaced assets by hard-coded filename overwrote the wrong decoration. Resolve targets by pixel dimensions plus hash, then assert the dominant colour of the derived asset before delivery.
+- A preview panel kept showing an older file after the source was overwritten. Before blaming z-order or missing shapes, verify the file on disk: package integrity, shape count, and a fresh render. A stale view is a handle or cache problem, not proof of a content defect.
+- Comparing image sets across decks whose pages had been reordered produced false missing-image reports. Align by the page mapping first. A changed SHA-1 after re-encoding does not by itself mean the picture was lost.
