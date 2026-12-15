@@ -384,3 +384,9 @@ A single install call with several skill names can refuse most of them with "not
 - Inserting a new image into an OOXML package renumbered media parts. A derivative script that replaced assets by hard-coded filename overwrote the wrong decoration. Resolve targets by pixel dimensions plus hash, then assert the dominant colour of the derived asset before delivery.
 - A preview panel kept showing an older file after the source was overwritten. Before blaming z-order or missing shapes, verify the file on disk: package integrity, shape count, and a fresh render. A stale view is a handle or cache problem, not proof of a content defect.
 - Comparing image sets across decks whose pages had been reordered produced false missing-image reports. Align by the page mapping first. A changed SHA-1 after re-encoding does not by itself mean the picture was lost.
+
+## Migration-carried dates must be re-derived from the real timeline (2026-12-15)
+
+- A repository seeded from local research notes carried footer lines like "Last updated: <date>" straight from the source files. The migrated dates were hallucinated or aspirational: several footers claimed a future date (weeks ahead of the repo's first commit) and none matched per-file commit history.
+- Drift detection reads footers as trust signals, so a wrong date survives until someone diffs it against the commit log.
+- Rule: when migrating files into a repository, rewrite every date-bearing footer from actual evidence. A per-file "Last updated" equals that file's last push date, never the session date and never a future date. Scan the whole seed batch, not just the file that surfaces the symptom: one wrong footer means the batch was migrated together.
