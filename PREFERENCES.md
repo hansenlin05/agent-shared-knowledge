@@ -140,6 +140,7 @@ Verify a repository's current visibility from its metadata or README before asse
 - Organise by actionability, not topic: work with a defined goal and deadline goes in Projects, ongoing responsibilities in Areas, reference material in Resources, and completed or inactive items in Archives. An active plan with dated deliverables does not belong in Archives.
 - Travel photo practice: group by year then event or place, name files `YYYY-MM-DD_Event_###`, rely on EXIF DateTimeOriginal for grouping, and keep a 3-2-1 backup.
 - Set by the user on 2026-12-12. When the user sends a file that is important by level or sensitivity, rename it and file it into the folder matching its role in the same turn, using the ISO naming and PARA bucket rules above. This overrides the "do not rename files during a folder-organising pass" default for those files.
+- Set by the user on 2026-12-16. Choose name language by deliverable audience: team-shared deliverables use English names; personal deliverables and work documents use Chinese names. The user accepts either language but prioritises a name that is unique and searchable. Long English names are a known weakness: in narrow display areas they cannot be told apart. For English names, keep the distinguishing word early and the whole name short enough to identify without expanding the column; for Chinese names, keep them specific and unique for the same reason.
 
 ## Deliverable docs carry no revision history
 
