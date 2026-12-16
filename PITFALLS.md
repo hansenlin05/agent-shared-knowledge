@@ -50,6 +50,7 @@ Mistakes already paid for, written generally so a new project can avoid them. Ke
 - Scanning a submission for process metadata needs word-boundary matching and case sensitivity, including text inside tables. Rule and examples are in AUDIT checklist items 26 and 30.
 - When a message says a design/content change is the result of team discussion, treat that as a decision, not a preference to re-litigate. Do not retrofit optimisations from a superseded version unless the user explicitly asks; "based on version X" means X is the base.
 - An event or attraction page can still carry the previous year's celebration copy. Read the year in the headline and the event title before treating its schedule as current; a live page is not proof that the dates apply to the trip year.
+- A URL saved in an old research note can later point to an unrelated or hostile site. Re-open the exact URL before copying it into an active task or bookmark; keep the old link only as evidence of what was recommended at that time.
 
 - Travel preposition reversals, app renames and government fee effective dates belong to `hansenlin05/general-reusable-knowledge` 的 `topics/travel-planning.md`；see its sections 1-3.
 
