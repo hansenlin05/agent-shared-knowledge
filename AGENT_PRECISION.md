@@ -63,6 +63,37 @@ For any instruction package, write down both what it does and when to use it, wi
 
 A subagent sends its own requests against the same usage budget and has to gather context the main session already holds, so it can be slower as well as more expensive. Use it to run independent work at the same time, keep long output out of the main conversation, or get a reviewer that has not seen how the work was made. It is usually the same model or a smaller one, so it does not raise answer quality by itself.
 
+### Cost and payoff, measured
+
+Published engineering figures set the scale. Anthropic reports that a single agent uses about 4x the tokens of a chat and a multi-agent system about 15x, and that token usage alone explained about 80% of performance variance in their browsing evaluation. The payoff is real but narrow: their research system, a lead agent with parallel subagents, beat a single agent by 90.2% on an internal research eval, and running 3 to 5 subagents in parallel cut research time on complex queries by up to 90%. Treat these as directional, vendor-run numbers, not guarantees.
+
+The two public camps reconcile into one rule. Cognition argues single-threaded agents are more reliable because parallel agents make conflicting implicit decisions. LangChain supplies the resolution: read actions parallelise safely, write actions do not. Anthropic's own research system fans reading out across many subagents and synthesises the final report in one single-threaded call. So parallelise reading and exploration, and keep tightly coupled work and final writing on one agent. Most coding stays single-threaded because every change depends on every other change.
+
+### When to spawn and when to stay single
+
+Exhaust the single agent first. Spawn only when at least one holds:
+
+- Subtasks are independent, each with its own input and a checkable output artefact.
+- Long tool output would flood the main context, so the subagent acts as a context firewall and returns a short summary.
+- A fresh reviewer that has not seen how the work was made is needed.
+- Subtasks need different tool access or a different model tier.
+
+Stay single when steps are hard-dependent, when all agents would share one live state, when the task is small, or when the work is the writing or synthesis step itself. A rough threshold: fewer than about ten tools in one domain favours a single agent; more than ten heavily overlapping tools, or clearly separable domains, favours a split.
+
+### Concurrency and budget
+
+Match the count to complexity: one agent with a handful of tool calls for simple lookups, 2 to 4 subagents for medium comparisons, 3 to 5 as the common parallel sweet spot, and 10 or more only for genuinely broad research. There is no universal optimum; scale by how many results a human can review. Total time is bounded by the slowest subtask plus merge and verification, so more agents do not shrink the tail.
+
+Give every subagent a hard budget: a turn cap, a token cap, and an explicit done condition. Without these, agents loop or overspend. Return summaries, not raw output: a subagent hands back roughly 1,000 to 2,000 tokens of conclusions, never its full transcript.
+
+### Task brief: four required parts plus two
+
+Anthropic's production lesson is that coordination, not intelligence, is the hard part, and vague briefs cause duplicated work or a shared blind spot. Every dispatched task needs the goal (decidable done or not), the output format, the allowed tools and sources, and explicit task boundaries. Add two more from practice: the acceptance check (which command to run, what output to expect, no "done" without a pass), and a forbidden list (no drive-by refactors, no dependency bumps, no touching files outside scope). The forbidden list matters most in parallel work, where a subagent cannot see what others are editing.
+
+### Verification stays with the main agent
+
+The orchestrator is the single audit point. Prefer a star topology over decentralised handoffs so every dispatch decision stays visible and costs stay controllable. The main agent must verify actual file changes before reporting completion; a subagent's own "done" is a claim, not evidence. Keep final synthesis and any tightly coupled decision on the main thread.
+
 ## Long-term memory across sessions: layers and carrier boundaries
 
 A working memory model has three layers with different lifetimes: working memory is the current task scratchpad, episodic memory is an append-only log of what happened with timestamps, and semantic memory holds distilled, deduplicated facts and preferences. Working memory is summarised into the other two when the task ends. In practice the useful split is warm versus cold: a small always-loaded warm layer for user facts and active project context, and a cold layer queried on demand for history.
