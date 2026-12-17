@@ -184,9 +184,9 @@ Verify a repository's current visibility from its metadata or README before asse
 
 ## Relay repo content and upload trigger
 
-- Set by the user on 2026-12-17. The private relay repository must be self-sufficient for taking work over on a new device: the handoff file plus point-in-time copies of the takeover-critical working files — entry documents (project master, generator), active source files, and original evidence attachments.
+- Set by the user on 2026-12-17. The private relay repository must be self-sufficient for taking work over on a new device. The takeover-critical set: the handoff file plus point-in-time copies of entry documents (project master, generator), active source files, and original evidence attachments.
 - Upload relay materials ONLY when the user explicitly requests a relay or handoff upload. Ordinary working sessions never push snapshot copies on their own initiative.
-- Snapshot scope: sources and originals yes; derived artifacts no — regenerate DOCX/PDF from the copied sources instead of copying them. Record the snapshot date in the handoff file; the commit itself is the snapshot pointer.
+- Snapshot scope: sources and originals yes; derived artifacts no. Regenerate DOCX/PDF from the copied sources instead of copying them. Record the snapshot date in the handoff file; the commit itself is the snapshot pointer.
 - Relay copies are read-only snapshots. The live workspace and its cloud mirror stay authoritative; continue work there after takeover and refresh the snapshot at the next user-requested relay.
 
 ## 新设备 bootstrap（跨设备契约）
