@@ -84,6 +84,36 @@ author: Hansen
 - **跨机接力**：一台随身、一台常开的场景，未完任务收尾写交接单进 `task-relay` 私人库（GitHub `hansenlin05/task-relay`，交接单 `handoff/<项目-slug>.md`），另一台机器开工先 pull 该库读交接单并核对仓库现状，差异显式报出。交接单属项目状态，不进共享知识库；决定性事实以仓库为准，不依赖会话历史。Notion 不承担接力权威源，ima 是只读检索副本，都不写任务状态。
 - **本机**：软件默认 D:\Program Files（R 4.5.2、RStudio）；LibreOffice 在 C:\Program Files；断言未安装前实查 C、D 盘。个人云盘（OneDrive、Google Drive）的本机挂载路径见 `LOCAL.md`，匿名分享首选 Drive 原地覆盖。
 
+## 高风险操作前置速查卡（修过两次的坑，行动前必查）
+
+**触发钩子（强制）**：执行下列任一操作前，先 `grep -i "<症状词>" <agent库clone>/PITFALLS.md`，命中节先读再动手，不靠记忆。症状词：改 XML/DOCX→`xml oMath ElementTree`；动云盘文件→`cloud OneDrive sync`；交付含链接→`url link`；产物验证→`render Word LibreOffice`；镜像操作→`REPLACE SAVE`；表格异常→`table grid border`。
+
+**改 XML / DOCX / 文档结构前**
+- 先备份原文件；改后用 ElementTree 全量校验子元素顺序与 pStyle 存在性；不用正则改 XML（不可避免时用相对偏移并断言元素数守恒）。
+- LibreOffice 能渲染不等于 Word 能打开；按 Word 校验口径验证交付。
+- 表格显示异常先修 grid width 与边框层，不动内容。
+
+**交付前**
+- 正文里的 URL 逐个实测打开；本地「已核实」不等于交付物有活链接。
+- 产物验证看渲染层（转 PDF / 截图），不看文本层；元素查预期区域归属与两两 bbox 重叠，不止边距。
+- 清生成痕迹：文档元数据、修订记录、生成口径词。
+
+**动共享仓库 / 远端前**
+- `git fetch` 比对 SHA 并看最近 3 条 log；推送后重新 fetch 核对远端 SHA=本地 HEAD，工作树与令牌扫描干净。
+- 改前确认并发会话没在改同一文件。
+
+**动云同步文件前**
+- 先复制本机副本；改后按内容哈希验证，不看时间戳与大小。
+- 判断文件版本只比内容：同名不同内容是常态。
+
+**ima 镜像**
+- 只用 REPLACE，禁 SAVE；入库后回查库根与所属文件夹，确认同名唯一、字节相符。
+- 无人值守任务只读。
+
+**写代码 / 跑数据**
+- lag 在 merge 前算；验证实际改动数，不信 exit code；重跑会冲掉手工格式的先存副本。
+- 重命名后 grep 旧名（含前缀）确认零残留；长改写前先存 last known-good 快照，坏档可回放。
+
 ## 推送命令速查（完整版=agent 库 PREFERENCES.md「仓库路径与命令速查」）
 
 ```bash

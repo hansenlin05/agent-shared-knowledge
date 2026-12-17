@@ -193,7 +193,7 @@ Verify a repository's current visibility from its metadata or README before asse
 
 新设备接入同一套知识库，完成以下 5 步前不得写回共享仓库：
 
-1. 克隆三库到 canonical 路径 `E:\WorkBuddyWorkPlace\550D-IQC\Github\`（其他设备用各自的固定路径），后续只 pull 不 clone，多会话共用同一份工作树。
+1. 克隆三库到本机固定的 canonical 目录（按仓库名解析，实际路径只记在本机 `LOCAL.md`），后续只 pull 不 clone，多会话共用同一份工作树。
 2. 建立凭据文件（路径记在本机 `LOCAL.md`，不写进权威源），只存令牌值；用 `icacls` 限制当前用户访问；令牌不进仓库、文档、日志或 git config。
 3. 从 agent 库根级 `KB_RITUAL_SKILL.md` 复制到本机 `~/.workbuddy/skills/kb-ritual/SKILL.md`，用 `cmp` 校验字节一致。任一端改动后当轮同步另一端并再校验——两份不一致时以 GitHub 权威源为准。
 4. 用户级 MEMORY.md 只写设备无关指针（库用途、路由、仪式引用）；本机状态单列一节，随设备变化更新。
@@ -219,6 +219,13 @@ When auditing student-facing do files under a strict course whitelist, apply a t
 
 ## DOCX maintenance: protect Word compatibility (2026-12-11, recurring)
 When editing an existing DOCX at the XML level, treat Word's stricter OOXML validation as the delivery gate; a successful LibreOffice render or an `ET.fromstring` check alone does NOT prove the file will open in Word. Before delivery, run an ElementTree traversal over every XML part and confirm that `pPr`, `rPr`, `trPr`, `tblPr` and `tcPr` each list their direct children in canonical ECMA-376 order, that all `w:pStyle` styleIds exist in `styles.xml`, and that zip part counts and all `<w:t>`/`<m:t>` strings are unchanged from the pre-edit backup. Preferred repair method is an ET whole-document rewrite with all `xmlns:` prefixes registered, not byte-level regex surgery; if regex is unavoidable, use relative offsets inside the matched substring and assert element counts are conserved. Details and worked failure modes are in PITFALLS.md.
+
+## High-frequency prevention rules (promoted from PITFALLS, 2026-12-17)
+
+- Set by the promotion rule: a pitfall triggered twice or more graduates into this section as a one-line pre-action rule; the full entry stays in PITFALLS.md.
+- Cloud-synced working files: copy a local snapshot before editing, and verify an edit by content hash, never by timestamp or size. A cloud client can rewrite or re-download a file underneath you.
+- File version questions are settled by content comparison only. Same name, same size, same timestamp does not mean same content.
+- Verify deliverables at the rendered layer (PDF export or screenshot), not the text layer; a zero exit code or a clean text extraction is not evidence the output is correct.
 
 ## Multi-variant deliverables: constraint matrix and rework escalation (2026-12-14)
 

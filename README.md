@@ -74,6 +74,16 @@ Topics that live in `general-reusable-knowledge/topics/` (authoritative homes; d
 | `topics/r-and-python.md` | R and Python working conventions |
 | `topics/human-review-signals.md` | Human reviewer signals and safe imitation habits |
 | `topics/travel-planning.md` | Travel planning and travel-document production |
+| `topics/writing.md` | Clear, credible, action-driving writing |
+| `topics/reporting.md` | Long-form reports for mixed audiences |
+| `topics/presentations.md` | Live delivery and visual aids |
+| `topics/storytelling.md` | Making data memorable through narrative |
+| `topics/listening.md` | Listening and observation for unstated content |
+| `topics/exam-strategy.md` | Multiple-choice exam tactics and clue testing |
+| `topics/audience-and-psychology.md` | Audience needs and bias analysis |
+| `topics/persuasion-and-ethics.md` | Influence techniques and their ethical bounds |
+| `topics/career-communication.md` | Profiles, résumés, and cold outreach |
+| `topics/error-prevention-and-incident-handling.md` | Checklists, runbooks, and postmortems |
 
 One topic has one home. Before adding a note, check the route above and append to the existing file. Do not create a parallel section in another file; link to it instead.
 
