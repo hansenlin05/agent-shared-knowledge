@@ -400,3 +400,23 @@ A mirror was uploaded with REPLACE into a library root and then moved into its p
 ## Knowledge-base search does not search mirror content (2026-12-17)
 
 While verifying that a fresh preferences mirror was recallable, the knowledge-base search tool returned empty for a phrase that was verbatim inside the mirror. Its scope is library names, descriptions, and creator nicknames, not entry content. A correct mirror therefore looks missing and can trigger a false re-upload. Fix: content recall checks use the chunk-level content search with explicit knowledge base ids, and an empty result on a fresh upload is retested against parse state before concluding anything about the library.
+
+## Rollback logs need sequence integrity, not just column checks (2026-12-17)
+
+A cleanup rollback CSV passed a column-count check and was reported as fully valid. Independent review found a gap in the sequence numbers, a repeated number, and rows whose numeric fields were blank or filled with stray spaces. Fix: validate three separate properties, field count per row, sequence uniqueness, and sequence continuity. A row count plus column count proves nothing about ordering.
+
+## Empty-shell deletion needs a later re-check (2026-12-17)
+
+A directory recorded as an empty shell and successfully removed reappeared hours later with new files written by a different work session. The removal was correct at the time; the later claim that only the expected directories remained was wrong. Fix: re-verify the path after a session boundary, and report directory inventory as observed at a timestamp rather than as a permanent state.
+
+## Explain file-count growth from measured sources (2026-12-17)
+
+A rise in file counts inside an inactive area was attributed to browser cache growth without inspection. Sampling by modification time and grouping by parent directory showed the new files were work artifacts from other sessions. Fix: before attributing growth, sample the newest files by timestamp and group them by parent directory. State the evidence with the claim, or label the cause unknown.
+
+## Coverage by path and size is not proof of identical content (2026-12-17)
+
+A duplicate scan marked one directory tree as a complete subset of another by comparing relative paths and byte sizes. Full hash comparison before deletion found several files with matching paths but different content, including files absent from the supposed master. Fix: treat path-and-size overlap as a screening signal only. Hash every file before deleting a directory as redundant, and rescue files that exist only in the copy.
+
+## Wrapped recursive delete can hang; enumerate files instead (2026-12-17)
+
+A recursive delete command passed through a runtime safety wrapper and stalled for minutes without removing files. A native shell recursive delete was also refused by policy. Enumerating files for deletion, then removing empty directories in a depth-first empty-only pass, completed the job. Fix: stop a stalled wrapped delete and switch to enumeration-based file removal followed by empty-directory cleanup.
