@@ -86,7 +86,7 @@ author: Hansen
 
 ## 高风险操作前置速查卡（修过两次的坑，行动前必查）
 
-**触发钩子（强制）**：执行下列任一操作前，先 `grep -i "<症状词>" <agent库clone>/PITFALLS.md`，命中节先读再动手，不靠记忆。症状词：改 XML/DOCX→`xml oMath ElementTree`；动云盘文件→`cloud OneDrive sync`；交付含链接→`url link`；产物验证→`render Word LibreOffice`；镜像操作→`REPLACE SAVE`；表格异常→`table grid border`。
+**触发钩子（强制）**：执行下列任一操作前，先 `grep -rin "<症状词>" <agent库clone>/pitfalls/`，命中节先读再动手，不靠记忆；根级 `PITFALLS.md` 是症状索引，可先按症状词定位文件。症状词：改 XML/DOCX→`xml oMath ElementTree`；动云盘文件→`cloud OneDrive sync`；交付含链接→`url link`；产物验证→`render Word LibreOffice`；镜像操作→`REPLACE SAVE`；表格异常→`table grid border`。
 
 **改 XML / DOCX / 文档结构前**
 - 先备份原文件；改后用 ElementTree 全量校验子元素顺序与 pStyle 存在性；不用正则改 XML（不可避免时用相对偏移并断言元素数守恒）。

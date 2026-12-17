@@ -37,7 +37,8 @@ Coverage is decided here, not case by case. A file added to either repository is
 | Repository file | Library | Mirror to ima | Entry name | Note |
 |---|---|---|---|---|
 | `agent-shared-knowledge/PREFERENCES.md` | 领航者 | Yes | `AGENTKB_00_preferences.md` | Full text |
-| `agent-shared-knowledge/PITFALLS.md` | 领航者 | Yes | `AGENTKB_03_pitfalls.md` | Full text |
+| `agent-shared-knowledge/PITFALLS.md` | 领航者 | Yes | `AGENTKB_03_pitfalls.md` | Symptom index only (root file) |
+| `agent-shared-knowledge/pitfalls/*.md` | 领航者 | Yes | `AGENTKB_03a_data_statistics.md`, `03b_documents_deliverables.md`, `03c_tooling_environment.md`, `03d_files_cloud_sync.md`, `03e_collab_credentials.md`, `03f_mirrors_automations.md` | Full text, one entry per topic file |
 | `agent-shared-knowledge/AGENT_PRECISION.md` | 领航者 | Yes | `AGENTKB_05_agent_precision.md` | Full text |
 | `agent-shared-knowledge/GITHUB_AND_COLLABORATION.md` | 领航者 | Yes | `AGENTKB_04_github_collaboration.md` | Full text |
 | `agent-shared-knowledge/KB_RITUAL_SKILL.md` | 领航者 | Yes | `AGENTKB_KB_RITUAL.md` | Full text, so another device can recover the ritual |
@@ -55,7 +56,7 @@ A missing mirror is a defect, not a choice. A mirror whose header still names a 
 | File | Contents | Route here when |
 |---|---|---|
 | `PREFERENCES.md` | Global user preferences, working conventions, per-session ritual, store paths | Preparing any deliverable, deciding conventions, or starting a session |
-| `PITFALLS.md` | Mistakes made and corrections learned, kept general | A concrete failure needs to be recorded or avoided |
+| `PITFALLS.md` + `pitfalls/*.md` | Symptom index plus topic files of mistakes made and corrections learned | Before a high-risk action, locate the symptom in the index and read the matched topic file; after a concrete failure, record it in the matching topic file |
 | `AGENT_PRECISION.md` | Context-engineering evidence, context file sizing, prompt habits, rework-rate verification | Tuning how an agent works |
 | `GITHUB_AND_COLLABORATION.md` | GitHub sync, shared-repo rules, credential handling, author profile page | Pushing, resolving conflicts, handling tokens, or building a profile README |
 | `KB_RITUAL_SKILL.md` | Authoritative copy of the kb-ritual skill (per-session ritual, routing, rule digest); deployed copy lives at the machine's `~/.workbuddy/skills/kb-ritual/SKILL.md` and must stay byte-identical | Setting up a new device, editing the skill, or syncing the two copies |
