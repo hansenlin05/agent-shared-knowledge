@@ -30,5 +30,5 @@ Since 2026-12-17 the pitfall entries live in topic files under `pitfalls/`. This
 | `pitfalls/documents-and-deliverables.md` | 15 | Writing and review, submission package hygiene, OOXML byte-level repair, child-element order, Word vs LibreOffice validation, tables and booktabs, OMML, requirement coverage, variant constraints, migration dates |
 | `pitfalls/tooling-and-environment.md` | 3 | Tool quirks and environment traps, Word COM late binding, wrapped recursive delete hangs |
 | `pitfalls/files-cloud-and-sync.md` | 7 | Cloud-synced working files, file organisation moves, in-place overwrite for on-demand files, re-fetch before final verification, empty-shell deletion, file-count attribution, path-and-size coverage limits |
-| `pitfalls/collaboration-and-credentials.md` | 3 | Logs and submission files, collaboration scope and roles, credential boundaries |
-| `pitfalls/mirrors-and-automations.md` | 5 | Token-saving skill evaluation, unattended automation write bans, batch skill installs, REPLACE folder scoping, knowledge-base search scope |
+| `pitfalls/collaboration-and-credentials.md` | 4 | Logs and submission files, collaboration scope and roles, credential boundaries, tracking-ref freshness |
+| `pitfalls/mirrors-and-automations.md` | 7 | Token-saving skill evaluation, unattended automation write bans, batch skill installs, REPLACE folder scoping, knowledge-base search scope, mirror-library placement, control telemetry |

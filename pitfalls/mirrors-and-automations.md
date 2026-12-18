@@ -22,3 +22,9 @@ While verifying that a fresh preferences mirror was recallable, the knowledge-ba
 ## One mirror family must live in exactly one knowledge base (2026-12-18)
 
 The same `AGENTKB_*` mirror set was found both in the designated library folder and at the root of the methods library, so two readable copies could drift independently. Fix: the README mirror table is the only placement authority. Confirm the target knowledge base and folder from that table before uploading, and when a duplicate is suspected, list both libraries instead of only the intended one. Copies in the wrong library need manual deletion in the client, because the connector has no delete call.
+
+## A control separated from its trigger has no execution evidence (2026-12-18)
+
+> 已转化：KB_RITUAL_SKILL.md 将症状检索与日志写入合并为同一前置动作，并在交付前固定调用 `05_agent_evals/run_evals.py`。
+
+A mandatory pre-action lookup kept its logging instruction in a different section, and a later audit found zero hook records. Three delivery-check scripts also had fixture results but no fixed invocation route in the delivery checklist. Fix: keep the trigger, lookup, and log write in one atomic instruction; a control without its required log line is incomplete. Put the checker command at the delivery checkpoint and record PASS/FAIL/SKIP results. Audit controls by execution evidence, not by the existence of a rule or script.
