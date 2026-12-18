@@ -2,8 +2,8 @@
 name: kb-ritual
 display_name: 知识库仪式与规则入口
 display_name_en: KB Ritual & Rules Entry
-description: Use when a task starts, or when reading or pushing shared GitHub repositories, writing back lessons, generating English deliverables or speeches, saving web research, formatting coursework, or starting a large/new task search. 每会话开工仪式与共享知识库规则入口：执行七步仪式（读 PREFERENCES、按主题读文件、fetch 比对、写回、push 核对、扫描、声明已读），并给出写回路由与关键工作规则速览。
-description_zh: 当任务开工、涉及 GitHub 共享仓库读写或推送、写回教训、生成英文交付物或演讲稿、联网调研落盘、作业排版、大/新任务启动检索时调用。每会话开工仪式与共享知识库规则入口：执行七步仪式，并给出写回路由与关键工作规则速览。权威源为 GitHub 仓库，本文件是部署副本。
+description: Use when a task starts, or when reading or pushing shared GitHub repositories, writing back lessons, generating English deliverables or speeches, saving web research, formatting coursework, or starting a large/new task search. 每会话开工仪式与共享知识库规则入口：执行八步仪式（读 PREFERENCES、按主题读文件、fetch 比对、写回、push 核对、扫描、声明已读、独立回顾），并给出写回路由与关键工作规则速览。
+description_zh: 当任务开工、涉及 GitHub 共享仓库读写或推送、写回教训、生成英文交付物或演讲稿、联网调研落盘、作业排版、大/新任务启动检索时调用。每会话开工仪式与共享知识库规则入口：执行八步仪式，并给出写回路由与关键工作规则速览。权威源为 GitHub 仓库，本文件是部署副本。
 version: 1.2.0
 author: Hansen
 ---
