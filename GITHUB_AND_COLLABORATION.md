@@ -62,6 +62,8 @@ On this machine, Git 2.55 does not accept `http.extraHeader` for GitHub pushes; 
 
 Never write the token into git config. Repository-scoped tokens may exist, but a permanent account-level token can cover several repositories. Confirm the actual scope from the user instead of assuming one token per repository.
 
+The embedded-credential form is push-time only. Clone and `remote set-url` use the clean URL (`https://github.com/<owner>/<repo>.git`); the token never goes into the remote URL, or it persists as plaintext in `.git/config` indefinitely. `.git/config` counts as a plaintext-credential surface: the sync check must scan it, and a clone whose remote embeds a token must be rewritten to the clean URL before any other work.
+
 A recorded credential path can stop resolving when work moves to a different machine or user profile. Before concluding the token is lost, check whether a connected service still authorises the operation, then check the local session record for a previously used reference. Recover the value at use time into a shell variable. Never copy the value into a repository file, a workspace document, or a logged command, and never treat a recovered reference as a reason to relax the no-plaintext rule.
 
 ## Visibility and cross-session access

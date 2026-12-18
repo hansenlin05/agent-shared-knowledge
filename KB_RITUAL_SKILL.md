@@ -24,7 +24,7 @@ author: Hansen
 2. **按主题读取**：用到某主题（写作、审计、设计、R/Python、人类审阅信号、旅行等）时再读对应文件；路由主题的权威文件在 general 库 `topics/`，不跳过直接读全库。
 3. **远端一致性**：改共享仓库文件前 `git fetch origin main`，比对本地 HEAD 与远端 SHA，并看最近 3 条 git log 识别并发会话的改动。
 4. **写回教训**：踩坑或学到可复用教训，当轮追加到既有文件；简短、通用、去专名与路径。同一坑出现两次即升格为 PREFERENCES.md 的预防规则，原条目留指针。
-5. **推送核对**：当轮 commit+push（内嵌凭据 URL + `-c credential.helper=`）。推送被拒时：pull --rebase → grep 验证本方编辑存活 → 再推 → fetch 核对远端 SHA=本地 HEAD、工作树干净。
+5. **推送核对**：当轮 commit+push（内嵌凭据 URL + `-c credential.helper=`）。推送被拒时：pull --rebase → grep 验证本方编辑存活 → 再推 → fetch 核对远端 SHA=本地 HEAD、工作树干净。克隆与改 remote 一律用干净 URL，token 只活在 push 命令的临时变量里；新克隆先核对 remote 不含 token（`.git/config` 也是明文检查面，同步检查覆盖它）。
 6. **扫描**：推送前扫描工作树与 git log，确认无令牌明文、无生成口径残留。
 7. **仓库声明**：对话中说明本轮涉及哪个仓库、已读哪个文件；未读不写。
 
