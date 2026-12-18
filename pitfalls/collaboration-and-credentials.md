@@ -29,3 +29,7 @@ Split from the repository-root PITFALLS.md on 2026-12-17; that file is now a sym
 - A token scoped to one repository cannot create or push to another repository. Do not reuse it by assumption.
 - If an integration returns 403 for repository creation, that is a permission boundary, not an expired login. Do not keep retrying or reconnecting unrelated services.
 - A private repository can return 404 through an integration while the repository exists and a local token can read it. Treat that 404 as the connector's access boundary, not proof that the repository is gone; use the credential pointer and the API directly.
+
+## Stale remote-tracking refs can fake a sync drift (2026-12-18)
+
+A local `origin/main` pointed at a commit the remote no longer had, so the sync check reported local/remote drift while `git pull` answered "Already up to date". `git ls-remote` showed the real remote tip equalled local HEAD. Fix: before treating a sync failure as real drift, compare `git ls-remote <url> refs/heads/main` with local HEAD, then refresh the tracking ref explicitly with `git fetch <url> +main:refs/remotes/origin/main`. A stale tracking ref is a local cache problem, not a remote change.

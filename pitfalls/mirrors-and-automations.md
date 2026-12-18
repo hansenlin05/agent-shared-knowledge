@@ -18,3 +18,7 @@ A mirror was uploaded with REPLACE into a library root and then moved into its p
 ## Knowledge-base search does not search mirror content (2026-12-17)
 
 While verifying that a fresh preferences mirror was recallable, the knowledge-base search tool returned empty for a phrase that was verbatim inside the mirror. Its scope is library names, descriptions, and creator nicknames, not entry content. A correct mirror therefore looks missing and can trigger a false re-upload. Fix: content recall checks use the chunk-level content search with explicit knowledge base ids, and an empty result on a fresh upload is retested against parse state before concluding anything about the library.
+
+## One mirror family must live in exactly one knowledge base (2026-12-18)
+
+The same `AGENTKB_*` mirror set was found both in the designated library folder and at the root of the methods library, so two readable copies could drift independently. Fix: the README mirror table is the only placement authority. Confirm the target knowledge base and folder from that table before uploading, and when a duplicate is suspected, list both libraries instead of only the intended one. Copies in the wrong library need manual deletion in the client, because the connector has no delete call.
