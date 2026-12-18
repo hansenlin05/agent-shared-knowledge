@@ -4,6 +4,8 @@ Split from the repository-root PITFALLS.md on 2026-12-17; that file is now a sym
 
 ## Cloud-synced working files
 
+> 已升格：PREFERENCES.md「High-frequency prevention rules」（2026-12-17）——改前先存本机快照，改后按内容哈希验证。回归脚本：reusable-scripts `05_agent_evals/snapshot_guard.py`。
+
 - A deliverable can acquire a footnote or legend that leaks internal data provenance after a teammate edits it. Scan the rendered text of every submission artifact (slides, Word, PDF), not just the CSV, repository, and markdown files, for provenance terms before declaring a submission ready.
 - When asked to delete a cloud-synced file, the recycle-bin APIs may be blocked by the tool sandbox. Moving the file out of the shared folder to a local backup directory achieves the same visible result and is reversible; state clearly that it was moved, not destroyed.
 - Before editing a shared speaking script, check every teammate-authored document's modification time and content snapshot. Merge new material by appending and verify the original sections byte-for-byte afterwards, so the other author's sections stay untouched.
@@ -48,3 +50,5 @@ A rise in file counts inside an inactive area was attributed to browser cache gr
 ## Coverage by path and size is not proof of identical content (2026-12-17)
 
 A duplicate scan marked one directory tree as a complete subset of another by comparing relative paths and byte sizes. Full hash comparison before deletion found several files with matching paths but different content, including files absent from the supposed master. Fix: treat path-and-size overlap as a screening signal only. Hash every file before deleting a directory as redundant, and rescue files that exist only in the copy.
+
+> 已升格：PREFERENCES.md「High-frequency prevention rules」（2026-12-17）——版本与重复判断只比内容，不比名称、大小或时间戳。
