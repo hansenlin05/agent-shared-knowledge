@@ -29,6 +29,17 @@ Extracted from user-level long-term memory. These apply across projects unless t
 - Keep each entry short, factual, and general: strip project names, file paths, and dates unless the date fixes when a convention was established. If a lesson is project-specific, keep it in that project's own memory instead.
 - After editing, commit and push in the same turn, then verify the remote SHA matches local HEAD and the working tree is clean.
 
+## Delivery pre-check: four questions before handing over (2026-12-17)
+
+Root cause of repeated user follow-up requests in long sessions: the delivered scope was narrower than the actual problem scope. Before writing the final delivery message, answer these four in the message itself (one line each); a question that cannot be answered means the check was not done, so do the check first:
+
+1. **同类问题全量了吗** — the problem just fixed: do sibling files, sibling sections, or sibling repositories carry the same pattern? If yes, list them as fixed or as findings; do not leave them for the user to discover one by one.
+2. **相邻面查过了吗** — every surface this change touches: routing tables, mirror mappings, cross-references, the sync check script, deployed copies. Name what was checked.
+3. **已识别未执行清单给了吗** — findings made but deliberately not executed in this round, listed explicitly with a one-line reason, so the user can authorize them in one turn instead of asking for them across several.
+4. **下一步路线给了吗** — the next improvement with an observable success criterion, so the user does not have to invent the direction.
+
+When presenting options, pair the recommended incremental scope with an explicit "one-shot full scope" alternative and its cost, instead of leaving the deeper fix labelled as mid-term for the user to request separately.
+
 ## Workspace file governance
 
 - Do not create a new markdown file for every small note. Prefer completing, changing, filling in, or trimming an existing file. Create a standalone file only when it is genuinely necessary.
