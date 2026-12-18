@@ -10,6 +10,7 @@ Since 2026-12-17 the pitfall entries live in topic files under `pitfalls/`. This
 2. Read the matched topic file section, then act.
 3. After hitting a new pitfall, write it into the matching topic file in the same session (see PREFERENCES.md "Write back every lesson"). A pitfall that recurs twice is promoted into PREFERENCES.md as a pre-action rule.
 4. Failures group into five recurring mechanisms: silent failure (an operation reports success but the artifact is wrong), wrong verification layer (text vs rendered, local vs remote, single point vs multi-point), tool or platform quirk, scope misjudgement, and missing external anchor. When filing, state which mechanism applies.
+5. Section titles carry a status tag from the monthly rule-metabolism review: `[retired YYYY-MM-DD]` means the underlying condition no longer applies and the section has moved to the Archive section at the end of its topic file. No tag means active. Retired sections are not grep targets for pre-action checks.
 
 ## Symptom index
 
