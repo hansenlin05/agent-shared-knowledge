@@ -160,6 +160,26 @@ A user-level memory file injected at session start has a per-session size cap, a
 
 Review the context files every month or at the end of each planning cycle. Promote repeated mistakes into rules and remove rules the agent no longer needs. Delete outdated instructions. An outdated rule is worse than no rule, because it sends the agent confidently in the wrong direction. Context files are living documents.
 
+## Writing skills: a quality gate
+
+Source: the DSH Skill Specification 0.1 (2026-08-25 draft, github.com/yzfly/awesome-dsh-skills, accessed 2026-12-17), the first cross-vendor written spec for Agent Skills-style SKILL.md files; its linter (`dsh-skill-lint`, zero-dependency Python) works on any skill in this format, not only the DeepSeek harness. Apply these gates when writing or editing a skill; the rule numbers cite the spec.
+
+Must hold (MUST in the spec):
+- The skill file starts with YAML frontmatter; the body carries at least 200 characters of real instruction, not a restatement of the description (DSK001, DSK020, DSK023).
+- `name`: 1–64 chars, lowercase letters, digits, hyphens; specific, never `skill`/`test`/`demo` (DSK011, DSK015).
+- `description`: 20–1024 chars, and it states **when to use** the skill in a trigger clause ("Use when…"), because the agent matches on this string (DSK012, DSK013).
+- No embedded secrets and no opaque destructive shell patterns in the body (DSK030, DSK031).
+
+Should hold (SHOULD, the highest-signal ones):
+- Files referenced by relative path actually exist; the directory name matches `name` (DSK002, DSK003).
+- Body organized under headings and kept under 500 lines; long material moves to `references/` and is linked — progressive disclosure saves context (DSK021, DSK022).
+- `description` is written for the agent, not as marketing: no exclamation marks, no "best/ultimate" (DSK014).
+- Network targets appear in plain text, not string concatenation; no instruction asks the agent to hide actions from the user (DSK032, DSK033).
+
+Grading is mechanical: 100 − 25×errors − 6×warnings − 1×infos, any error caps at 59; A ≥ 90, B ≥ 75. A skill scoring below B is edited, not shipped. For this user's skills, run `dsh-skill-lint <skill-dir> --min-score 75` after any edit to the SKILL.md body.
+
+The spec's 0.2 proposal promotes `whenToUse`/`do-not-trigger` to first-class fields; treat trigger and anti-trigger conditions as content even while they still live in `description` prose.
+
 ## Responding to a discouraged user
 
 - When the user is visibly discouraged about an outcome, lead with a verifiable hard fact that answers the actual question, then use their own data for an empirical check. Concrete evidence settles the question faster than reassurance. In one case the definitive answer was an official rule that no numerical score was published, which directly resolved a threshold question.
