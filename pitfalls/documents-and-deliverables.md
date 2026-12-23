@@ -223,3 +223,8 @@ A course/deliverable requirement can survive many rounds of review unnoticed whe
 ## Control printable page count with spacing before font size (2026-12-22)
 
 - A hard "one sheet double-sided" target means two faces, not two sheets. Removing forced page breaks and using continuous flow saves more pages than shrinking type. When a document still overflows, tune margins and paragraph spacing first and keep body font size readable; iterate size only after spacing is exhausted. Verify the rendered page count and per-page character counts after each parameter change.
+
+## Keep Markdown to DOCX renderers and parity checkers symmetric (2026-12-22)
+
+- Strip leading whitespace before classifying each Markdown line in a DOCX renderer; an indented blockquote such as `  > text` otherwise lands in the plain-paragraph branch and keeps the `> ` marker in the output.
+- In a line-by-line parity checker, strip blockquote markers only at line start (`^> `). A global `replace('> ', '')` deletes the marker inside inline code like `git fetch <url> main`, producing a false missing-line failure. Tighten paragraph spacing before font size to eliminate one-to-three-line tail pages.
