@@ -214,3 +214,12 @@ A course/deliverable requirement can survive many rounds of review unnoticed whe
 - A repository seeded from local research notes carried footer lines like "Last updated: <date>" straight from the source files. The migrated dates were hallucinated or aspirational: several footers claimed a future date (weeks ahead of the repo's first commit) and none matched per-file commit history.
 - Drift detection reads footers as trust signals, so a wrong date survives until someone diffs it against the commit log.
 - Rule: when migrating files into a repository, rewrite every date-bearing footer from actual evidence. A per-file "Last updated" equals that file's last push date, never the session date and never a future date. Scan the whole seed batch, not just the file that surfaces the symptom: one wrong footer means the batch was migrated together.
+
+## Scope assertions to each deliverable's role (2026-12-22)
+
+- Reusing one must-include or banned-term list across different deliverables produces self-inflicted false alarms: a keyword that belongs to one document type is flagged as missing in another, and a legitimate short final page is flagged as an empty page. Define an assertion set per file role, and set the non-empty page threshold per document layout rather than as one global minimum. When an assertion fails, check whether the assertion set is wrong before editing the artifact.
+- Partial-line string replacement on long Markdown lines can leave a tail fragment and duplicate text when the old string matches only a prefix. Replace the whole line and inspect the exact line text before and after.
+
+## Control printable page count with spacing before font size (2026-12-22)
+
+- A hard "one sheet double-sided" target means two faces, not two sheets. Removing forced page breaks and using continuous flow saves more pages than shrinking type. When a document still overflows, tune margins and paragraph spacing first and keep body font size readable; iterate size only after spacing is exhausted. Verify the rendered page count and per-page character counts after each parameter change.
