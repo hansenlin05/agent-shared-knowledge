@@ -217,7 +217,7 @@ A course/deliverable requirement can survive many rounds of review unnoticed whe
 
 ## Scope assertions to each deliverable's role (2026-12-22)
 
-- Reusing one must-include or banned-term list across different deliverables produces self-inflicted false alarms: a keyword that belongs to one document type is flagged as missing in another, and a legitimate short final page is flagged as an empty page. Define an assertion set per file role, and set the non-empty page threshold per document layout rather than as one global minimum. When an assertion fails, check whether the assertion set is wrong before editing the artifact.
+- Reusing one must-include or banned-term list across different deliverables produces self-inflicted false alarms: a keyword that belongs to one document type is flagged as missing in another, and a legitimate short final page is flagged as an empty page. Define an assertion set per file role, and set the non-empty page threshold per document layout rather than as one global minimum. When an assertion fails, check whether the assertion set is wrong before editing the artifact. Promoted to `PREFERENCES.md` "Deliverable shape contract, scoped assertions, and conflict ledger" (2026-12-24); this entry stays as the detailed case.
 - Partial-line string replacement on long Markdown lines can leave a tail fragment and duplicate text when the old string matches only a prefix. Replace the whole line and inspect the exact line text before and after.
 
 ## Control printable page count with spacing before font size (2026-12-22)
