@@ -2,6 +2,12 @@
 
 Extracted from user-level long-term memory. These apply across projects unless the user says otherwise in the current conversation.
 
+## Tables in generated content (2026-12-27)
+
+- Default to no tables in any generated file, reply, or document. Use a table only when it is the best space-saving layout for the current display surface, or when the user explicitly asks for one.
+- Reason: the user often reads on a phone, where tables clip or require horizontal scrolling.
+- For new writing and edited sections, use lists or short paragraphs. Existing tables do not need retroactive conversion unless the file is being revised or audited, in which case convert redundant or clipping tables.
+
 ## 联网调研落盘（每次联网调研必须执行）
 
 - 只要本轮做了联网调研，在进入成稿或引用前，必须同步写入一份本地调研记录。这是证据层，只存本地工作区，不进提交物或共享交付物。
