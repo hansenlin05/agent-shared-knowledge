@@ -13,6 +13,7 @@ Extracted from user-level long-term memory. These apply across projects unless t
 - 只要本轮做了联网调研，在进入成稿或引用前，必须同步写入一份本地调研记录。这是证据层，只存本地工作区，不进提交物或共享交付物。
 - 记录四要素：逐字原文（英文引用块，不翻译不改写）、来源编号加 URL 加访问日期、三级标注（事实 / 推断 / 不确定）、事实边界与未决项。否定性断言要双向核实，来源到断言要有映射。
 - 本地标"已核实"不等于交付物里有链接。成稿后逐条检查交付物本身是否含可点击 URL 且 HTTP 可访问；合并成员草稿时标记每条参考的来源层，标记只留本地。
+- Search result summaries are leads only. Open the source page before asserting a claim, and never invent provider facts, dates, identifiers, or sources from memory. Keep unrelated entities and time windows separate; report empty or partial results by exact query scope and provider status. Separate returned facts from model interpretation, and do not call one page or sample complete unless the provider confirms it.
 - 完整标准与执行入口：`general-reusable-knowledge` 仓库 `topics/audit-methodology.md` 第二十一节（2026-12-05 迁入）。本节与其互为入口，一处更新须同步另一处。
 
 ## 开工前先检索可复用资源（崭新或大工程任务必读）
