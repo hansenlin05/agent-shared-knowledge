@@ -45,6 +45,7 @@ author: Hansen
 | 英文交付物 / 演讲稿 | general 库 `topics/english-writing-and-humanizing.md` §12–13 → 该文件正文规则 → 正文后另段中文说明生成逻辑 |
 | 课程作业排版 | 有官方模版/页数要求时模版优先；否则 agent 库 PREFERENCES.md「作业排版」节 → 清元数据 → URL 逐个实测 → PDF 用户自导 |
 | GitHub 推送 | `git fetch` + 看最近 3 条 log → 暂存指定文件 → 工作区 `kb-sync.sh` → 核对远端 SHA=本地 HEAD |
+| 需求改哪个文件 / 上传同步 | agent 库 `ROUTING_AND_SYNC.md`：需求→文件→镜像映射 + 上传同步 SOP；改共享文件或传 ima 镜像前先读 |
 | 新设备接入 | agent 库 PREFERENCES.md「新设备 bootstrap」5 步 |
 | ima 镜像同步 | 正文有变的推送当轮同步 → 日期后缀句柄 → 入库后抽查 2–3 个新词召回 |
 | 联网调研落盘 | 进成稿前写本地调研记录（逐字原文、URL+访问日期、事实/推断/不确定三级、事实边界）→ 交付物只放结论与引用 |

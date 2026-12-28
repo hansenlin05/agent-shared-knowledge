@@ -42,6 +42,7 @@ Coverage is decided here, not case by case. A file added to either repository is
 | `agent-shared-knowledge/AGENT_PRECISION.md` | 领航者 | Yes | `AGENTKB_05_agent_precision.md` | Full text |
 | `agent-shared-knowledge/GITHUB_AND_COLLABORATION.md` | 领航者 | Yes | `AGENTKB_04_github_collaboration.md` | Full text |
 | `agent-shared-knowledge/KB_RITUAL_SKILL.md` | 领航者 | Yes | `AGENTKB_KB_RITUAL.md` | Full text, so another device can recover the ritual |
+| `agent-shared-knowledge/ROUTING_AND_SYNC.md` | 领航者 | Yes | `AGENTKB_ROUTING_AND_SYNC.md` | Full text; need-to-file routing plus the upload sync procedure |
 | `agent-shared-knowledge/SKILL_INVENTORY.md` | 领航者 | Yes | `AGENTKB_SKILL_INVENTORY.md` | Full text; installed-skill checklist for machine alignment |
 | `task-relay/ACTIVE.md` | 领航者 | Yes | `AGENTKB_TASK_RELAY_ACTIVE.md` | Read-only semantic copy of the private relay index; task-relay stays authoritative, REPLACE after every refresh-and-push |
 | WorkBuddy user-level `MEMORY.md` (compact current version) | 领航者 | Yes | `AGENTKB_WORKBUDDY_LOCAL_MEMORY_CURRENT.md` | Read-only copy of the current compact index; REPLACE after substantial edits; never overwrite the 2026-12-06 full archive `AGENTKB_WORKBUDDY_LOCAL_MEMORY_BACKUP.md` |
@@ -62,6 +63,7 @@ A missing mirror is a defect, not a choice. A mirror whose header still names a 
 | `AGENT_PRECISION.md` | Context-engineering evidence, context file sizing, prompt habits, rework-rate verification | Tuning how an agent works |
 | `GITHUB_AND_COLLABORATION.md` | GitHub sync, shared-repo rules, credential handling, author profile page | Pushing, resolving conflicts, handling tokens, or building a profile README |
 | `KB_RITUAL_SKILL.md` | Authoritative copy of the kb-ritual skill (per-session ritual, routing, rule digest); deployed copy lives at the machine's `~/.workbuddy/skills/kb-ritual/SKILL.md` and must stay byte-identical | Setting up a new device, editing the skill, or syncing the two copies |
+| `ROUTING_AND_SYNC.md` | Single index: which need edits which file and which mirror, plus the upload sync procedure | Before changing any shared file, or before uploading any ima mirror |
 
 Topics that live in `general-reusable-knowledge/topics/` (authoritative homes; do not copy here):
 
