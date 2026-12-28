@@ -43,6 +43,8 @@ Coverage is decided here, not case by case. A file added to either repository is
 | `agent-shared-knowledge/GITHUB_AND_COLLABORATION.md` | 领航者 | Yes | `AGENTKB_04_github_collaboration.md` | Full text |
 | `agent-shared-knowledge/KB_RITUAL_SKILL.md` | 领航者 | Yes | `AGENTKB_KB_RITUAL.md` | Full text, so another device can recover the ritual |
 | `agent-shared-knowledge/SKILL_INVENTORY.md` | 领航者 | Yes | `AGENTKB_SKILL_INVENTORY.md` | Full text; installed-skill checklist for machine alignment |
+| `task-relay/ACTIVE.md` | 领航者 | Yes | `AGENTKB_TASK_RELAY_ACTIVE.md` | Read-only semantic copy of the private relay index; task-relay stays authoritative, REPLACE after every refresh-and-push |
+| WorkBuddy user-level `MEMORY.md` (compact current version) | 领航者 | Yes | `AGENTKB_WORKBUDDY_LOCAL_MEMORY_CURRENT.md` | Read-only copy of the current compact index; REPLACE after substantial edits; never overwrite the 2026-12-06 full archive `AGENTKB_WORKBUDDY_LOCAL_MEMORY_BACKUP.md` |
 | `agent-shared-knowledge/README.md` | reusable | Yes | `AGENT_SHARED_KNOWLEDGE_MAP.md` | Distilled map is acceptable |
 | `general-reusable-knowledge/topics/*.md` | reusable | Yes | `GENKB_topics_<slug>.md` | One entry per topic |
 | `general-reusable-knowledge/README.md`, `LAYERING.md`, `quick-reference.md` | reusable | Yes | `GENKB_00_readme.md`, `GENKB_LAYERING.md`, `GENKB_01_quick_reference.md` | Contract text and the short lookup card |
