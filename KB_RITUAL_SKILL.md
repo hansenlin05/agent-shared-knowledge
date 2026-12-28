@@ -47,7 +47,7 @@ author: Hansen
 | GitHub 推送 | `git fetch` + 看最近 3 条 log → 暂存指定文件 → 工作区 `kb-sync.sh` → 核对远端 SHA=本地 HEAD |
 | 需求改哪个文件 / 上传同步 | agent 库 `ROUTING_AND_SYNC.md`：需求→文件→镜像映射 + 上传同步 SOP；改共享文件或传 ima 镜像前先读 |
 | 新设备接入 | agent 库 PREFERENCES.md「新设备 bootstrap」5 步 |
-| ima 镜像同步 | 正文有变的推送当轮同步 → 日期后缀句柄 → 入库后抽查 2–3 个新词召回 |
+| ima 镜像同步 | 见 agent 库 `ROUTING_AND_SYNC.md` 上传同步 SOP；推送当轮 REPLACE 并回查字节，不用日期后缀句柄 |
 | 联网调研落盘 | 进成稿前写本地调研记录（逐字原文、URL+访问日期、事实/推断/不确定三级、事实边界）→ 交付物只放结论与引用 |
 | 旅行附件/证件 | 移入 Travel 工作区附件/ → 英文 ISO 日期命名 → 当轮更新项目内引用 → 证件数据只留本地 |
 | 团队共享文档 | 一律 Word 等原生格式，禁 Markdown；Markdown 只留工作记录与 AI 同步 |
