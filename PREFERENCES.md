@@ -217,7 +217,7 @@ Verify a repository's current visibility from its metadata or README before asse
 
 新设备接入同一套知识库，完成以下 5 步前不得写回共享仓库：
 
-1. 克隆三库到本机固定的 canonical 目录（按仓库名解析，实际路径只记在本机 `LOCAL.md`），后续只 pull 不 clone，多会话共用同一份工作树。
+1. 克隆三库到本机固定的 canonical 目录（按仓库名解析，实际路径只记在本机 `LOCAL.md`，并在 `LOCAL.md` 首行登记本机机型与登记日期；每台设备各持一份 `LOCAL.md`，机型等机器事实不入共享仓库），后续只 pull 不 clone，多会话共用同一份工作树。
 2. 建立凭据文件（路径记在本机 `LOCAL.md`，不写进权威源），只存令牌值；用 `icacls` 限制当前用户访问；令牌不进仓库、文档、日志或 git config。
 3. 从 agent 库根级 `KB_RITUAL_SKILL.md` 复制到本机 `~/.workbuddy/skills/kb-ritual/SKILL.md`，用 `cmp` 校验字节一致。任一端改动后当轮同步另一端并再校验——两份不一致时以 GitHub 权威源为准。
 4. 用户级 MEMORY.md 只写设备无关指针（库用途、路由、仪式引用）；本机状态单列一节，随设备变化更新。
