@@ -45,6 +45,7 @@ Coverage is decided here, not case by case. A file added to either repository is
 | `agent-shared-knowledge/ROUTING_AND_SYNC.md` | 领航者 | Yes | `AGENTKB_ROUTING_AND_SYNC.md` | Full text; need-to-file routing plus the upload sync procedure |
 | `agent-shared-knowledge/SKILL_INVENTORY.md` | 领航者 | Yes | `AGENTKB_SKILL_INVENTORY.md` | Full text; installed-skill checklist for machine alignment |
 | `task-relay/ACTIVE.md` | 领航者 | Yes | `AGENTKB_TASK_RELAY_ACTIVE.md` | Read-only semantic copy of the private relay index; task-relay stays authoritative, REPLACE after every refresh-and-push |
+| `task-relay/PATH_INDEX.md` | 领航者 | Yes | `AGENTKB_PATH_INDEX.md` | Portable path index of the important-files workspace, all paths workspace-relative or cloud-root-relative; task-relay stays authoritative, REPLACE after every update-and-push; the workspace-root copy is the deployed copy checked by `check_sync.py --path-index` |
 | WorkBuddy user-level `MEMORY.md` (compact current version) | 领航者 | Yes | `AGENTKB_WORKBUDDY_LOCAL_MEMORY_CURRENT.md` | Read-only copy of the current compact index; REPLACE after substantial edits; never overwrite the 2026-12-06 full archive `AGENTKB_WORKBUDDY_LOCAL_MEMORY_BACKUP.md` |
 | `agent-shared-knowledge/README.md` | reusable | Yes | `AGENT_SHARED_KNOWLEDGE_MAP.md` | Distilled map is acceptable |
 | `general-reusable-knowledge/topics/*.md` | reusable | Yes | `GENKB_topics_<slug>.md` | One entry per topic |
