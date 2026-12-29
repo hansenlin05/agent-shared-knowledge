@@ -6,7 +6,7 @@ Purpose: one entry point for two questions. Which file do I change for this need
 
 Use the first matching row. Edit the source file first, then the listed mirror in the same turn. `AGENTKB_*` mirrors live in the 领航者 library, `GENKB_*`, `WEBRES_*`, and `AGENT_SHARED_KNOWLEDGE_MAP.md` live in the reusable library. Verbatim evidence, tokens, and local logs are never mirrored.
 
-- Deliverable conventions, format, language, provenance, naming: edit `agent-shared-knowledge/PREFERENCES.md`; mirror `AGENTKB_00_preferences.md`.
+- Deliverable conventions, format, language, provenance, naming, and the local path-index rule: edit `agent-shared-knowledge/PREFERENCES.md`; mirror `AGENTKB_00_preferences.md`.
 - Pitfall lookup before a risky action, or a new lesson after a failure: edit `agent-shared-knowledge/PITFALLS.md` for the symptom index and `agent-shared-knowledge/pitfalls/<topic>.md` for the case; mirrors `AGENTKB_03_pitfalls.md` and the matching `AGENTKB_03a` through `AGENTKB_03f`.
 - Agent working style, context budget, subagent cost, skill quality gate: edit `agent-shared-knowledge/AGENT_PRECISION.md`; mirror `AGENTKB_05_agent_precision.md`.
 - GitHub push, concurrent edits, credential boundaries, profile page: edit `agent-shared-knowledge/GITHUB_AND_COLLABORATION.md`; mirror `AGENTKB_04_github_collaboration.md`.
@@ -20,7 +20,7 @@ Use the first matching row. Edit the source file first, then the listed mirror i
 - Task progress, stopping point, decisions, blockers: edit `task-relay/ACTIVE.md` and `handoff/<project-slug>.md`; mirror `AGENTKB_TASK_RELAY_ACTIVE.md` only. Handoff sheets are never mirrored, and task-relay is the sole authority for task state.
 - Compact user-level memory index: edit the user-level `MEMORY.md`; mirror `AGENTKB_WORKBUDDY_LOCAL_MEMORY_CURRENT.md`. The 2026-12-06 full archive `AGENTKB_WORKBUDDY_LOCAL_MEMORY_BACKUP.md` is never overwritten.
 - WorkBuddy built-in prompt, custom instruction, or cloud profile: no file in these repositories. These are changed in the WorkBuddy settings or memory UI by the user; report the exact text to paste instead of writing it into a shared repository.
-- Machine paths, credentials, credentials file, and workspace daily logs: local `LOCAL.md`, the credentials directory, and workspace memory only. Never mirrored, never committed.
+- Machine paths, credentials, credentials file, the local `PATH_INDEX.md` path index, and workspace daily logs: local `LOCAL.md`, the credentials directory, the important-files workspace root, and workspace memory only. Never mirrored, never committed.
 
 ## Upload and sync procedure
 
@@ -40,4 +40,4 @@ The script builds and checks the local cache. It never uploads. Upload is a sepa
 12. Unattended automations never call `create_media`, `add_knowledge`, or delete. They report byte differences and stale dates only. Uploads happen in a session with the user present.
 13. Record in the daily log the hook line, the mirror names and byte counts, the check results, and an independent review line. Add one row to the `LOCAL.md` lookup ledger.
 
-Maintained by the agent knowledge base. Last structural review: 2026-12-28.
+Maintained by the agent knowledge base. Last structural review: 2026-12-29.

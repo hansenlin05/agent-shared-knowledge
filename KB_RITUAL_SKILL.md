@@ -50,6 +50,7 @@ author: Hansen
 | ima 镜像同步 | 见 agent 库 `ROUTING_AND_SYNC.md` 上传同步 SOP；推送当轮 REPLACE 并回查字节，不用日期后缀句柄 |
 | 联网调研落盘 | 进成稿前写本地调研记录（逐字原文、URL+访问日期、事实/推断/不确定三级、事实边界）→ 交付物只放结论与引用 |
 | 旅行附件/证件 | 移入 Travel 工作区附件/ → 英文 ISO 日期命名 → 当轮更新项目内引用 → 证件数据只留本地 |
+| 收到新重要文件 / 命名归类 | agent 库 PREFERENCES.md「File and folder naming」→ 当轮改名存入对应桶 → 更新本机路引 `PATH_INDEX.md`（路径见 LOCAL.md） |
 | 团队共享文档 | 一律 Word 等原生格式，禁 Markdown；Markdown 只留工作记录与 AI 同步 |
 | skill 装备巡检 | 每周巡检或用户要求时：读已装 skill 清单 → 检索市场候选 → 有价值的列给用户选定后安装 → 结论一行记 LOCAL.md 检索台账 |
 | 文档/表格/演示文稿/脑图任务 | 先过 `workbuddy-office-routing` 定路由：Word→`workbuddy-docx`，PPT→`workbuddy-pptx`，表格→`workbuddy-sheetagent`，PDF→`workbuddy-pdf`，脑图→`tencent-xmind`；本地实时编辑走 `workbuddy-local-office-edit` |
@@ -85,7 +86,7 @@ author: Hansen
 - **R 代码**只用基础管道 `|>`，禁 `%>%`（题面原文除外）。
 - **作业排版**：有模版按要求；否则 Times New Roman 12pt、首行缩进、两端对齐、附 title page；清元数据生成痕迹；URL 逐个实测；PDF 用户自导。
 - **联网调研**进成稿前写本地调研记录：逐字原文、URL+访问日期、事实/推断/不确定三级标注、事实边界；本地"已核实"≠交付物有活链接；创作调研结论归档 general 库 `topics/creation-research.md`。
-- **旅游附件**移入 Travel 工作区附件/，英文命名，当轮更新引用。
+- **旅游附件**移入 Travel 工作区附件/，英文命名，当轮更新引用；新重要文件当轮改名归类并更新本机路引 `PATH_INDEX.md`（路径见 `LOCAL.md`）。
 - **会话收尾**：交付前按「经验/原文件/临时产物」三类分流；经验进共享库、原文件按 PARA 归类、临时产物留本地。删除动作不放在收尾环节，也不在会话内即时删文件，交给周期巡检扫描出清单后确认再删。
 - **缓存边界**：应用自管目录（workspace、traces、binaries、app、logs、blobs、vendor、cache、file-history）不动，手动删收益低且有破坏风险；用户可安全处置的只有剪贴板图片缓存、旧会话归档、时间戳残留副本。周期扫描只出报告，不自动删。
 - **跨机接力**：一台随身、一台常开的场景，`task-relay` 私人库（GitHub `hansenlin05/task-relay`）的 `ACTIVE.md` 是全局活跃索引，所有进行中项目收尾必须刷新索引与交接单并 push，使任意会话开工即读全貌；材料快照仍按明示接力或项目 opt-in 上传。交接单六节含「未验证项与假设风险」；完结项目移出索引并归档。决定性事实以仓库为准，不依赖会话历史。`ACTIVE.md` 另有 ima 只读镜像 `AGENTKB_TASK_RELAY_ACTIVE.md`（收尾推送后 REPLACE），当前精简版用户级记忆另有 `AGENTKB_WORKBUDDY_LOCAL_MEMORY_CURRENT.md`（大改后 REPLACE，旧全量档案不覆盖）；检索副本一律不写任务状态。Notion 不承担接力权威源。
