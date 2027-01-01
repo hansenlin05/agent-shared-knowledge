@@ -12,7 +12,7 @@ author: Hansen
 
 **同步与权威源**：GitHub `hansenlin05/agent-shared-knowledge` 根级 `KB_RITUAL_SKILL.md` 为权威源；本文件（`~/.workbuddy/skills/kb-ritual/SKILL.md`）为部署副本，两份保持字节一致。改动流程：先在 GitHub 权威源修改并 push，再用权威源覆盖本机副本；不得反向同步，把本机路径写回公共库。校验命令见文末。新设备恢复：克隆 agent 库，复制本文件到本机 skill 目录，再写本机 `LOCAL.md`。
 
-权威源仓库：`hansenlin05/agent-shared-knowledge`（协作规范，根级 `PREFERENCES.md` 等）与 `hansenlin05/general-reusable-knowledge`（通用方法 `topics/`）。本文件与权威源冲突时以 GitHub 为准。每次改动任一端后当轮复制到另一端并用 `cmp` 校验字节一致，校验不通过时以 GitHub 端为准重部署。
+权威源仓库：`hansenlin05/agent-shared-knowledge`（协作规范，根级 `PREFERENCES.md` 等）与 `hansenlin05/general-reusable-knowledge`（通用方法 `topics/`）。本文件与权威源冲突时以 GitHub 为准。
 
 本地副本路径：按仓库名在用户工作区定位 canonical clone（agent-shared-knowledge、general-reusable-knowledge、web-research 三库并列；只 pull 不 clone，多会话共享同一份工作树）。机器特定绝对路径只记在本机 `~/.workbuddy/skills/kb-ritual/LOCAL.md`，该文件不进 GitHub。
 
@@ -89,7 +89,7 @@ author: Hansen
 - **旅游附件**移入 Travel 工作区附件/，英文命名，当轮更新引用；新重要文件当轮改名归类并更新路引 `PATH_INDEX.md`（权威源 task-relay，相对路径）。
 - **会话收尾**：交付前按「经验/原文件/临时产物」三类分流；经验进共享库、原文件按 PARA 归类、临时产物留本地。删除动作不放在收尾环节，也不在会话内即时删文件，交给周期巡检扫描出清单后确认再删。
 - **缓存边界**：应用自管目录（workspace、traces、binaries、app、logs、blobs、vendor、cache、file-history）不动，手动删收益低且有破坏风险；用户可安全处置的只有剪贴板图片缓存、旧会话归档、时间戳残留副本。周期扫描只出报告，不自动删。
-- **跨机接力**：一台随身、一台常开的场景，`task-relay` 私人库（GitHub `hansenlin05/task-relay`）的 `ACTIVE.md` 是全局活跃索引，所有进行中项目收尾必须刷新索引与交接单并 push，使任意会话开工即读全貌；材料快照仍按明示接力或项目 opt-in 上传。交接单六节含「未验证项与假设风险」；完结项目移出索引并归档。决定性事实以仓库为准，不依赖会话历史。`ACTIVE.md` 另有 ima 只读镜像 `AGENTKB_TASK_RELAY_ACTIVE.md`（收尾推送后 REPLACE），当前精简版用户级记忆另有 `AGENTKB_WORKBUDDY_LOCAL_MEMORY_CURRENT.md`（大改后 REPLACE，旧全量档案不覆盖）；检索副本一律不写任务状态。Notion 不承担接力权威源。
+- **跨机接力**：见上表「跨机接力」行与 agent 库 PREFERENCES.md。`ACTIVE.md` 的只读语义镜像为 ima `AGENTKB_TASK_RELAY_ACTIVE.md`，每轮推送后 REPLACE；当前精简版用户级记忆另有 `AGENTKB_WORKBUDDY_LOCAL_MEMORY_CURRENT.md`，改动当轮 REPLACE；检索副本一律不写任务状态。Notion 不承担接力权威源。
 - **本机**：软件默认 D:\Program Files（R 4.5.2、RStudio）；LibreOffice 在 C:\Program Files；断言未安装前实查 C、D 盘。个人云盘（OneDrive、Google Drive）的本机挂载路径见 `LOCAL.md`，匿名分享首选 Drive 原地覆盖。
 
 ## 高风险操作前置速查卡（修过两次的坑，行动前必查）
@@ -143,7 +143,8 @@ GIT_TERMINAL_PROMPT=0 git -C "<repo>" -c credential.helper= push \
 - **无人值守任务只读**：定时任务与后台巡检一律不写 ima，不调用 create_media / add_knowledge，不删除条目。发现漂移只报告漂移清单与字节差，上传与删除留给有用户在场的当轮会话执行。自动化的职责是检测，不是修复外部状态。
 - 检索 ima 一律显式传 `knowledge_base_ids`。不带库过滤时问答型会话条目检索不到，会误判为「库里没有」。
 - 本机只放运行副本 `SKILL.md` 与机器配置 `LOCAL.md`；`LOCAL.md` 不进 GitHub。
-- **常驻面预算**：本文件上限 25,600 字节，check_sync 的 budget 项核查超限。新增规则优先改写既有条目（REPLACE 优先于 ADD），触顶时先 RETIRE 或合并同义项再加新。
+- **常驻面预算**：本文件上限 25,600 字节，check_sync 的 budget 项核查超限。新增规则优先改写既有条目（REPLACE 优先于 ADD），触顶时先 RETIRE 或合并同义项再加新；细节下沉到 agent 库 `ROUTING_AND_SYNC.md`，本文件只留一行指针。
+- **漂移四态判定**：远端差异先 `ls-remote` 核真实远端，再跑 `check_sync.py` 与 ima `get_knowledge_list` 比对字节，按「本地 clone 落后 / 本地缓存落后 / ima 云端落后 / 全同步」定性，仅云端落后才 REPLACE；用户级 `MEMORY.md` 改动当轮 REPLACE 其镜像。细则见 agent 库 `ROUTING_AND_SYNC.md`「Drift diagnosis」。
 
 ### 镜像覆盖表（决定哪些文件进 ima）
 
@@ -159,7 +160,7 @@ GIT_TERMINAL_PROMPT=0 git -C "<repo>" -c credential.helper= push \
 
 四项固定检查：skill 双副本哈希、ima 镜像头同步日期、源文件与镜像字节差（差值与头长度相当即视为同步）、ima 云端重复条目扫描（带时间戳后缀的副本与同名重复项，需 get_knowledge_list 全量拉取，含文件夹）。任一项不符即当轮修复，并把触发原因写回 agent 库。前三项由 check_sync.py 覆盖；第四项脚本无法读取云端，须在当轮会话手动执行。
 
-三条检查已脚本化在 `reusable-scripts` 仓库 `03_agent_kb_sync/check_sync.py`，一次跑完仓库同步、skill 哈希、全部镜像字节与凭据扫描，任何一项不符即非零退出。开机与 push 后优先跑它，手工命令只用于排查单项。
+脚本 `reusable-scripts/03_agent_kb_sync/check_sync.py` 覆盖仓库同步、skill 哈希、镜像字节与凭据扫描，任一不符即非零退出。开机与 push 后优先跑它，手工命令只用于排查单项。
 
 ```bash
 python "<reusable-scripts clone>/03_agent_kb_sync/check_sync.py" \
